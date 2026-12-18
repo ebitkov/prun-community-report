@@ -1,5 +1,5 @@
 // Stimulus
-import './bootstrap.js';
+import './stimulus_bootstrap.js';
 
 // Bootstrap CSS Framework
 import 'bootstrap';

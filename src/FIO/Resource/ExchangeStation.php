@@ -3,6 +3,8 @@
 namespace App\FIO\Resource;
 
 use DateTimeInterface;
+use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 class ExchangeStation
 {
@@ -25,5 +27,7 @@ class ExchangeStation
     public ?string $CurrencyName = null;
     public ?int $CurrencyDecimals = null;
     public ?string $UserNameSubmitted = null;
+    // FIO sends microseconds, which the default RFC 3339 format rejects.
+    #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => null])]
     public ?DateTimeInterface $Timestamp = null;
 }

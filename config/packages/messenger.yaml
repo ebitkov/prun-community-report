@@ -1,23 +1,27 @@
-framework:
-    messenger:
-        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
-        # failure_transport: failed
+# yaml-language-server: $schema=../schema.json
+messenger:
+    # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
+    # failure_transport: failed
 
-        transports:
-            command: 'doctrine://default'
+    transports:
+        # RunCommandMessage requires a signature, so the transport signs every message.
+        command:
+            dsn: 'doctrine://default'
+            sign: true
 
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
-            # async: '%env(MESSENGER_TRANSPORT_DSN)%'
-            # failed: 'doctrine://default?queue_name=failed'
-            # sync: 'sync://'
+        # https://symfony.com/doc/current/messenger.html#transport-configuration
+        # async: '%env(MESSENGER_TRANSPORT_DSN)%'
+        # failed:
+        #     dsn: 'doctrine://default?queue_name=failed'
+        #     sign: true
+        # sync: 'sync://'
 
-        routing:
-            Symfony\Component\Console\Messenger\RunCommandMessage: command
+    routing:
+        Symfony\Component\Console\Messenger\RunCommandMessage: command
 
 # when@test:
-#    framework:
-#        messenger:
-#            transports:
-#                # replace with your transport name here (e.g., my_transport: 'in-memory://')
-#                # For more Messenger testing tools, see https://github.com/zenstruck/messenger-test
-#                async: 'in-memory://'
+#    messenger:
+#        transports:
+#            # replace with your transport name here (e.g., my_transport: 'in-memory://')
+#            # For more Messenger testing tools, see https://github.com/zenstruck/messenger-test
+#            async: 'in-memory://'
