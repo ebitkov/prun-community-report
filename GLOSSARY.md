@@ -25,13 +25,20 @@ The economic report for one Region over one calendar month.
 _Avoid_: Dashboard, monthly overview
 
 **Live Report**:
-The Report for the current, unfinished month; its figures are provisional and update as data arrives.
+A Report that has not closed yet: the current month's, and for the first days of a month also the previous month's
+until it closes. Its figures are provisional and update as data arrives.
 _Avoid_: Draft, current report
 
 **Closed Report**:
-A Report whose month has ended; its figures are frozen and never change afterwards, even if source data is later
-corrected.
+A Report whose month has ended and that has closed, a few days into the following month to let late data arrive; its
+figures are frozen and never change afterwards, even if source data is later corrected, and Figures added later are
+not added to it.
 _Avoid_: Archived report, final report
+
+**Snapshot**:
+One day's observation of data the game exposes only as its current state (e.g. which Company holds which Base),
+recorded by the report itself because no source keeps that history.
+_Avoid_: Backup, dump
 
 **Section**:
 A themed part of a Report (e.g. Planets, Demography) presenting a set of related figures.
@@ -62,3 +69,8 @@ One measured quantity in a Section, computed for one Region. It is either a **se
 week where the game reports weekly, across the Report's month) or a **month-end value** (a single value or
 distribution as of the month's last data; in a Live Report, as of the latest data).
 _Avoid_: Metric, KPI, stat, chart (a chart is how a Figure is drawn)
+
+**Methodology note**:
+The explanation attached to a Figure of how it is measured: its definition, source, how gaps appear and its known
+caveats. It describes the Figure, not one Report's data.
+_Avoid_: Footnote, docs, help text
