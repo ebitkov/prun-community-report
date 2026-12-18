@@ -1,0 +1,93 @@
+{# PROTOTYPE (branch prototype/report-page)
+   Three layouts of the 1.0 Report on the existing /report route, switch with ?variant=a|b|c (and ?state=live|closed).
+   A · Long-form document: today's page, extended. Sidebar = Section outline + Regions + archive,
+       a status banner at the top, one Figure after the other, methodology folded under each Figure. #}
+{% extends 'report/template.html.twig' %}
+{% import 'report/prototype/_macros.html.twig' as p %}
+{% set live = proto.state == 'live' %}
+
+{% block sidebar %}
+    <nav class="nav-github position-sticky top-0 pt-3">
+        <div class="nav-section-label">This Report</div>
+        <ul class="nav-section">
+            {% for key, label in proto.sections %}
+                <li class="nav-item"><a class="nav-link" href="#{{ key }}">{{ label }}</a></li>
+                {% for f in proto.figures|filter(f => f.section == key) %}
+                    <li class="nav-item"><a class="nav-link py-1 ps-4 small text-muted" href="#{{ f.key }}">{{ f.title }}</a></li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+        <div class="nav-section-label">Region</div>
+        <ul class="nav-section">
+            {% for r in regions %}
+                <li class="nav-item">
+                    <a class="nav-link {{ r == region ? 'active' }}"
+                       href="{{ path('app_report_dashboard', {region: r, month: month, year: year}) }}?{{ app.request.query.all|url_encode }}">{{ r|capitalize }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    {# month navigation: prev / archive dropdown / next #}
+    {%- set m = month|number_format -%}
+    {%- set prev_month = m - 1 -%}
+    {%- set next_month = m + 1 -%}
+    <nav class="pb-3 mb-4 border-bottom d-flex justify-content-between align-items-center" style="font-size:.9rem">
+        <a class="link" href="{{ path('app_report_dashboard', {region: region, month: '%02d'|format(prev_month>0?prev_month:12), year: (prev_month>0?year:year-1)}) }}?{{ app.request.query.all|url_encode }}">‹ Previous month</a>
+        <span class="text-muted">
+            Archive:
+            {% for a in proto.archive %}
+                <a class="link {{ a.month == m and a.year == year ? 'fw-bold text-dark' }}"
+                   href="{{ path('app_report_dashboard', {region: region, month: '%02d'|format(a.month), year: a.year}) }}?{{ app.request.query.all|url_encode }}">{{ ('month.' ~ '%02d'|format(a.month))|trans(domain:'datetime')|slice(0,3) }}{{ a.state == 'live' ? '•' }}</a>
+            {% endfor %}
+        </span>
+        <a class="link" href="{{ path('app_report_dashboard', {region: region, month: '%02d'|format(next_month<13?next_month:1), year: (next_month<13?year:year+1)}) }}?{{ app.request.query.all|url_encode }}">Next month ›</a>
+    </nav>
+
+    <h1 class="mb-2">{{ region|capitalize }} · {{ ('month.' ~ month)|trans(domain:'datetime') }} {{ year }}</h1>
+
+    {% if live %}
+        <div class="alert alert-warning d-flex gap-3 align-items-start">
+            <strong class="text-nowrap">Live Report</strong>
+            <span>Figures are provisional and update daily. Data as of <strong>{{ proto.asOf }}</strong>.
+                This Report closes on {{ proto.closesOn }}; after that its figures are frozen.</span>
+        </div>
+    {% else %}
+        <div class="alert alert-light border d-flex gap-3 align-items-start">
+            <strong class="text-nowrap">Closed Report</strong>
+            <span>Closed on {{ proto.closedOn }}. These figures are frozen and will not change.</span>
+        </div>
+    {% endif %}
+
+    <p>All data for this report is sourced from the FIO Community API and may include outdated, inaccurate, or incomplete information.</p>
+
+    {% for key, label in proto.sections %}
+        <h2 id="{{ key }}">{{ label }}</h2>
+        {% for f in proto.figures|filter(f => f.section == key) %}
+            <h3 id="{{ f.key }}" class="d-flex align-items-baseline gap-2">
+                {{ f.title }}
+                {% if live %}<span class="badge text-bg-warning fw-normal" style="font-family:system-ui">provisional</span>{% endif %}
+            </h3>
+            <div class="chart-wrapper my-3">
+                <div class="d-flex justify-content-between small text-muted mb-2">
+                    <span>{{ p.shape_label(f) }} · {{ f.unit }}</span>
+                    {% if f.key in ['workforce-costs', 'consumable-prices'] %}
+                        <span class="btn-group btn-group-sm">
+                            <a class="btn btn-light {{ app.request.query.get('rel') ? '' : 'active' }}" href="?{{ app.request.query.all|merge({rel: null})|url_encode }}#{{ f.key }}">Absolute</a>
+                            <a class="btn btn-light {{ app.request.query.get('rel') ? 'active' }}" href="?{{ app.request.query.all|merge({rel: 1})|url_encode }}#{{ f.key }}">Relative %</a>
+                        </span>
+                    {% endif %}
+                </div>
+                {{ p.chart(f, live, 640, 180, app.request.query.get('rel') and f.key in ['workforce-costs', 'consumable-prices']) }}
+            </div>
+            <details class="mb-4 small">
+                <summary class="text-muted">How this is measured</summary>
+                <p class="mt-2 mb-0">{{ f.methodology }}</p>
+            </details>
+        {% endfor %}
+    {% endfor %}
+
+    {{ include('report/prototype/_switcher.html.twig') }}
+{% endblock %}

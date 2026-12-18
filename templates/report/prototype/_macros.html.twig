@@ -1,0 +1,58 @@
+{# PROTOTYPE (branch prototype/report-page): fake charts for the layout prototype. Not real Figures. #}
+
+{% macro chart(f, live, w = 640, h = 180, relative = false) %}
+    {% if f.shape == 'month-end' %}
+        {{ _self.bars(f.distribution, w, h) }}
+    {% else %}
+        {{ _self.line(f.points, f.expected, live, w, h, relative) }}
+    {% endif %}
+{% endmacro %}
+
+{% macro line(points, expected, live, w, h, relative = false) %}
+    {% set pts = points %}
+    {% if relative and points|length > 0 %}
+        {% set base = points|first %}
+        {% set pts = [] %}
+        {% for p in points %}{% set pts = pts|merge([((p - base) / base * 100)]) %}{% endfor %}
+    {% endif %}
+    {% set max = pts|length ? max(pts) : 1 %}
+    {% set min = pts|length ? min(pts) : 0 %}
+    {% set range = (max - min) ?: 1 %}
+    {% set n = max(expected - 1, 1) %}
+    {% set coords = [] %}
+    {% for i, p in pts %}
+        {% set coords = coords|merge([(i / n * w)|round(1) ~ ',' ~ (h - 8 - (p - min) / range * (h - 16))|round(1)]) %}
+    {% endfor %}
+    {% set filled = pts|length ? ((pts|length - 1) / n * w) : 0 %}
+    <svg viewBox="0 0 {{ w }} {{ h }}" width="100%" preserveAspectRatio="none" style="display:block;max-height:{{ h }}px">
+        <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#ddd" stroke-width="3"/>
+            </pattern>
+        </defs>
+        {% if live and filled < w %}
+            <rect x="{{ filled }}" y="0" width="{{ w - filled }}" height="{{ h }}" fill="url(#hatch)"/>
+        {% endif %}
+        <polyline points="{{ coords|join(' ') }}" fill="none" stroke="#0d6efd" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+{% endmacro %}
+
+{% macro bars(distribution, w, h) %}
+    {% set max = max(distribution) %}
+    {% set bw = w / distribution|length %}
+    <svg viewBox="0 0 {{ w }} {{ h }}" width="100%" preserveAspectRatio="none" style="display:block;max-height:{{ h }}px">
+        {% for label, v in distribution %}
+            {% set bh = v / max * (h - 20) %}
+            <rect x="{{ loop.index0 * bw + bw * 0.15 }}" y="{{ h - 16 - bh }}" width="{{ bw * 0.7 }}" height="{{ bh }}" fill="#6c757d"/>
+            <text x="{{ loop.index0 * bw + bw / 2 }}" y="{{ h - 3 }}" font-size="11" text-anchor="middle" fill="#666">{{ label }}</text>
+        {% endfor %}
+    </svg>
+{% endmacro %}
+
+{% macro shape_label(f) %}
+    {{- {daily: 'Daily series', weekly: 'Weekly series', 'month-end': 'Month-end value'}[f.shape] -}}
+{% endmacro %}
+
+{% macro delta(d) %}
+    <span class="{{ d >= 0 ? 'text-success' : 'text-danger' }}">{{ d >= 0 ? '+' }}{{ d }} %</span>
+{% endmacro %}

@@ -1,0 +1,27 @@
+{# PROTOTYPE (branch prototype/report-page): floating variant switcher. Never shown in prod. #}
+{% if app.environment != 'prod' %}
+    {% set names = {a: 'A · Long-form document', b: 'B · Headline dashboard', c: 'C · Statistical bulletin'} %}
+    {% set keys = names|keys %}
+    {% set idx = keys|filter(k => k == variant)|keys|first %}
+    {% set prev = keys[(idx - 1 + keys|length) % keys|length] %}
+    {% set next = keys[(idx + 1) % keys|length] %}
+    {% set q = app.request.query.all %}
+    <div id="proto-switcher" style="position:fixed;bottom:3.5rem;left:50%;transform:translateX(-50%);z-index:9999;
+         background:#111;color:#fff;border-radius:999px;padding:.4rem .6rem;box-shadow:0 4px 16px rgba(0,0,0,.35);
+         display:flex;gap:.75rem;align-items:center;font:13px system-ui,sans-serif">
+        <a data-proto="prev" href="?{{ q|merge({variant: prev})|url_encode }}" style="color:#fff;text-decoration:none;padding:0 .5rem">◀</a>
+        <span style="min-width:13rem;text-align:center">{{ names[variant] }}</span>
+        <a data-proto="next" href="?{{ q|merge({variant: next})|url_encode }}" style="color:#fff;text-decoration:none;padding:0 .5rem">▶</a>
+        <span style="opacity:.4">|</span>
+        <a href="?{{ q|merge({state: 'live'})|url_encode }}" style="color:{{ proto.state == 'live' ? '#ffc107' : '#aaa' }};text-decoration:none">Live</a>
+        <a href="?{{ q|merge({state: 'closed'})|url_encode }}" style="color:{{ proto.state == 'closed' ? '#ffc107' : '#aaa' }};text-decoration:none">Closed</a>
+    </div>
+    <script>
+        document.addEventListener('keydown', (e) => {
+            const t = e.target;
+            if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+            if (e.key === 'ArrowLeft') document.querySelector('[data-proto=prev]').click();
+            if (e.key === 'ArrowRight') document.querySelector('[data-proto=next]').click();
+        });
+    </script>
+{% endif %}

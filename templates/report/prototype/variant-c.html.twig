@@ -1,0 +1,93 @@
+{# PROTOTYPE (branch prototype/report-page)
+   C · Statistical bulletin: sidebar = Region × month archive matrix (pick any Report in one click).
+       Main = one dense table per Section (Figure | small chart | value | Δ | footnote), a row expands
+       to the full chart; methodology collected as numbered notes in an appendix at the end.
+       A Live Report is watermarked and every value carries a † mark. #}
+{% extends 'base.html.twig' %}
+{% import 'report/prototype/_macros.html.twig' as p %}
+{% set region = app.request.attributes.get('region') %}
+{% set year = app.request.attributes.get('year') %}
+{% set month = app.request.attributes.get('month') %}
+{% set live = proto.state == 'live' %}
+
+{% block sidebar %}
+    <div class="position-sticky top-0 pt-3 small">
+        <div class="fw-bold text-muted mb-2">All Reports</div>
+        <table class="table table-sm table-borderless text-center align-middle" style="font-size:.75rem">
+            <thead><tr><th></th>{% for r in regions %}<th title="{{ r|capitalize }}">{{ r|slice(0,3)|upper }}</th>{% endfor %}</tr></thead>
+            <tbody>
+            {% for a in proto.archive|reverse %}
+                <tr>
+                    <th class="text-start text-nowrap">{{ ('month.' ~ '%02d'|format(a.month))|trans(domain:'datetime')|slice(0,3) }} {{ a.year % 100 }}</th>
+                    {% for r in regions %}
+                        {% set current = r == region and a.month == month|number_format and a.year == year %}
+                        <td class="p-0">
+                            <a href="{{ path('app_report_dashboard', {region: r, month: '%02d'|format(a.month), year: a.year}) }}?{{ app.request.query.all|url_encode }}"
+                               class="d-block rounded text-decoration-none {{ current ? 'bg-dark text-white' : 'text-dark' }}"
+                               style="padding:.2rem 0" title="{{ r|capitalize }} {{ a.month }}/{{ a.year }} ({{ a.state }})">
+                                {{ a.state == 'live' ? '●' : '✓' }}
+                            </a>
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-muted">● Live (provisional) &nbsp; ✓ Closed (frozen)</div>
+        <hr>
+        <div class="fw-bold text-muted mb-2">Sections</div>
+        {% for key, label in proto.sections %}<a class="d-block link py-1" href="#{{ key }}">{{ label }}</a>{% endfor %}
+        <a class="d-block link py-1" href="#methodology">Methodology</a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div style="position:relative">
+        {% if live %}
+            <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0">
+                <div style="position:sticky;top:40vh;text-align:center;font-size:7rem;font-weight:900;color:rgba(255,193,7,.12);transform:rotate(-20deg)">PROVISIONAL</div>
+            </div>
+        {% endif %}
+        <div style="position:relative;z-index:1">
+            <div class="text-uppercase small text-muted">Monthly Economic Report · {{ live ? 'Live' : 'Closed' }}</div>
+            <h1 class="mb-1">{{ region|capitalize }} — {{ ('month.' ~ month)|trans(domain:'datetime') }} {{ year }}</h1>
+            <p class="text-muted small">
+                {% if live %}† Provisional: data as of {{ proto.asOf }}, updated daily until the Report closes on {{ proto.closesOn }}.
+                {% else %}Closed {{ proto.closedOn }}; figures frozen.{% endif %}
+                Source: FIO Community API.
+            </p>
+
+            {% set note = 0 %}
+            {% for key, label in proto.sections %}
+                <h2 id="{{ key }}" class="h4">{{ label }}</h2>
+                <table class="table table-sm align-middle">
+                    <thead class="small text-muted"><tr><th>Figure</th><th style="width:30%">{{ live ? 'Month to date' : 'Month' }}</th><th class="text-end">Latest / month-end</th><th class="text-end">Δ prev. month</th><th></th></tr></thead>
+                    <tbody>
+                    {% for f in proto.figures|filter(f => f.section == key) %}
+                        {% set note = note + 1 %}
+                        <tr data-bs-toggle="collapse" data-bs-target="#full-{{ f.key }}" style="cursor:pointer">
+                            <td>{{ f.title }} <span class="small text-muted">({{ f.unit }})</span></td>
+                            <td>{{ p.chart(f, live, 240, 28) }}</td>
+                            <td class="text-end font-monospace">{{ f.headline|number_format }}{{ live ? '†' }}</td>
+                            <td class="text-end font-monospace">{{ p.delta(f.delta) }}</td>
+                            <td class="text-end"><sup><a class="link" href="#note-{{ f.key }}" onclick="event.stopPropagation()">[{{ note }}]</a></sup></td>
+                        </tr>
+                        <tr class="collapse" id="full-{{ f.key }}"><td colspan="5" class="bg-light p-3">
+                            <div class="small text-muted mb-1">{{ p.shape_label(f) }}</div>
+                            {{ p.chart(f, live, 640, 180) }}
+                        </td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endfor %}
+
+            <h2 id="methodology" class="h4">Methodology</h2>
+            <ol class="small">
+                {% for f in proto.figures %}
+                    <li id="note-{{ f.key }}"><strong>{{ f.title }}</strong> ({{ p.shape_label(f)|lower }}): {{ f.methodology }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+    {{ include('report/prototype/_switcher.html.twig') }}
+{% endblock %}

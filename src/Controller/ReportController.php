@@ -24,7 +24,21 @@ final class ReportController extends AbstractController
             return $redirect;
         }
 
-        return $this->render('report/dashboard.html.twig');
+        // PROTOTYPE (branch prototype/report-page): three layouts, switch with ?variant=a|b|c, force ?state=live|closed
+        $variant = in_array($v = $request->query->get('variant', 'a'), ['a', 'b', 'c'], true) ? $v : 'a';
+        $state = in_array($s = $request->query->get('state'), ['live', 'closed'], true) ? $s : null;
+        $data = (new \App\Prototype\ReportPagePrototypeData())->build(
+            $request->attributes->get('region'),
+            (int) $request->attributes->get('year'),
+            (int) $request->attributes->get('month'),
+            $state,
+        );
+
+        return $this->render('report/prototype/variant-' . $variant . '.html.twig', [
+            'proto' => $data,
+            'variant' => $variant,
+            'regions' => array_keys(PrUn::MARKETS),
+        ]);
     }
 
     /**

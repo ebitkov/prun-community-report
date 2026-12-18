@@ -1,0 +1,99 @@
+{# PROTOTYPE (branch prototype/report-page)
+   B · Headline dashboard: no sidebar. A control bar (Region pills, month picker, Live/Closed pill),
+       a headline strip with one key number per Section, then one Section at a time as tabs
+       (economy first: Markets, Players, Demography, Planets). Methodology opens in a side drawer. #}
+{% extends 'base.html.twig' %}
+{% import 'report/prototype/_macros.html.twig' as p %}
+{% set region = app.request.attributes.get('region') %}
+{% set year = app.request.attributes.get('year') %}
+{% set month = app.request.attributes.get('month') %}
+{% set live = proto.state == 'live' %}
+{% set order = ['markets', 'players', 'demography', 'planets'] %}
+{% set headlines = {markets: 'traded-value', players: 'players', demography: 'population', planets: 'planets-in-region'} %}
+
+{% block body %}
+    <header style="{{ live ? 'border-bottom:4px solid #ffc107' : '' }}">
+        <div class="container">
+            <span class="logo">PrUnER</span>
+            <span class="d-inline-block text-white ms-2">Prosperous Universe Economic Report</span>
+        </div>
+    </header>
+    <main class="container pb-5">
+        {# control bar #}
+        <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+            <div class="btn-group">
+                {% for r in regions %}
+                    <a class="btn btn-outline-dark {{ r == region ? 'active' }}"
+                       href="{{ path('app_report_dashboard', {region: r, month: month, year: year}) }}?{{ app.request.query.all|url_encode }}">{{ r|capitalize }}</a>
+                {% endfor %}
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <select class="form-select" style="width:auto" onchange="location.href=this.value">
+                    {% for a in proto.archive|reverse %}
+                        {% set url = path('app_report_dashboard', {region: region, month: '%02d'|format(a.month), year: a.year}) ~ '?' ~ app.request.query.all|url_encode %}
+                        <option value="{{ url }}" {{ a.month == month|number_format and a.year == year ? 'selected' }}>
+                            {{ ('month.' ~ '%02d'|format(a.month))|trans(domain:'datetime') }} {{ a.year }} {{ a.state == 'live' ? '— live' : '' }}
+                        </option>
+                    {% endfor %}
+                </select>
+                {% if live %}
+                    <span class="badge rounded-pill text-bg-warning fs-6" title="Provisional, updates daily">● LIVE · as of {{ proto.asOf }}</span>
+                {% else %}
+                    <span class="badge rounded-pill text-bg-secondary fs-6" title="Frozen">✓ CLOSED {{ proto.closedOn }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <h1 class="mb-3">{{ region|capitalize }}, {{ ('month.' ~ month)|trans(domain:'datetime') }} {{ year }}</h1>
+
+        {# headline strip #}
+        <div class="row g-3 mb-5">
+            {% for s in order %}
+                {% set f = proto.figures[headlines[s]] %}
+                <div class="col-3">
+                    <div class="border rounded p-3 h-100">
+                        <div class="small text-muted text-uppercase">{{ proto.sections[s] }} · {{ f.title }}</div>
+                        <div class="fs-2 font-serif">{{ f.headline|number_format }}{% if live %}<sup class="text-warning">*</sup>{% endif %}</div>
+                        <div class="small">{{ p.delta(f.delta) }} vs. previous month</div>
+                        <div class="mt-2">{{ p.chart(f, live, 200, 40) }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% if live %}<p class="small text-muted mt-n4 mb-4">* provisional, month to date</p>{% endif %}
+
+        {# one Section at a time #}
+        <ul class="nav nav-tabs" role="tablist">
+            {% for s in order %}
+                <li class="nav-item"><button class="nav-link {{ loop.first ? 'active' }}" data-bs-toggle="tab" data-bs-target="#tab-{{ s }}" type="button">{{ proto.sections[s] }}</button></li>
+            {% endfor %}
+        </ul>
+        <div class="tab-content border border-top-0 rounded-bottom p-4">
+            {% for s in order %}
+                <div class="tab-pane {{ loop.first ? 'show active' }}" id="tab-{{ s }}">
+                    <div class="row g-4">
+                        {% for f in proto.figures|filter(f => f.section == s) %}
+                            <div class="col-6">
+                                <div class="d-flex justify-content-between align-items-baseline">
+                                    <h3 class="h5 m-0">{{ f.title }}</h3>
+                                    <button class="btn btn-sm btn-link text-muted" data-bs-toggle="offcanvas" data-bs-target="#method-{{ f.key }}" title="Methodology">ⓘ</button>
+                                </div>
+                                <div class="small text-muted mb-2">{{ p.shape_label(f) }} · {{ f.unit }}</div>
+                                {{ p.chart(f, live, 480, 160) }}
+                            </div>
+                            <div class="offcanvas offcanvas-end" tabindex="-1" id="method-{{ f.key }}">
+                                <div class="offcanvas-header"><h5 class="offcanvas-title">{{ f.title }}: methodology</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+                                <div class="offcanvas-body">
+                                    <p>{{ f.methodology }}</p>
+                                    <p class="text-muted small">Shape: {{ p.shape_label(f) }}. Source: FIO Community API.</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+    {{ include('report/prototype/_switcher.html.twig') }}
+{% endblock %}
