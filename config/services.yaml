@@ -47,3 +47,7 @@ when@test:
         App\Report\ReportInputLoader:
             autowire: true
             public: true
+
+        App\Report\DataGaps:
+            autowire: true
+            public: true
