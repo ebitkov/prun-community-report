@@ -139,12 +139,6 @@ parameters:
 			path: src/Entity/Building/Recipe/Ingredient.php
 
 		-
-			message: '#^Property App\\Entity\\Company\:\:\$code type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Company.php
-
-		-
 			message: '#^Property App\\Entity\\Company\:\:\$fioId type mapping mismatch\: property can contain string\|null but database expects string\.$#'
 			identifier: doctrine.columnType
 			count: 1
@@ -457,30 +451,6 @@ parameters:
 			path: src/Entity/Planet/Resource.php
 
 		-
-			message: '#^Property App\\Entity\\Planet\\Site\:\:\$planet type mapping mismatch\: property can contain App\\Entity\\Planet\|null but database expects App\\Entity\\Planet\.$#'
-			identifier: doctrine.associationType
-			count: 1
-			path: src/Entity/Planet/Site.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\Site\:\:\$plotId type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/Site.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\Site\:\:\$plotNumber type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/Site.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\Site\:\:\$siteId type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/Site.php
-
-		-
 			message: '#^Property App\\Entity\\System\:\:\$fioId type mapping mismatch\: property can contain string\|null but database expects string\.$#'
 			identifier: doctrine.columnType
 			count: 1
@@ -641,9 +611,3 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Twig/Components/Nav/Sidebar.php
-
-		-
-			message: '#^Method App\\Twig\\Components\\PlanetList\:\:getPlanets\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Twig/Components/PlanetList.php

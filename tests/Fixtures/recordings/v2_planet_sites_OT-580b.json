@@ -1,0 +1,62 @@
+[
+  {
+    "PlanetSiteId": "005e3a1e02998a25397c27bdf92993d2",
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerId": "0383817ff49c62e3a1d52f1e9e12fbbc",
+    "OwnerName": "Company 1",
+    "OwnerCode": "CO1",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 245,
+    "Timestamp": "2026-12-21T09:40:32.895793Z",
+    "GhostPlot": false,
+    "SiteId": "005e3a1e"
+  },
+  {
+    "PlanetSiteId": "021dd0372f44f32964750052520cf6f3",
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerId": "80f7eb6a82de23d7534ebeadeb02713e",
+    "OwnerName": "Company 2",
+    "OwnerCode": "CO2",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 99,
+    "Timestamp": "2026-12-21T09:40:32.895788Z",
+    "GhostPlot": false,
+    "SiteId": "021dd037"
+  },
+  {
+    "PlanetSiteId": "0454dfd522874077529c6d82a80f00c7",
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerId": "626d4779aa55cb2d6e6c69102389b3cd",
+    "OwnerName": "Company 3",
+    "OwnerCode": "CO3",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 301,
+    "Timestamp": "2026-12-21T09:40:32.89579Z",
+    "GhostPlot": false,
+    "SiteId": "0454dfd5"
+  },
+  {
+    "PlanetSiteId": "0086f1f22637ecb498836c35147493b5",
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerId": "ecdaa720e92b714f48af758340a5da73",
+    "OwnerName": "Company 4",
+    "OwnerCode": "CO4",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": -1,
+    "Timestamp": "2026-12-21T09:40:32.89571Z",
+    "GhostPlot": true,
+    "SiteId": "0086f1f2"
+  },
+  {
+    "PlanetSiteId": "167ee04353848528e1b509ac1d0982f6",
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "OwnerName": "Montem",
+    "OwnerCode": "OT-580b",
+    "Type": "PLANETARY_PROJECT_WAREHOUSE",
+    "PlotNumber": 3,
+    "Timestamp": "2026-12-21T09:40:32.895811Z",
+    "GhostPlot": false,
+    "SiteId": "167ee043"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "PlanetSiteId": "005911181766ab49b20928769d3c2253",
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerId": "505a7bb348b4329c824c3d9a0d051d09",
+    "OwnerName": "Company 5",
+    "OwnerCode": "CO5",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 145,
+    "Timestamp": "2026-12-21T08:46:31.247495Z",
+    "GhostPlot": false,
+    "SiteId": "00591118"
+  },
+  {
+    "PlanetSiteId": "01e2422c449a7479316d15086e9cff8b",
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerId": "05582b17b90fcd552505ce1a4d606566",
+    "OwnerName": "Company 6",
+    "OwnerCode": "CO6",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 400,
+    "Timestamp": "2026-12-21T08:46:31.247493Z",
+    "GhostPlot": false,
+    "SiteId": "01e2422c"
+  },
+  {
+    "PlanetSiteId": "04540ebff245f0493031cb3cb605ffdb",
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerId": "d343a90c1dc6f7d3e609608c93a03691",
+    "OwnerName": "Company 7",
+    "OwnerCode": "CO7",
+    "Type": "PLAYER_SITE",
+    "PlotNumber": 207,
+    "Timestamp": "2026-12-21T08:46:31.247486Z",
+    "GhostPlot": false,
+    "SiteId": "04540ebf"
+  },
+  {
+    "PlanetSiteId": "0c9bc89f17f434f60a95bf0ecf18276d",
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerId": "a998aa71660f65866100ac43e35a30cb",
+    "OwnerName": "Some Corporation",
+    "OwnerCode": "CORP",
+    "Type": "CORPORATION_PROJECT_HEADQUARTERS",
+    "PlotNumber": 348,
+    "Timestamp": "2026-12-21T08:46:31.247507Z",
+    "GhostPlot": false,
+    "SiteId": "0c9bc89f"
+  },
+  {
+    "PlanetSiteId": "33380aa522d2434b44a1ecc18ac4c873",
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerId": "141a2d515f93ed71f844f71c877e4139",
+    "OwnerName": "Hephaestus",
+    "OwnerCode": "ZV-307c",
+    "Type": "PLANETARY_PROJECT_ADMIN_CENTER",
+    "PlotNumber": 5,
+    "Timestamp": "2026-12-21T08:46:31.247506Z",
+    "GhostPlot": false,
+    "SiteId": "33380aa5"
+  }
+]

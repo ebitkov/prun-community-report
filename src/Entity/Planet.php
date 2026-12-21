@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Entity\Planet\CoGCProgram;
 use App\Entity\Planet\InfrastructureReport;
 use App\Entity\Planet\Resource;
-use App\Entity\Planet\Site;
 use App\Region;
 use App\Repository\PlanetRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -64,12 +63,6 @@ class Planet
     #[ORM\Column(type: Types::SIMPLE_ARRAY, nullable: true)]
     private ?array $planetaryInfrastructure = [];
 
-    /**
-     * @var Collection<int, Site>
-     */
-    #[ORM\OneToMany(targetEntity: Site::class, mappedBy: 'planet', orphanRemoval: true)]
-    private Collection $sites;
-
     #[ORM\OneToOne(inversedBy: 'planet', cascade: ['persist', 'remove'])]
     private ?CoGCProgram $cogcProgram = null;
 
@@ -91,7 +84,6 @@ class Planet
     public function __construct()
     {
         $this->resources = new ArrayCollection();
-        $this->sites = new ArrayCollection();
         $this->populationReports = new ArrayCollection();
     }
 
@@ -232,36 +224,6 @@ class Planet
             // set the owning side to null (unless already changed)
             if ($resource->getPlanet() === $this) {
                 $resource->setPlanet(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Site>
-     */
-    public function getSites(): Collection
-    {
-        return $this->sites;
-    }
-
-    public function addSite(Site $site): static
-    {
-        if (!$this->sites->contains($site)) {
-            $this->sites->add($site);
-            $site->setPlanet($this);
-        }
-
-        return $this;
-    }
-
-    public function removeSite(Site $site): static
-    {
-        if ($this->sites->removeElement($site)) {
-            // set the owning side to null (unless already changed)
-            if ($site->getPlanet() === $this) {
-                $site->setPlanet(null);
             }
         }
 

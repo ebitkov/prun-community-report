@@ -43,6 +43,13 @@ The reference-data phase takes materials, systems, planets, buildings and workfo
 each planet's Region from [fio-extension](https://github.com/ebitkov/fio-extension)'s `csv/planets/index.csv`. If
 fio-extension can't be reached, the run keeps the stored Regions and is degraded; before any Region is stored, it fails.
 
+The Snapshots phase turns Sites from FIO v2 into Base intervals: one request per Region planet that has player Sites
+(from `/planet/sitecount`) or an open Base interval, a few per second. Dates come from each planet's FIO upload stamp; a
+planet whose stamp hasn't moved, or whose request failed, is not observed that day and keeps its intervals as they are.
+Bases FIO flags as ghost plots are stored with that flag. The Sites dataset fails, writing nothing, when an answer
+has the wrong shape, more than 10% of the planet requests fail, or one sync would close more than 20% of a Region's
+open Bases; fewer failed requests degrade it.
+
 It prints nothing on success and errors on failure, so cron mail fires only when something breaks. To debug one
 phase, run it on its own with `--phase`, e.g. `php bin/console app:sync --phase=reference-data`: it skips the daily
 gate and doesn't write the sync-run log.

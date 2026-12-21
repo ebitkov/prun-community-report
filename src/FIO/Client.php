@@ -107,27 +107,6 @@ final readonly class Client
     }
 
     /**
-     * @return ArrayCollection<int, Planet\Site>
-     *
-     * @throws ClientExceptionInterface
-     * @throws RedirectionExceptionInterface
-     * @throws ServerExceptionInterface
-     * @throws TransportExceptionInterface
-     */
-    public function getPlanetSites(string $planet): ArrayCollection
-    {
-        return $this->get(
-            "/planet/sites/$planet",
-            Planet\Site::class . '[]',
-            requestOptions: [
-                'headers' => [
-                    'accept' => 'application/json'
-                ]
-            ]
-        );
-    }
-
-    /**
      * @return ArrayCollection<int, Infrastructure>
      *
      * @throws ClientExceptionInterface

@@ -2,16 +2,14 @@
 
 namespace App\FIO;
 
-use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpClient\DecoratorTrait;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
- * Makes every FIO request identify the app, and send the FIO API key when the FIO_API_KEY env var is set.
+ * Makes every FIO request (v1 and v2, see services.yaml) identify the app, and send the FIO API key when the FIO_API_KEY env var is set.
  */
-#[AsDecorator('fio.client')]
 final class FioHttpClient implements HttpClientInterface
 {
     use DecoratorTrait;
