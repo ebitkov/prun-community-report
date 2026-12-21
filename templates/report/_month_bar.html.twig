@@ -1,0 +1,23 @@
+<nav class="month-bar pb-3 mb-4 border-bottom d-flex justify-content-between align-items-center" style="font-size:.9rem">
+    {% if previous %}
+        <a class="link" href="{{ path('app_report_dashboard', {region: report.region.value, month: previous.month|date('m', false), year: previous.month|date('Y', false)}) }}">{{ 'report.previous_month'|trans({}, 'methodology') }}</a>
+    {% else %}
+        <span></span>
+    {% endif %}
+    <span class="archive text-muted">
+        {{ 'report.archive'|trans({}, 'methodology') }}
+        {% for entry in archive %}
+            {% set name = ('month.' ~ entry.month|date('m', false))|trans(domain:'datetime')|slice(0, 3) ~ (entry.live ? '•' : '') %}
+            {% if entry.id == report.id %}
+                <strong class="text-dark">{{ name }}</strong>
+            {% else %}
+                <a class="link" href="{{ path('app_report_dashboard', {region: report.region.value, month: entry.month|date('m', false), year: entry.month|date('Y', false)}) }}">{{ name }}</a>
+            {% endif %}
+        {% endfor %}
+    </span>
+    {% if next %}
+        <a class="link" href="{{ path('app_report_dashboard', {region: report.region.value, month: next.month|date('m', false), year: next.month|date('Y', false)}) }}">{{ 'report.next_month'|trans({}, 'methodology') }}</a>
+    {% else %}
+        <span></span>
+    {% endif %}
+</nav>

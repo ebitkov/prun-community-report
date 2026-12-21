@@ -1,0 +1,12 @@
+{% set settled = record.value.settled %}
+{% set unsettled = record.value.unsettled %}
+{% set total = settled + unsettled %}
+<div id="planets-in-region-value">
+    <div class="d-flex gap-4 mb-2">
+        <div><span class="fs-3 fw-semibold">{{ settled }}</span> <span class="text-muted">{{ 'planets-in-region.settled'|trans({}, 'methodology') }}</span></div>
+        <div><span class="fs-3 fw-semibold">{{ unsettled }}</span> <span class="text-muted">{{ 'planets-in-region.unsettled'|trans({}, 'methodology') }}</span></div>
+    </div>
+    <div class="progress" role="img" aria-label="{{ settled }} of {{ total }} planets settled">
+        <div class="progress-bar" style="width: {{ total > 0 ? (settled / total * 100)|round(1) : 0 }}%"></div>
+    </div>
+</div>

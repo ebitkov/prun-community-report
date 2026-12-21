@@ -1,49 +1,49 @@
 {% extends 'report/template.html.twig' %}
 
+{% block sidebar %}
+    {{ include('report/_sidebar.html.twig') }}
+{% endblock %}
 
 {% block content %}
-    <nav class="pb-3 mb-5 border-bottom row row-cols-2 align-content-between w-100" style="font-size: .9rem">
-        {%- set prev_month = month-1 -%}
-        {%- set next_month = month+1 -%}
-        <a class="link d-block"
-           href="{{ path('app_report_dashboard', {region: region, month: '%02d'|format(prev_month>0?prev_month:12), year: (prev_month>0?year:year-1)}) }}">
-            ‹ Previous
-        </a>
-        <a class="link d-block text-end"
-           href="{{ path('app_report_dashboard', {region: region, month: '%02d'|format(next_month<13?next_month:1), year: (next_month<13?year:year+1)}) }}">
-            Next ›
-        </a>
-    </nav>
+    {{ include('report/_month_bar.html.twig') }}
 
-    <h1>Overview</h1>
+    <h1 class="mb-2">{{ report.region.label }} · {{ report.month|date('F Y', false) }}</h1>
 
-    <p>
-        All data for this report is sourced from the FIO Community API and may include outdated, inaccurate, or
-        incomplete information.
-    </p>
+    {% if report.live %}
+        <div class="alert alert-warning d-flex gap-3 align-items-start">
+            <strong class="text-nowrap">{{ 'report.status_live'|trans({}, 'methodology') }}</strong>
+            <span>{{ 'report.live_banner'|trans({
+                as_of: asOf ? asOf|date('j F Y', false) : '—',
+                closes_on: report.closesOn|date('j F Y', false),
+            }, 'methodology') }}</span>
+        </div>
+    {% else %}
+        <div class="alert alert-light border d-flex gap-3 align-items-start">
+            <strong class="text-nowrap">{{ 'report.status_closed'|trans({}, 'methodology') }}</strong>
+            <span>{{ 'report.closed_banner'|trans({closed_on: report.closedOn|date('j F Y', false)}, 'methodology') }}</span>
+        </div>
+    {% endif %}
 
-    <h2 id="planets">Planets</h2>
+    <p>{{ 'report.intro'|trans({}, 'methodology') }}</p>
 
-    <p>
-        This sections highlights the planets of the region and their environmental conditions. The regional population
-        is discussed in the <a href="#demography">Demography</a> section.
-    </p>
+    {% for section, figures in sections %}
+        <h2 id="{{ section }}">{{ section_labels[section] }}</h2>
+        {% for figure in figures %}
+            {{ include('report/_figure.html.twig') }}
+        {% endfor %}
+    {% endfor %}
 
-    <twig:chart:planets :region="region"/>
+    {% if gaps and not gaps.empty %}
+        <div id="data-gaps" class="alert alert-light border mt-4">
+            <h2 class="h5">{{ 'data_gaps.title'|trans({}, 'methodology') }}</h2>
+            {% if gaps.notObservedDays %}
+                <p class="mb-1">{{ 'data_gaps.days'|trans({days: gaps.notObservedDays|map(d => d|date('j F', false))|join(', ')}, 'methodology') }}</p>
+            {% endif %}
+            {% if gaps.flaggedFigures %}
+                <p class="mb-0">{{ 'data_gaps.figures'|trans({figures: gaps.flaggedFigures|map(k => (k ~ '.title')|trans({}, 'methodology'))|join(', ')}, 'methodology') }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
 
-    <h2 id="demography">Demography</h2>
-
-    <p>
-        The demographic report addresses the size, distribution, and costs associated with different worker tiers.
-    </p>
-
-    <h3 id="workforce-costs">Workforce Costs</h3>
-    <p>
-        The figures displayed represent the daily cost for a single worker within each tier. The data points were
-        calculated based on the daily consumption of each worker tier (basic and luxury) and the respective average
-        daily price. To achieve this, multiple snapshots of the ask and bid prices were captured per day and averaged.
-    </p>
-
-    <twig:chart:workforce-costs :region="region" :year="year" :month="month"/>
-
+    {{ include('report/_about.html.twig') }}
 {% endblock %}

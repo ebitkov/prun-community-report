@@ -1,0 +1,32 @@
+{% set key = figure.key %}
+{% set record = records[key] ?? null %}
+{% set parameters = methodologyParameters %}
+<h3 id="{{ key }}" class="d-flex align-items-baseline gap-2">
+    {{ (key ~ '.title')|trans({}, 'methodology') }}
+    {% if report.live %}<span class="badge text-bg-warning fw-normal" style="font-family:system-ui">{{ 'report.provisional'|trans({}, 'methodology') }}</span>{% endif %}
+    {% if stale[key] ?? false %}<span class="stale-mark badge text-bg-secondary fw-normal" style="font-family:system-ui">{{ 'report.stale'|trans({max_age_days: methodologyParameters.max_age_days}, 'methodology') }}</span>{% endif %}
+</h3>
+<div id="{{ key }}-box" class="chart-wrapper my-3">
+    <div class="d-flex justify-content-between small text-muted mb-2">
+        <span>{{ figure.shape.label }} · {{ figure.unit }}</span>
+    </div>
+    {% if record %}
+        {{ include('report/figure/' ~ key ~ '.html.twig') }}
+    {% else %}
+        <p class="text-muted mb-0">{{ (report.live ? 'report.not_computed' : 'report.not_available')|trans({}, 'methodology') }}</p>
+    {% endif %}
+</div>
+{% if record and record.flags %}
+    <ul class="figure-flags small text-muted">
+        {% for flag in record.flags %}
+            <li>{{ (key ~ '.flags.' ~ flag.key)|trans(methodologyParameters|merge(flag.params), 'methodology') }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<details class="mb-4 small">
+    <summary class="text-muted">{{ 'report.how_measured'|trans({}, 'methodology') }}</summary>
+    {% for field in ['what', 'source', 'gaps', 'caveats'] %}
+        {% set text = (key ~ '.' ~ field)|trans(methodologyParameters, 'methodology') %}
+        {% if text != key ~ '.' ~ field %}<p class="mt-2 mb-0">{{ text }}</p>{% endif %}
+    {% endfor %}
+</details>

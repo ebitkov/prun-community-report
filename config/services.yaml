@@ -39,3 +39,16 @@ when@test:
         # Stands in for FIO and every other HTTP source; see http_client.yaml.
         App\Tests\Fake\FakeFio:
             public: true
+
+        # Public so tests can fetch them from the container: nothing in the app asks for them by id.
+        App\Report\Figures:
+            autowire: true
+            public: true
+
+        App\Report\ReportInputLoader:
+            autowire: true
+            public: true
+
+        App\Report\DataGaps:
+            autowire: true
+            public: true

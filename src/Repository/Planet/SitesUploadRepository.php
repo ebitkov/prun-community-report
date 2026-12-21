@@ -69,6 +69,36 @@ class SitesUploadRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param list<int> $planetIds
+     *
+     * @return array<int, DateTimeImmutable> by planet id, the UTC day of its latest upload stamp among the uploads
+     *                                       first seen on or before the day
+     */
+    public function latestUploadByPlanet(array $planetIds, DateTimeImmutable $observedBy): array
+    {
+        if ([] === $planetIds) {
+            return [];
+        }
+
+        $latest = [];
+        /** @var list<array{planet: int, uploadedAt: string}> $rows */
+        $rows = $this->createQueryBuilder('upload')
+            ->select('IDENTITY(upload.planet) AS planet', 'MAX(upload.uploadedAt) AS uploadedAt')
+            ->where('upload.planet IN (:planets)')
+            ->andWhere('upload.observedOn <= :observedBy')
+            ->setParameter('planets', $planetIds)
+            ->setParameter('observedBy', $observedBy, 'date_immutable')
+            ->groupBy('upload.planet')
+            ->getQuery()
+            ->getArrayResult();
+        foreach ($rows as $row) {
+            $latest[(int) $row['planet']] = new DateTimeImmutable(substr($row['uploadedAt'], 0, 10), new DateTimeZone('UTC'));
+        }
+
+        return $latest;
+    }
+
+    /**
      * The UTC day the sync first saw any upload: the first day of Snapshot history. Null before the first.
      */
     public function launchDay(): ?DateTimeImmutable
