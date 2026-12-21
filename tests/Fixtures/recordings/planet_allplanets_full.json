@@ -1,0 +1,311 @@
+[
+  {
+    "Resources": [],
+    "BuildRequirements": [
+      {
+        "MaterialName": "lightweightStructuralElements",
+        "MaterialId": "8d4e0986419d2769fe50ac6497be6b7e",
+        "MaterialTicker": "LSE",
+        "MaterialCategory": "ef423f673d9e8c82043b4c5c63f6b55e",
+        "MaterialAmount": 4,
+        "MaterialWeight": 0.30000001192092896,
+        "MaterialVolume": 1.2000000476837158
+      },
+      {
+        "MaterialName": "truss",
+        "MaterialId": "ec53c7423b75ca0d868f9580ae921561",
+        "MaterialTicker": "TRU",
+        "MaterialCategory": "f8aebc7dd84ce14fae131aa0203d4498",
+        "MaterialAmount": 8,
+        "MaterialWeight": 0.10000000149011612,
+        "MaterialVolume": 1.5
+      }
+    ],
+    "ProductionFees": [
+      {
+        "Category": "MANUFACTURING",
+        "WorkforceLevel": "PIONEER",
+        "FeeAmount": 0.0,
+        "FeeCurrency": "ICA"
+      },
+      {
+        "Category": "FUEL_REFINING",
+        "WorkforceLevel": "SCIENTIST",
+        "FeeAmount": 0.0,
+        "FeeCurrency": "ICA"
+      }
+    ],
+    "COGCPrograms": [],
+    "COGCUpkeep": [],
+    "PlanetId": "6280c234b38d673b1b87551cfe3cfa3b",
+    "PlanetNaturalId": "AJ-120a",
+    "PlanetName": "AJ-120a",
+    "NamingDataEpochMs": 0,
+    "Nameable": true,
+    "SystemId": "ccb58f3608aa8d7305d677f3e417e7da",
+    "Gravity": 0.4546058475971222,
+    "MagneticField": 0.0996348187327385,
+    "Mass": 2.4022830195766117E+24,
+    "MassEarth": 0.4022577106952667,
+    "OrbitSemiMajorAxis": 41570661000.0,
+    "OrbitEccentricity": 0.01933535560965538,
+    "OrbitInclination": 0.012417681515216827,
+    "OrbitRightAscension": 0.0,
+    "OrbitPeriapsis": 0.0,
+    "OrbitIndex": 0,
+    "Pressure": 0.00477634696289897,
+    "Radiation": 1.5209736812753207E-22,
+    "Radius": 5996836.5,
+    "Sunlight": 5170.1416015625,
+    "Surface": true,
+    "Temperature": 95.8556900024414,
+    "Fertility": -1.0,
+    "HasLocalMarket": false,
+    "HasChamberOfCommerce": false,
+    "HasWarehouse": false,
+    "HasAdministrationCenter": false,
+    "HasShipyard": false,
+    "FactionCode": null,
+    "FactionName": null,
+    "GoverningEntity": "7a06eae6c5469eb6839e551330f027d8",
+    "CurrencyName": "Austral",
+    "CurrencyCode": "ICA",
+    "BaseLocalMarketFee": 0.0,
+    "LocalMarketFeeFactor": 0.0,
+    "WarehouseFee": 0.0,
+    "EstablishmentFee": 0.0,
+    "PopulationId": "0c7a9b5584c97a21932cc1b55f41c70f",
+    "COGCProgramStatus": null,
+    "PlanetTier": 0,
+    "Timestamp": "2024-07-23T17:15:20.22383Z"
+  },
+  {
+    "Resources": [
+      {
+        "MaterialId": "1f9a0293d9ba9bf519f71432e695edeb",
+        "ResourceType": "MINERAL",
+        "Factor": 0.28999999165534973
+      },
+      {
+        "MaterialId": "6e16dbf050b98d9c4fc9c615b3367a0f",
+        "ResourceType": "GASEOUS",
+        "Factor": 0.17000000178813934
+      },
+      {
+        "MaterialId": "ec8dbb1d3f51d89c61b6f58fdd64a7f0",
+        "ResourceType": "LIQUID",
+        "Factor": 0.10999999940395355
+      },
+      {
+        "MaterialId": "b9640b0d66e7d0ca7e4d3132711c97fc",
+        "ResourceType": "MINERAL",
+        "Factor": 0.20999999344348907
+      }
+    ],
+    "BuildRequirements": [
+      {
+        "MaterialName": "lightweightStructuralElements",
+        "MaterialId": "8d4e0986419d2769fe50ac6497be6b7e",
+        "MaterialTicker": "LSE",
+        "MaterialCategory": "ef423f673d9e8c82043b4c5c63f6b55e",
+        "MaterialAmount": 4,
+        "MaterialWeight": 0.30000001192092896,
+        "MaterialVolume": 1.2000000476837158
+      },
+      {
+        "MaterialName": "truss",
+        "MaterialId": "ec53c7423b75ca0d868f9580ae921561",
+        "MaterialTicker": "TRU",
+        "MaterialCategory": "f8aebc7dd84ce14fae131aa0203d4498",
+        "MaterialAmount": 8,
+        "MaterialWeight": 0.10000000149011612,
+        "MaterialVolume": 1.5
+      }
+    ],
+    "ProductionFees": [
+      {
+        "Category": "AGRICULTURE",
+        "WorkforceLevel": "SCIENTIST",
+        "FeeAmount": 385.0,
+        "FeeCurrency": "NCC"
+      },
+      {
+        "Category": "FUEL_REFINING",
+        "WorkforceLevel": "ENGINEER",
+        "FeeAmount": 385.0,
+        "FeeCurrency": "NCC"
+      }
+    ],
+    "COGCPrograms": [
+      {
+        "ProgramType": "ADVERTISING_CHEMISTRY",
+        "StartEpochMs": 1796840976669,
+        "EndEpochMs": 1797445776669
+      },
+      {
+        "ProgramType": "ADVERTISING_CHEMISTRY",
+        "StartEpochMs": 1798050576669,
+        "EndEpochMs": 1798655376669
+      }
+    ],
+    "COGCUpkeep": [
+      {
+        "MaterialName": "rations",
+        "MaterialTicker": "RAT",
+        "MaterialWeight": 0.20999999344348907,
+        "MaterialVolume": 0.10000000149011612,
+        "MaterialAmount": 966,
+        "CurrentAmount": 966,
+        "DueDateEpochMs": 1798178805730
+      }
+    ],
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "PlanetNaturalId": "OT-580b",
+    "PlanetName": "Montem",
+    "NamingDataEpochMs": 0,
+    "Nameable": false,
+    "SystemId": "49b6615d39ccba05752b3be77b2ebf36",
+    "Gravity": 0.922335147857666,
+    "MagneticField": 0.7182995080947876,
+    "Mass": 7.797300945837227E+24,
+    "MassEarth": 1.3056432008743286,
+    "OrbitSemiMajorAxis": 139417977000.0,
+    "OrbitEccentricity": 0.03147958219051361,
+    "OrbitInclination": 0.04501096159219742,
+    "OrbitRightAscension": 0.0,
+    "OrbitPeriapsis": 0.0,
+    "OrbitIndex": 2,
+    "Pressure": 0.9165661931037903,
+    "Radiation": 1.4921821515009263E-23,
+    "Radius": 7584996.5,
+    "Sunlight": 1621.1890869140625,
+    "Surface": true,
+    "Temperature": 3.772547960281372,
+    "Fertility": -0.19999998807907104,
+    "HasLocalMarket": true,
+    "HasChamberOfCommerce": true,
+    "HasWarehouse": true,
+    "HasAdministrationCenter": true,
+    "HasShipyard": true,
+    "FactionCode": "NC",
+    "FactionName": "NEO Charter Exploration",
+    "GoverningEntity": "f13aa1e0a90f4a9c972ac479115406e9",
+    "CurrencyName": "NCE Coupons",
+    "CurrencyCode": "NCC",
+    "BaseLocalMarketFee": 0.0,
+    "LocalMarketFeeFactor": 3.0,
+    "WarehouseFee": 100.0,
+    "EstablishmentFee": 0.0,
+    "PopulationId": "a6f1ef590c2110aa3195e97ef931d122",
+    "COGCProgramStatus": "ACTIVE",
+    "PlanetTier": 0,
+    "Timestamp": "2025-06-17T02:06:59.928389Z"
+  },
+  {
+    "Resources": [
+      {
+        "MaterialId": "eeff5ee913d34354be84177847fbfe48",
+        "ResourceType": "MINERAL",
+        "Factor": 0.01671883463859558
+      }
+    ],
+    "BuildRequirements": [
+      {
+        "MaterialName": "lightweightStructuralElements",
+        "MaterialId": "8d4e0986419d2769fe50ac6497be6b7e",
+        "MaterialTicker": "LSE",
+        "MaterialCategory": "ef423f673d9e8c82043b4c5c63f6b55e",
+        "MaterialAmount": 4,
+        "MaterialWeight": 0.30000001192092896,
+        "MaterialVolume": 1.2000000476837158
+      },
+      {
+        "MaterialName": "truss",
+        "MaterialId": "ec53c7423b75ca0d868f9580ae921561",
+        "MaterialTicker": "TRU",
+        "MaterialCategory": "f8aebc7dd84ce14fae131aa0203d4498",
+        "MaterialAmount": 8,
+        "MaterialWeight": 0.10000000149011612,
+        "MaterialVolume": 1.5
+      }
+    ],
+    "ProductionFees": [
+      {
+        "Category": "AGRICULTURE",
+        "WorkforceLevel": "SETTLER",
+        "FeeAmount": 80.0,
+        "FeeCurrency": "AIC"
+      },
+      {
+        "Category": "FUEL_REFINING",
+        "WorkforceLevel": "PIONEER",
+        "FeeAmount": 30.0,
+        "FeeCurrency": "AIC"
+      }
+    ],
+    "COGCPrograms": [
+      {
+        "ProgramType": "ADVERTISING_MANUFACTURING",
+        "StartEpochMs": 1794753388183,
+        "EndEpochMs": 1795358188183
+      },
+      {
+        "ProgramType": "ADVERTISING_MANUFACTURING",
+        "StartEpochMs": 1795358188183,
+        "EndEpochMs": 1795962988183
+      }
+    ],
+    "COGCUpkeep": [
+      {
+        "MaterialName": "rations",
+        "MaterialTicker": "RAT",
+        "MaterialWeight": 0.20999999344348907,
+        "MaterialVolume": 0.10000000149011612,
+        "MaterialAmount": 500,
+        "CurrentAmount": 500,
+        "DueDateEpochMs": 1798390853215
+      }
+    ],
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "PlanetNaturalId": "ZV-307c",
+    "PlanetName": "Hephaestus",
+    "NamingDataEpochMs": 1649675260487,
+    "Nameable": false,
+    "SystemId": "8ecf9670ba070d78cfb5537e8d9f1b6c",
+    "Gravity": 0.9376252889633179,
+    "MagneticField": 0.16381734609603882,
+    "Mass": 6.884378499158369E+24,
+    "MassEarth": 1.1527760028839111,
+    "OrbitSemiMajorAxis": 173992340000.0,
+    "OrbitEccentricity": 0.0013491148129105568,
+    "OrbitInclination": 0.04535479471087456,
+    "OrbitRightAscension": 0.0,
+    "OrbitPeriapsis": 0.0,
+    "OrbitIndex": 2,
+    "Pressure": 0.9216036200523376,
+    "Radiation": 1.1655253267217267E-22,
+    "Radius": 7068794.0,
+    "Sunlight": 4265.99169921875,
+    "Surface": true,
+    "Temperature": 67.93852233886719,
+    "Fertility": -1.0,
+    "HasLocalMarket": true,
+    "HasChamberOfCommerce": true,
+    "HasWarehouse": true,
+    "HasAdministrationCenter": true,
+    "HasShipyard": true,
+    "FactionCode": "AI",
+    "FactionName": "Antares Initiative",
+    "GoverningEntity": "accc010e09f0a468d4948a07f26db07d",
+    "CurrencyName": "Martian Coin",
+    "CurrencyCode": "AIC",
+    "BaseLocalMarketFee": 0.0,
+    "LocalMarketFeeFactor": 2.0,
+    "WarehouseFee": 150.0,
+    "EstablishmentFee": 0.0,
+    "PopulationId": "9cfd1f28290908c32b46dbd5826e3348",
+    "COGCProgramStatus": "ACTIVE",
+    "PlanetTier": 0,
+    "Timestamp": "2025-06-27T10:51:22.641726Z"
+  }
+]

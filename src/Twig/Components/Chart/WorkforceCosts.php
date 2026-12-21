@@ -5,7 +5,7 @@ namespace App\Twig\Components\Chart;
 use App\Bootstrap;
 use App\Data\PopulationConsumptionIndex;
 use App\Entity\Workforce;
-use App\PrUn;
+use App\Region;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -89,7 +89,7 @@ final class WorkforceCosts
     private function getData(): ArrayCollection
     {
         // Get Consumption Index
-        $market = PrUn::MARKETS[$this->region];
+        $market = Region::from($this->region)->cx();
         $csv = $this->fioExtensionClient->request('GET', "csv/population-consumption-index/$market.csv")->getContent();
 
 

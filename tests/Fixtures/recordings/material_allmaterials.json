@@ -1,0 +1,452 @@
+[
+  {
+    "MaterialId": "7171933481f022ca74200b216f98ca60",
+    "CategoryName": "consumables (luxury)",
+    "CategoryId": "8a0bd8b6a329c3d632da9da63c818b3d",
+    "Name": "settlerLuxuryTools",
+    "Ticker": "REP",
+    "Weight": 0.006000000052154064,
+    "Volume": 0.0020000000949949026,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "63b98e9700f6630cbfd9c824e0882388",
+    "CategoryName": "construction prefabs",
+    "CategoryId": "ef423f673d9e8c82043b4c5c63f6b55e",
+    "Name": "basicBulkhead",
+    "Ticker": "BBH",
+    "Weight": 0.5,
+    "Volume": 0.800000011920929,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "820d081096fd3e8fbd98b4344f6250ad",
+    "CategoryName": "consumables (luxury)",
+    "CategoryId": "8a0bd8b6a329c3d632da9da63c818b3d",
+    "Name": "pioneerLuxuryClothing",
+    "Ticker": "PWO",
+    "Weight": 0.05000000074505806,
+    "Volume": 0.05000000074505806,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "7aeed35adeb209ebdb4985f451ed3e46",
+    "CategoryName": "textiles",
+    "CategoryId": "7028d7d532ccd4c6c878b069e7bbb634",
+    "Name": "cottonProcessed",
+    "Ticker": "COT",
+    "Weight": 0.7699999809265137,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "ee8e92a632d1b5f4847fe9d4e376aeca",
+    "CategoryName": "plastics",
+    "CategoryId": "6316282906a9f68b0c7bb4396a26aa95",
+    "Name": "polyEthylene",
+    "Ticker": "PE",
+    "Weight": 0.009999999776482582,
+    "Volume": 0.009999999776482582,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "64666b2eb0faaba594a62818e48229b8",
+    "CategoryName": "plastics",
+    "CategoryId": "6316282906a9f68b0c7bb4396a26aa95",
+    "Name": "polymerGranulate",
+    "Ticker": "PG",
+    "Weight": 0.0020000000949949026,
+    "Volume": 0.0010000000474974513,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "833efac228452f5d770c0693c3fb3d50",
+    "CategoryName": "elements",
+    "CategoryId": "ef1d03e7ef924395c2173fc4e4ee8a6f",
+    "Name": "magnesium",
+    "Ticker": "MG",
+    "Weight": 0.27000001072883606,
+    "Volume": 0.1599999964237213,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "420b38d32301dfe56403d1f3967d5b86",
+    "CategoryName": "construction prefabs",
+    "CategoryId": "ef423f673d9e8c82043b4c5c63f6b55e",
+    "Name": "basicDeckElements",
+    "Ticker": "BDE",
+    "Weight": 0.10000000149011612,
+    "Volume": 1.5,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "9842ad8d9dfdf8e4c2e80117e7b5ebaf",
+    "CategoryName": "consumables (luxury)",
+    "CategoryId": "8a0bd8b6a329c3d632da9da63c818b3d",
+    "Name": "pioneerLuxuryDrink",
+    "Ticker": "COF",
+    "Weight": 0.10000000149011612,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "a1d1d61f8085de53455dd4e8a7813788",
+    "CategoryName": "consumables (luxury)",
+    "CategoryId": "8a0bd8b6a329c3d632da9da63c818b3d",
+    "Name": "settlerLuxuryDrink",
+    "Ticker": "KOM",
+    "Weight": 0.10000000149011612,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "ec8dbb1d3f51d89c61b6f58fdd64a7f0",
+    "CategoryName": "liquids",
+    "CategoryId": "473218d3618453bf25d2cd0b5616a72f",
+    "Name": "water",
+    "Ticker": "H2O",
+    "Weight": 0.20000000298023224,
+    "Volume": 0.20000000298023224,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "1f9a0293d9ba9bf519f71432e695edeb",
+    "CategoryName": "minerals",
+    "CategoryId": "79f3917448cc4f6034ece865c41aea34",
+    "Name": "limestone",
+    "Ticker": "LST",
+    "Weight": 2.7300000190734863,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "51531f3012276e93e60cb06b194bac7f",
+    "CategoryName": "minerals",
+    "CategoryId": "79f3917448cc4f6034ece865c41aea34",
+    "Name": "magnesite",
+    "Ticker": "MGS",
+    "Weight": 1.7300000190734863,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "78321af6ac08c494186fafff3965034f",
+    "CategoryName": "construction materials",
+    "CategoryId": "156bbcce730fba6169338d560f05fd26",
+    "Name": "epoxy",
+    "Ticker": "EPO",
+    "Weight": 0.03999999910593033,
+    "Volume": 0.019999999552965164,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "cc5fb1618f0506e80bfbcee9ae2605ab",
+    "CategoryName": "construction materials",
+    "CategoryId": "156bbcce730fba6169338d560f05fd26",
+    "Name": "mineralConstructionGranulate",
+    "Ticker": "MCG",
+    "Weight": 0.23999999463558197,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "9788890100fd2191fb065cb0d5e624cb",
+    "CategoryName": "consumables (basic)",
+    "CategoryId": "3f047ec3043bdd795fd7272d6be98799",
+    "Name": "pioneerClothing",
+    "Ticker": "OVE",
+    "Weight": 0.019999999552965164,
+    "Volume": 0.02500000037252903,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "b5744244bb7913cee262ec29abc3b9d0",
+    "CategoryName": "consumables (basic)",
+    "CategoryId": "3f047ec3043bdd795fd7272d6be98799",
+    "Name": "settlerTools",
+    "Ticker": "PT",
+    "Weight": 0.25,
+    "Volume": 0.20000000298023224,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "83dd61885cf6879ff49fe1419f068f10",
+    "CategoryName": "consumables (basic)",
+    "CategoryId": "3f047ec3043bdd795fd7272d6be98799",
+    "Name": "rations",
+    "Ticker": "RAT",
+    "Weight": 0.20999999344348907,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "24cb7e11e07449e2a6966b92d4ee307d",
+    "CategoryName": "electronic pieces",
+    "CategoryId": "5e022d8f199de1c70f8de4dfd2fdef64",
+    "Name": "fastenerKitSmall",
+    "Ticker": "SFK",
+    "Weight": 0.03999999910593033,
+    "Volume": 0.019999999552965164,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "f1778b3b4e6643f6424e01ffb79e87a0",
+    "CategoryName": "electronic pieces",
+    "CategoryId": "5e022d8f199de1c70f8de4dfd2fdef64",
+    "Name": "waferSmall",
+    "Ticker": "SWF",
+    "Weight": 0.003000000026077032,
+    "Volume": 0.003000000026077032,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "1c9b53bea13393865b625d8310bd2ced",
+    "CategoryName": "electronic pieces",
+    "CategoryId": "5e022d8f199de1c70f8de4dfd2fdef64",
+    "Name": "transistor",
+    "Ticker": "TRN",
+    "Weight": 0.0010000000474974513,
+    "Volume": 0.0010000000474974513,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "4d2a6c0cf6eb404cda3b35820bcbe453",
+    "CategoryName": "minerals",
+    "CategoryId": "79f3917448cc4f6034ece865c41aea34",
+    "Name": "caliche",
+    "Ticker": "CLI",
+    "Weight": 2.4200000762939453,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "7921cd20f7add0b26ff77f76e3e911f8",
+    "CategoryName": "metals",
+    "CategoryId": "cae48680d4c4e6f98d593a8c3778cb56",
+    "Name": "iron",
+    "Ticker": "FE",
+    "Weight": 7.874000072479248,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "18237d01e53d08212ee0b67dc1ad3df1",
+    "CategoryName": "elements",
+    "CategoryId": "ef1d03e7ef924395c2173fc4e4ee8a6f",
+    "Name": "iodine",
+    "Ticker": "I",
+    "Weight": 4.929999828338623,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "69e09abe369419b53675148d64164b3a",
+    "CategoryName": "metals",
+    "CategoryId": "cae48680d4c4e6f98d593a8c3778cb56",
+    "Name": "silicon",
+    "Ticker": "SI",
+    "Weight": 2.3289999961853027,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "aaef669fed967abcfc188df59e1c4f4b",
+    "CategoryName": "metals",
+    "CategoryId": "cae48680d4c4e6f98d593a8c3778cb56",
+    "Name": "steel",
+    "Ticker": "STL",
+    "Weight": 7.849999904632568,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "c04de28c3e717f236d6ed177b89d9523",
+    "CategoryName": "gases",
+    "CategoryId": "54dec1e42eba44dda423dd774393326a",
+    "Name": "hydrogen",
+    "Ticker": "H",
+    "Weight": 0.07000000029802322,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "6e16dbf050b98d9c4fc9c615b3367a0f",
+    "CategoryName": "gases",
+    "CategoryId": "54dec1e42eba44dda423dd774393326a",
+    "Name": "oxygen",
+    "Ticker": "O",
+    "Weight": 1.1410000324249268,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "432414a579f1fccd66136b257eb44408",
+    "CategoryName": "electronic pieces",
+    "CategoryId": "5e022d8f199de1c70f8de4dfd2fdef64",
+    "Name": "fastenerKitMedium",
+    "Ticker": "MFK",
+    "Weight": 0.10000000149011612,
+    "Volume": 0.05000000074505806,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "96b43016ff0f9872d92a35196045c07d",
+    "CategoryName": "metals",
+    "CategoryId": "cae48680d4c4e6f98d593a8c3778cb56",
+    "Name": "wolfram",
+    "Ticker": "W",
+    "Weight": 7.519000053405762,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "6bbdf7d0503153753c8cb23653a4d22b",
+    "CategoryName": "construction prefabs",
+    "CategoryId": "ef423f673d9e8c82043b4c5c63f6b55e",
+    "Name": "basicStructuralElements",
+    "Ticker": "BSE",
+    "Weight": 0.30000001192092896,
+    "Volume": 0.5,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "334f3510e3265410da15174160fbf8f5",
+    "CategoryName": "construction prefabs",
+    "CategoryId": "ef423f673d9e8c82043b4c5c63f6b55e",
+    "Name": "basicWindow",
+    "Ticker": "BTA",
+    "Weight": 0.30000001192092896,
+    "Volume": 0.4000000059604645,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "26c05c3b63aa57025e68dd67d0001ba2",
+    "CategoryName": "utility",
+    "CategoryId": "4eb124000ee0e38af1daf5aced313823",
+    "Name": "officeSupplies",
+    "Ticker": "OFF",
+    "Weight": 0.019999999552965164,
+    "Volume": 0.20000000298023224,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "4fca6f5b5e6c3b8a1b887c6dc99db146",
+    "CategoryName": "consumables (basic)",
+    "CategoryId": "3f047ec3043bdd795fd7272d6be98799",
+    "Name": "drinkingWater",
+    "Ticker": "DW",
+    "Weight": 0.10000000149011612,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "87dd9b56a69e118e8c778de2dce11e8c",
+    "CategoryName": "consumables (basic)",
+    "CategoryId": "3f047ec3043bdd795fd7272d6be98799",
+    "Name": "settlerClothing",
+    "Ticker": "EXO",
+    "Weight": 0.10000000149011612,
+    "Volume": 0.05000000074505806,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "3ca4ad9d9fa814530aa9ba66b74c1d06",
+    "CategoryName": "medical equipment",
+    "CategoryId": "ef05c6b81cf109f142dd415ce6d36e67",
+    "Name": "medicalStretcher",
+    "Ticker": "STR",
+    "Weight": 0.009999999776482582,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "b88aaf3dba6caa7e6d437e49e7620f0b",
+    "CategoryName": "construction materials",
+    "CategoryId": "156bbcce730fba6169338d560f05fd26",
+    "Name": "insuFoam",
+    "Ticker": "INS",
+    "Weight": 0.05999999865889549,
+    "Volume": 0.10000000149011612,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "04970fd8cd9c3bc423b46503985e55de",
+    "CategoryName": "construction materials",
+    "CategoryId": "156bbcce730fba6169338d560f05fd26",
+    "Name": "sealant",
+    "Ticker": "SEA",
+    "Weight": 0.15000000596046448,
+    "Volume": 0.07000000029802322,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "2f2863037da2f5b88e13609b2cc21e3b",
+    "CategoryName": "elements",
+    "CategoryId": "ef1d03e7ef924395c2173fc4e4ee8a6f",
+    "Name": "sulfur",
+    "Ticker": "S",
+    "Weight": 0.5199999809265137,
+    "Volume": 0.25,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "4bbcc7dc5dd16e9af90528ed04d9c6ba",
+    "CategoryName": "elements",
+    "CategoryId": "ef1d03e7ef924395c2173fc4e4ee8a6f",
+    "Name": "carbon",
+    "Ticker": "C",
+    "Weight": 2.25,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "b9640b0d66e7d0ca7e4d3132711c97fc",
+    "CategoryName": "ores",
+    "CategoryId": "4c0430b40fbf7fa175ed4a5a13682c6f",
+    "Name": "ironOre",
+    "Ticker": "FEO",
+    "Weight": 5.900000095367432,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "eeff5ee913d34354be84177847fbfe48",
+    "CategoryName": "ores",
+    "CategoryId": "4c0430b40fbf7fa175ed4a5a13682c6f",
+    "Name": "siliconOre",
+    "Ticker": "SIO",
+    "Weight": 1.7899999618530273,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "e8308b1283cb813e2962d64fdb42ec33",
+    "CategoryName": "utility",
+    "CategoryId": "4eb124000ee0e38af1daf5aced313823",
+    "Name": "safetyUniform",
+    "Ticker": "SUN",
+    "Weight": 0.05000000074505806,
+    "Volume": 0.05000000074505806,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "ed72545a5db1f16430d79a240dc61e6c",
+    "CategoryName": "metals",
+    "CategoryId": "cae48680d4c4e6f98d593a8c3778cb56",
+    "Name": "aluminium",
+    "Ticker": "AL",
+    "Weight": 2.700000047683716,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  },
+  {
+    "MaterialId": "1205efe7810a94592524a53e87c3299b",
+    "CategoryName": "agricultural products",
+    "CategoryId": "510e7751c0eb6a51fd0fa73565365d1c",
+    "Name": "cottonRaw",
+    "Ticker": "RCO",
+    "Weight": 0.949999988079071,
+    "Volume": 1.0,
+    "Timestamp": "2026-12-19T21:32:21.530383Z"
+  }
+]

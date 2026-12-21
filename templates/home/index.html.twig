@@ -6,21 +6,13 @@
 
     <h2 class="mb-4">Latest Economic Reports</h2>
 
-    {% set items = [
-        'Antares',
-        'Arclight',
-        'Benten',
-        'Hubur',
-        'Hortus',
-        'Moria',
-    ] %}
     <div class="row row-cols-2 g-3">
-        {% for item in items %}
+        {% for region in enum_cases('App\\Region') %}
             <div class="col">
                 <div class="card">
                     <div class="card-body">
-                        <a class="link" href="{{ path('app_report_dashboard', { region: item|lower }) }}">
-                            {{ item }}
+                        <a class="link" href="{{ path('app_report_dashboard', { region: region.value }) }}">
+                            {{ region.label }}
                         </a>
                     </div>
                 </div>

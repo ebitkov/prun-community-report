@@ -4,7 +4,7 @@ namespace App\Twig\Components\Chart;
 
 use App\Bootstrap;
 use App\Entity\Planet;
-use App\PrUn;
+use App\Region;
 use App\Repository\PlanetRepository;
 use Exception;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
@@ -59,7 +59,8 @@ final class Planets
         $total = $this->planetRepository
             ->createQueryBuilder('planet')
             ->select('count(planet.id)')
-            ->where('planet.jumpsToAnt <= 5')
+            ->where('planet.region = :region')
+            ->setParameter('region', Region::from($this->region))
             ->getQuery()->getSingleScalarResult();
 
         // Inhabited Planets (at least one player base)
@@ -68,7 +69,8 @@ final class Planets
             ->select('planet.id, count(site.id)')
             ->join('planet.sites', 'site')
             ->where('site.owner IS NOT NULL')
-            ->andWhere('planet.jumpsToAnt <= 5')
+            ->andWhere('planet.region = :region')
+            ->setParameter('region', Region::from($this->region))
             ->groupBy('planet');
 
         $inhabited = count($_qb->getQuery()->getResult());
@@ -319,15 +321,14 @@ final class Planets
      */
     private function getPlanets(): array
     {
-        $station = ucfirst(strtolower(PrUn::STATIONS[$this->region]));
-        $property = "jumpsTo$station";
         $_qb = $this->planetRepository->createQueryBuilder('planet');
-        $_qb->where("planet.$property <= 5");
+        $_qb->where('planet.region = :region')
+            ->setParameter('region', Region::from($this->region));
 
         if ($this->includeOnlyColonized) {
             $_qb->join('planet.sites', 'site')
                 ->addSelect('site')
-                ->where('site.owner IS NOT NULL');
+                ->andWhere('site.owner IS NOT NULL');
         }
 
         $planets = $_qb->getQuery()->getResult();

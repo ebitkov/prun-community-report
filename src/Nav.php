@@ -16,15 +16,7 @@ final class Nav
             ],
             'reports' => [
                 'label' => 'Monthly Economic Reports',
-                'items' => [
-                    [
-                        'label' => 'Antares',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'antares'
-                        ]
-                    ]
-                ]
+                'items' => [], // one per Region, see __construct()
             ],
             'data' => [
                 'label' => 'Data & Statistics',
@@ -64,50 +56,7 @@ final class Nav
             ],
             'other_reports' => [
                 'label' => 'Other Regions',
-                'items' => [
-                    [
-                        'label' => 'Antares',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'antares'
-                        ]
-                    ],
-                    [
-                        'label' => 'Arclight',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'arclight'
-                        ]
-                    ],
-                    [
-                        'label' => 'Benten',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'benten'
-                        ]
-                    ],
-                    [
-                        'label' => 'Hortus',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'hortus'
-                        ]
-                    ],
-                    [
-                        'label' => 'Hubur',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'hubur'
-                        ]
-                    ],
-                    [
-                        'label' => 'Moria',
-                        'route' => 'app_report_dashboard',
-                        'route_parameter' => [
-                            'region' => 'moria'
-                        ]
-                    ],
-                ]
+                'items' => [], // one per Region, see __construct()
             ]
         ],
         'planetReport' => [
@@ -134,6 +83,18 @@ final class Nav
             ]
         ]
     ];
+
+    public function __construct()
+    {
+        $regionItems = array_map(static fn (Region $region) => [
+            'label' => $region->label(),
+            'route' => 'app_report_dashboard',
+            'route_parameter' => ['region' => $region->value],
+        ], Region::cases());
+
+        $this->menus['main']['reports']['items'] = $regionItems;
+        $this->menus['report']['other_reports']['items'] = $regionItems;
+    }
 
     public function getMenu(string $menuName): array
     {

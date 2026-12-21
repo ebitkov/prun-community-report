@@ -11,6 +11,8 @@ use App\Sync\SyncRunLog;
 use App\Sync\SyncRunner;
 use App\Sync\SyncStatus;
 use App\Tests\DatabaseTestCase;
+use App\Tests\Fake\FakeFio;
+use App\Tests\Fake\Recordings;
 use ArrayObject;
 use Closure;
 use DateTimeImmutable;
@@ -33,6 +35,7 @@ final class SyncCommandTest extends DatabaseTestCase
     {
         parent::setUp();
         $this->journal = new ArrayObject();
+        Recordings::serveReferenceData(self::service(FakeFio::class));
     }
 
     public function testASuccessfulRunPrintsNothingAndLogsTheDayAsOk(): void

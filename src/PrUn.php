@@ -6,24 +6,6 @@ use App\Entity\Planet;
 
 final class PrUn
 {
-    public const MARKETS = [
-        'antares' => 'AI1',
-        'arclight' => 'CI2',
-        'benten' => 'CI1',
-        'hortus' => 'IC1',
-        'hubur' => 'NC2',
-        'moria' => 'NC1',
-    ];
-
-    public const STATIONS = [
-        'antares' => 'ANT',
-        'arclight' => 'ARC',
-        'benten' => 'BEN',
-        'hortus' => 'HOR',
-        'hubur' => 'HUB',
-        'moria' => 'MOR',
-    ];
-
     public const INFRASTRUCTURE = [
         Planet::INFRASTRUCTURE_ADMINISTRATION_CENTER => [
             'icon' => 'fa6-solid:building-columns',
