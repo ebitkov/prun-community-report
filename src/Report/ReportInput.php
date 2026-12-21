@@ -12,6 +12,9 @@ use DateTimeZone;
  */
 final readonly class ReportInput
 {
+    /** How far before the month the sync log, the Bases and the uploads are read: enough to find the latest observed day before it. */
+    public const int DAYS_BEFORE_MONTH = 31;
+
     /**
      * @param list<int>                                   $planets      the planet ids of the Region
      * @param list<BaseSpan>                              $bases
@@ -19,6 +22,9 @@ final readonly class ReportInput
      * @param array<string, array<string, SyncStatus>>    $days         Y-m-d => dataset => status, every logged day up to the reference date
      * @param array<int, PlanetEnvironment>               $environments by planet id, the Region's planets as stored today
      * @param list<CogcSpan>                              $cogcPeriods  the COGC program periods on the Region's planets that overlap the month
+     * @param list<PlanetUpload>                          $uploads      the uploads of the Region's planets stamped from the window start to the reference date, plus each planet's latest one before
+     * @param ?DateTimeImmutable                          $snapshotsSince the first day of Snapshot history: the day the sync first saw any upload
+     * @param array<string, DateTimeImmutable>            $closedMonths the day each of the Region's Closed Reports closed, by Y-m
      */
     public function __construct(
         public Region $region,
@@ -30,7 +36,18 @@ final readonly class ReportInput
         public array $days,
         public array $environments = [],
         public array $cogcPeriods = [],
+        public array $uploads = [],
+        public ?DateTimeImmutable $snapshotsSince = null,
+        public array $closedMonths = [],
     ) {
+    }
+
+    /**
+     * The first day of the data read before the month.
+     */
+    public static function windowStart(DateTimeImmutable $month): DateTimeImmutable
+    {
+        return $month->modify('-' . self::DAYS_BEFORE_MONTH . ' days');
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Region;
 use App\Repository\BaseIntervalRepository;
 use App\Repository\CogcPeriodRepository;
 use App\Repository\Planet\SitesUploadRepository;
+use App\Repository\ReportRepository;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -18,14 +19,12 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 final readonly class ReportInputLoader
 {
-    /** How far before the month the sync log and the Bases are read: enough to find the latest observed day before it. */
-    private const int DAYS_BEFORE_MONTH = 31;
-
     public function __construct(
         private EntityManagerInterface $entityManager,
         private BaseIntervalRepository $baseIntervals,
         private SitesUploadRepository $sitesUploads,
         private CogcPeriodRepository $cogcPeriods,
+        private ReportRepository $reports,
     ) {
     }
 
@@ -34,7 +33,7 @@ final readonly class ReportInputLoader
         $environments = $this->environments($region);
         $planets = array_keys($environments);
 
-        $windowStart = self::windowStart($month);
+        $windowStart = ReportInput::windowStart($month);
         $bases = [];
         foreach ($this->baseIntervals->findOverlapping($planets, $windowStart, $referenceDate) as $interval) {
             $bases[] = new BaseSpan(
@@ -57,12 +56,45 @@ final readonly class ReportInputLoader
             $this->days($windowStart, $referenceDate),
             $environments,
             $this->cogcSpans($planets, $month, $referenceDate),
+            $this->uploads($planets, $windowStart, $referenceDate),
+            $this->sitesUploads->launchDay(),
+            $this->closedMonths($region),
         );
     }
 
-    private static function windowStart(DateTimeImmutable $month): DateTimeImmutable
+    /**
+     * @param list<int> $planets
+     *
+     * @return list<PlanetUpload>
+     */
+    private function uploads(array $planets, DateTimeImmutable $from, DateTimeImmutable $to): array
     {
-        return $month->modify('-' . self::DAYS_BEFORE_MONTH . ' days');
+        $utc = new DateTimeZone('UTC');
+
+        return array_map(
+            static fn (array $row): PlanetUpload => new PlanetUpload(
+                $row['planet'],
+                new DateTimeImmutable($row['uploadedOn'], $utc),
+                new DateTimeImmutable($row['observedOn'], $utc),
+            ),
+            $this->sitesUploads->findForDays($planets, $from, $to),
+        );
+    }
+
+    /**
+     * @return array<string, DateTimeImmutable> the day each of the Region's Closed Reports closed, by Y-m
+     */
+    private function closedMonths(Region $region): array
+    {
+        $closed = [];
+        foreach ($this->reports->findByRegion($region) as $report) {
+            $closedOn = $report->getClosedOn();
+            if (!$report->isLive() && null !== $closedOn) {
+                $closed[$report->getMonth()->format('Y-m')] = new DateTimeImmutable($closedOn->format('Y-m-d'), new DateTimeZone('UTC'));
+            }
+        }
+
+        return $closed;
     }
 
     /**

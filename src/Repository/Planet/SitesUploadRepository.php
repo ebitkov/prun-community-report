@@ -99,6 +99,49 @@ class SitesUploadRepository extends ServiceEntityRepository
     }
 
     /**
+     * @param list<int> $planetIds
+     *
+     * @return list<array{planet: int, uploadedOn: string, observedOn: string}> the uploads of those planets stamped
+     *         on the days from..to, plus each planet's latest one stamped before from, as UTC days (Y-m-d), by planet
+     *         then stamp
+     */
+    public function findForDays(array $planetIds, DateTimeImmutable $from, DateTimeImmutable $to): array
+    {
+        if ([] === $planetIds) {
+            return [];
+        }
+
+        $utc = new DateTimeZone('UTC');
+        $start = new DateTimeImmutable($from->format('Y-m-d'), $utc);
+        $end = (new DateTimeImmutable($to->format('Y-m-d'), $utc))->modify('+1 day');
+
+        $latestBefore = $this->getEntityManager()->createQueryBuilder()
+            ->select('MAX(earlier.uploadedAt)')
+            ->from(SitesUpload::class, 'earlier')
+            ->where('earlier.planet = upload.planet')
+            ->andWhere('earlier.uploadedAt < :start');
+
+        /** @var list<array{planet: int|string, uploadedAt: string, observedOn: string}> $rows */
+        $rows = $this->createQueryBuilder('upload')
+            ->select('IDENTITY(upload.planet) AS planet', 'upload.uploadedAt', 'upload.observedOn')
+            ->where('upload.planet IN (:planets)')
+            ->andWhere('(upload.uploadedAt >= :start AND upload.uploadedAt < :end) OR upload.uploadedAt = (' . $latestBefore->getDQL() . ')')
+            ->setParameter('planets', $planetIds)
+            ->setParameter('start', $start, 'datetime_immutable')
+            ->setParameter('end', $end, 'datetime_immutable')
+            ->orderBy('planet')
+            ->addOrderBy('upload.uploadedAt')
+            ->getQuery()
+            ->getScalarResult();
+
+        return array_map(static fn (array $row): array => [
+            'planet' => (int) $row['planet'],
+            'uploadedOn' => substr($row['uploadedAt'], 0, 10),
+            'observedOn' => substr($row['observedOn'], 0, 10),
+        ], $rows);
+    }
+
+    /**
      * The UTC day the sync first saw any upload: the first day of Snapshot history. Null before the first.
      */
     public function launchDay(): ?DateTimeImmutable

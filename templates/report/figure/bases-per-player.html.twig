@@ -1,0 +1,24 @@
+{% set distribution = record.value.distribution %}
+{% set most = distribution is empty ? 1 : max(distribution|map(row => row.players)) %}
+<div id="bases-per-player-value">
+    {% if distribution is empty %}
+        <p class="text-muted mb-0">{{ 'bases-per-player.none'|trans({}, 'methodology') }}</p>
+    {% else %}
+        <p class="mb-2">{{ 'bases-per-player.total'|trans({players: record.value.players, bases: record.value.bases}, 'methodology') }}</p>
+        <table class="table table-sm table-borderless mb-0 bases-per-player">
+            <tbody>
+                {% for row in distribution %}
+                    <tr data-bases="{{ row.bases }}">
+                        <th scope="row" class="fw-normal text-nowrap">{{ 'bases-per-player.bases'|trans({bases: row.bases}, 'methodology') }}</th>
+                        <td class="w-100 align-middle">
+                            <div class="progress" role="img" aria-label="{{ 'bases-per-player.players'|trans({players: row.players}, 'methodology') }}">
+                                <div class="progress-bar" style="width: {{ (row.players / most * 100)|round(1) }}%"></div>
+                            </div>
+                        </td>
+                        <td class="text-end text-nowrap players">{{ 'bases-per-player.players'|trans({players: row.players}, 'methodology') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>

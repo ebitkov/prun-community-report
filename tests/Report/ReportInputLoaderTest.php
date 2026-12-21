@@ -3,10 +3,12 @@
 namespace App\Tests\Report;
 
 use App\Entity\Planet;
+use App\Entity\Report;
 use App\Region;
 use App\Report\BaseSpan;
 use App\Report\CogcSpan;
 use App\Report\PlanetEnvironment;
+use App\Report\PlanetUpload;
 use App\Report\ReportInput;
 use App\Report\ReportInputLoader;
 use App\Sync\SyncStatus;
@@ -165,6 +167,56 @@ final class ReportInputLoaderTest extends DatabaseTestCase
         } finally {
             date_default_timezone_set($original);
         }
+    }
+
+    public function testUploadsFromTheWindowWithEachPlanetsLatestBefore(): void
+    {
+        $planet = $this->world->planet('HO-001a', Region::Hortus);
+        $quiet = $this->world->planet('HO-002a', Region::Hortus);
+        $other = $this->world->planet('AN-001a', Region::Antares);
+        $this->world->upload($planet, '2026-09-15 08:00', '2026-09-15');
+        $this->world->upload($planet, '2026-10-20 23:00', '2026-10-21');
+        $this->world->upload($planet, '2026-11-05 08:00', '2026-11-05');
+        $this->world->upload($planet, '2026-12-22 08:00', '2026-12-22');
+        $this->world->upload($quiet, '2026-08-01 08:00', '2026-09-15');
+        $this->world->upload($other, '2026-12-01 08:00', '2026-12-01');
+        $this->world->flush();
+
+        $uploads = $this->load(new DateTimeImmutable('2026-12-21', new DateTimeZone('UTC')))->uploads;
+
+        $utc = new DateTimeZone('UTC');
+        self::assertEquals([
+            new PlanetUpload((int) $planet->getId(), new DateTimeImmutable('2026-10-20', $utc), new DateTimeImmutable('2026-10-21', $utc)),
+            new PlanetUpload((int) $planet->getId(), new DateTimeImmutable('2026-11-05', $utc), new DateTimeImmutable('2026-11-05', $utc)),
+            new PlanetUpload((int) $quiet->getId(), new DateTimeImmutable('2026-08-01', $utc), new DateTimeImmutable('2026-09-15', $utc)),
+        ], $uploads);
+    }
+
+    public function testSnapshotsSinceTheFirstObservedUpload(): void
+    {
+        self::assertNull($this->load()->snapshotsSince);
+
+        $planet = $this->world->planet('HO-001a', Region::Hortus);
+        $this->world->upload($planet, '2026-08-01 08:00', '2026-09-15');
+        $this->world->upload($planet, '2026-09-20 08:00', '2026-09-20');
+        $this->world->flush();
+
+        self::assertEquals(new DateTimeImmutable('2026-09-15', new DateTimeZone('UTC')), $this->load()->snapshotsSince);
+    }
+
+    public function testClosedMonthsOfTheRegion(): void
+    {
+        $utc = new DateTimeZone('UTC');
+        $october = new Report(Region::Hortus, new DateTimeImmutable('2026-10-01', $utc));
+        $october->close(new DateTimeImmutable('2026-11-03', $utc));
+        $elsewhere = new Report(Region::Antares, new DateTimeImmutable('2026-10-01', $utc));
+        $elsewhere->close(new DateTimeImmutable('2026-11-04', $utc));
+        $this->entityManager->persist($october);
+        $this->entityManager->persist($elsewhere);
+        $this->entityManager->persist(new Report(Region::Hortus, new DateTimeImmutable('2026-11-01', $utc)));
+        $this->world->flush();
+
+        self::assertEquals(['2026-10' => new DateTimeImmutable('2026-11-03', $utc)], $this->load()->closedMonths);
     }
 
     private function load(?DateTimeImmutable $reference = null): ReportInput

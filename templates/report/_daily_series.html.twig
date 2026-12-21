@@ -1,0 +1,69 @@
+{# A daily series as an SVG line chart: observed days as solid points, not-observed (bridged) days dimmed on a dashed
+   line, days not reached yet hatched. Expects `key`, `record` and `latest_label` (translation key with {day}). #}
+{% set days = record.value.days %}
+{% set points = record.value.points %}
+{% set reference = record.value.reference %}
+{% set n = days|length %}
+{% set width = 640 %}{% set height = 180 %}
+{% set left = 44 %}{% set right = 8 %}{% set top = 10 %}{% set bottom = 22 %}
+{% set step = n > 1 ? (width - left - right) / (n - 1) : 0 %}
+{% set values = points|map(p => p.value) %}
+{% set lo = values is empty ? 0 : min(values) %}
+{% set hi = values is empty ? 1 : max(values) %}
+{% set pad = max(1, ((hi - lo) * 0.1)|round(0, 'ceil')) %}
+{% set lo = max(0, lo - pad) %}
+{% set hi = hi + pad %}
+{% set plot = height - top - bottom %}
+{% set last = points|keys|last %}
+<div id="{{ key }}-value" class="daily-series">
+    {% if points is empty %}
+        <p class="text-muted mb-2">{{ 'series.no_points'|trans({}, 'methodology') }}</p>
+    {% else %}
+        <div class="mb-2">
+            <span class="fs-3 fw-semibold series-latest">{{ points[last].value }}</span>
+            <span class="text-muted">{{ latest_label|trans({day: last|date('j F', false)}, 'methodology') }}</span>
+            {% if points[last].stale_share > 0 %}
+                <span class="small text-muted">· {{ 'series.stale_share'|trans({percent: (points[last].stale_share * 100)|round}, 'methodology') }}</span>
+            {% endif %}
+        </div>
+    {% endif %}
+    <svg class="series-chart w-100" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ (key ~ '.title')|trans({}, 'methodology') }}">
+        <defs>
+            <pattern id="{{ key }}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/>
+            </pattern>
+        </defs>
+        {% for value in [hi, lo] %}
+            {% set y = top + (hi - value) / (hi - lo) * plot %}
+            <line x1="{{ left }}" x2="{{ width - right }}" y1="{{ y|round(1) }}" y2="{{ y|round(1) }}" class="grid-line"/>
+            <text x="{{ left - 6 }}" y="{{ (y + 4)|round(1) }}" text-anchor="end" class="axis-label">{{ value }}</text>
+        {% endfor %}
+        {% for day in days %}
+            {% set x = left + loop.index0 * step %}
+            {% if day > reference and (loop.first or days[loop.index0 - 1] <= reference) %}
+                <rect class="not-reached" x="{{ (x - step / 2)|round(1) }}" y="{{ top }}" width="{{ (width - right - x + step / 2)|round(1) }}" height="{{ plot }}" fill="url(#{{ key }}-hatch)"><title>{{ 'series.legend_not_reached'|trans({}, 'methodology') }}</title></rect>
+            {% endif %}
+            {% if loop.index0 % 7 == 0 %}
+                <text x="{{ x|round(1) }}" y="{{ height - 6 }}" text-anchor="middle" class="axis-label">{{ day|date('j M', false) }}</text>
+            {% endif %}
+        {% endfor %}
+        {% for day in days %}
+            {% set next = days[loop.index0 + 1] ?? null %}
+            {% if points[day] is defined and next and points[next] is defined %}
+                {% set x1 = left + loop.index0 * step %}
+                {% set y1 = top + (hi - points[day].value) / (hi - lo) * plot %}
+                {% set y2 = top + (hi - points[next].value) / (hi - lo) * plot %}
+                <line class="segment{{ points[day].observed and points[next].observed ? '' : ' bridged' }}" x1="{{ x1|round(1) }}" y1="{{ y1|round(1) }}" x2="{{ (x1 + step)|round(1) }}" y2="{{ y2|round(1) }}"/>
+            {% endif %}
+        {% endfor %}
+        {% for day in days %}
+            {% if points[day] is defined %}
+                {% set point = points[day] %}
+                <circle class="point {{ point.observed ? 'observed' : 'not-observed' }}" data-day="{{ day }}" cx="{{ (left + loop.index0 * step)|round(1) }}" cy="{{ (top + (hi - point.value) / (hi - lo) * plot)|round(1) }}" r="3">
+                    <title>{{ day|date('j M', false) }}: {{ point.value }}{% if not point.observed %} · {{ 'series.not_observed'|trans({}, 'methodology') }}{% endif %}{% if point.stale_share > 0 %} · {{ 'series.stale_share'|trans({percent: (point.stale_share * 100)|round}, 'methodology') }}{% endif %}</title>
+                </circle>
+            {% endif %}
+        {% endfor %}
+    </svg>
+    {{ include('report/_series_legend.html.twig') }}
+</div>

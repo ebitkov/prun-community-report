@@ -54,6 +54,60 @@ cogc-programs:
     gaps: "A week is counted only once the program log has synced on or after its day; until then it is shown as not observed. A week missed while syncs failed is filled in by the next sync, because FIO keeps the recent periods."
     caveats: "Planets without a Chamber of Global Commerce, and those whose residents voted for no program, are not counted. Region membership is as of today."
 
+players-in-region:
+    title: "Players in Region"
+    latest: "players on {day}"
+    what: "The number of Companies with at least one Base in the Region, each day. Every Company is one player."
+    source: "FIO v2 planet Sites, collected daily and stored as the stretch of days each Base existed. Each reading is dated by the time FIO says the data was uploaded."
+    gaps: "On a day our sync did not observe the Sites, the value is bridged from the stored Bases: the last observation is carried forward until the next one. Such a day is drawn as a dimmed point on a dashed line. Days the month has not reached yet are hatched."
+    caveats: "A planet whose Sites data is older than {stale_sites_days} days is stale. Its Bases still count at their last known state, and each point shows the share of Bases on stale planets. Ghost plots count, because they are Bases a company holds. Region membership is as of today. There are no points before our first snapshot."
+    flags:
+        stale_sites: "On {days, plural, one {# day} other {# days}}, some Bases were on planets whose Sites data is older than {stale_sites_days} days (at most {max_percent}%). They are counted at their last known state."
+
+bases-in-region:
+    title: "Bases in Region"
+    latest: "Bases on {day}"
+    what: "The number of the Region's Sites claimed by a Company, each day."
+    source: "FIO v2 planet Sites, collected daily and stored as the stretch of days each Base existed. Each reading is dated by the time FIO says the data was uploaded."
+    gaps: "On a day our sync did not observe the Sites, the value is bridged from the stored Bases: the last observation is carried forward until the next one. Such a day is drawn as a dimmed point on a dashed line. Days the month has not reached yet are hatched."
+    caveats: "A planet whose Sites data is older than {stale_sites_days} days is stale. Its Bases still count at their last known state, and each point shows the share of Bases on stale planets. Ghost plots (Bases FIO lists without a plot) count. Region membership is as of today. There are no points before our first snapshot."
+    flags:
+        stale_sites: "On {days, plural, one {# day} other {# days}}, some Bases were on planets whose Sites data is older than {stale_sites_days} days (at most {max_percent}%). They are counted at their last known state."
+
+bases-per-player:
+    title: "Bases per player"
+    bases: "{bases, plural, one {# Base} other {# Bases}}"
+    players: "{players, plural, one {# player} other {# players}}"
+    total: "{players, plural, one {# player holds} other {# players hold}} {bases, plural, one {# Base} other {# Bases}} in the Region."
+    none: "No player holds a Base in the Region."
+    what: "How many players hold one, two, three or more Bases in the Region, on the last observed day of the month."
+    source: "FIO v2 planet Sites, collected daily and stored as the stretch of days each Base existed. Each reading is dated by the time FIO says the data was uploaded."
+    gaps: "The value is as of the last day our sync observed the Sites, with the Bases of planets it did not observe carried forward. A value is marked stale when its data is more than {max_age_days} days old."
+    caveats: "Only Bases in this Region count: a player with Bases in several Regions appears in each, with its Bases there. A planet whose Sites data is older than {stale_sites_days} days is counted at its last known state. Ghost plots count. Region membership is as of today."
+
+players-gained-lost:
+    title: "Players gained and lost"
+    gained: "gained"
+    lost: "lost"
+    totals: "{gained} gained, {lost} lost this month"
+    covers: "covers {from} – {to}"
+    spans: "Changes found after a gap:"
+    span: "{day}: {gained} gained, {lost} lost, {covers}"
+    what: "Players gained are Companies whose first Base in the Region appeared that day. Players lost are those whose last Base in the Region disappeared. A Base moved within the Region on the same day is neither. Leaving for another Region counts as a loss here and a gain there. A restart under a new Company counts as a loss plus a gain."
+    source: "Derived from the stored Bases of FIO v2 planet Sites. A change is dated by the FIO upload of the planet's Sites that revealed it."
+    gaps: "A planet's Sites can go unobserved for days. A change is then counted once, on the first day that observes it, and its point shows the span since the planet's previous upload, such as covers 4 – 6 December. A change whose date falls in a month that has already closed is counted on the 1st of the earliest Live Report, with its span. Days the month has not reached yet are hatched."
+    caveats: "Our first snapshot shows the Region as it already was, so it counts no gains: counting starts the day after. A move to a planet whose Sites are uploaded on a later day shows as a loss, then a gain. A planet whose Sites data is stale reveals its changes only with its next upload. Region membership is as of today."
+    flags:
+        carried: "{count, plural, one {# change was} other {# changes were}} found after an earlier month closed and counted on the 1st of this month."
+
+series:
+    not_observed: "not observed, bridged from the last observation"
+    stale_share: "{percent}% of Bases on stale planets"
+    no_points: "No day observed yet."
+    legend_observed: "observed"
+    legend_not_observed: "not observed (bridged)"
+    legend_not_reached: "not reached yet"
+
 about:
     title: "About this Report"
     region: "A Region is a fixed set of planets. A Report covers one Region for one calendar month."

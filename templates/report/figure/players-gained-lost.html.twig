@@ -1,0 +1,74 @@
+{# Gains as bars above the axis, losses below; not-observed days dimmed, days not reached yet hatched, and a change
+   found after a gap marked with the span it covers. #}
+{% set days = record.value.days %}
+{% set points = record.value.points %}
+{% set reference = record.value.reference %}
+{% set n = days|length %}
+{% set width = 640 %}{% set height = 180 %}
+{% set left = 44 %}{% set right = 8 %}{% set top = 14 %}{% set bottom = 22 %}
+{% set step = (width - left - right) / max(n, 1) %}
+{% set most = max(1, points is empty ? 1 : max(points|map(p => max(p.gained, p.lost)))) %}
+{% set half = (height - top - bottom) / 2 %}
+{% set axis = top + half %}
+{% set gained = points|reduce((sum, p) => sum + p.gained, 0) %}
+{% set lost = points|reduce((sum, p) => sum + p.lost, 0) %}
+<div id="players-gained-lost-value" class="daily-series">
+    {% if points is empty %}
+        <p class="text-muted mb-2">{{ 'series.no_points'|trans({}, 'methodology') }}</p>
+    {% else %}
+        <p class="mb-2 series-totals">{{ 'players-gained-lost.totals'|trans({gained: gained, lost: lost}, 'methodology') }}</p>
+    {% endif %}
+    <svg class="series-chart w-100" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-label="{{ 'players-gained-lost.title'|trans({}, 'methodology') }}">
+        <defs>
+            <pattern id="players-gained-lost-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/>
+            </pattern>
+        </defs>
+        <line x1="{{ left }}" x2="{{ width - right }}" y1="{{ axis }}" y2="{{ axis }}" class="grid-line"/>
+        <text x="{{ left - 6 }}" y="{{ top + 4 }}" text-anchor="end" class="axis-label">+{{ most }}</text>
+        <text x="{{ left - 6 }}" y="{{ axis + 4 }}" text-anchor="end" class="axis-label">0</text>
+        <text x="{{ left - 6 }}" y="{{ top + 2 * half + 4 }}" text-anchor="end" class="axis-label">−{{ most }}</text>
+        {% for day in days %}
+            {% set x = left + loop.index0 * step %}
+            {% if day > reference and (loop.first or days[loop.index0 - 1] <= reference) %}
+                <rect class="not-reached" x="{{ x|round(1) }}" y="{{ top }}" width="{{ (width - right - x)|round(1) }}" height="{{ 2 * half }}" fill="url(#players-gained-lost-hatch)"><title>{{ 'series.legend_not_reached'|trans({}, 'methodology') }}</title></rect>
+            {% endif %}
+            {% if loop.index0 % 7 == 0 %}
+                <text x="{{ (x + step / 2)|round(1) }}" y="{{ height - 6 }}" text-anchor="middle" class="axis-label">{{ day|date('j M', false) }}</text>
+            {% endif %}
+            {% if points[day] is defined %}
+                {% set point = points[day] %}
+                {% set covers = point.from ? 'players-gained-lost.covers'|trans({from: point.from|date('j M', false), to: day|date('j M', false)}, 'methodology') : null %}
+                <g class="day {{ point.observed ? 'observed' : 'not-observed' }}{{ covers ? ' spanned' }}" data-day="{{ day }}">
+                    <title>{{ day|date('j M', false) }}: {{ point.gained }} {{ 'players-gained-lost.gained'|trans({}, 'methodology') }}, {{ point.lost }} {{ 'players-gained-lost.lost'|trans({}, 'methodology') }}{% if not point.observed %} · {{ 'series.not_observed'|trans({}, 'methodology') }}{% endif %}{% if covers %} · {{ covers }}{% endif %}</title>
+                    <rect class="hit" x="{{ x|round(1) }}" y="{{ top }}" width="{{ step|round(1) }}" height="{{ 2 * half }}"/>
+                    {% if point.gained > 0 %}
+                        <rect class="bar gained" x="{{ (x + step * 0.2)|round(1) }}" y="{{ (axis - point.gained / most * half)|round(1) }}" width="{{ (step * 0.6)|round(1) }}" height="{{ (point.gained / most * half)|round(1) }}"/>
+                    {% endif %}
+                    {% if point.lost > 0 %}
+                        <rect class="bar lost" x="{{ (x + step * 0.2)|round(1) }}" y="{{ axis }}" width="{{ (step * 0.6)|round(1) }}" height="{{ (point.lost / most * half)|round(1) }}"/>
+                    {% endif %}
+                    {% if covers %}
+                        {% set start = max(0, days|filter(d => d < point.from)|length) %}
+                        <line class="span" x1="{{ (left + start * step + 1)|round(1) }}" x2="{{ (x + step - 1)|round(1) }}" y1="{{ top - 6 }}" y2="{{ top - 6 }}"/>
+                    {% endif %}
+                </g>
+            {% endif %}
+        {% endfor %}
+    </svg>
+    {{ include('report/_series_legend.html.twig') }}
+    {% set spanned = points|filter(p => p.from) %}
+    {% if spanned is not empty %}
+        <p class="small mb-0 mt-2">{{ 'players-gained-lost.spans'|trans({}, 'methodology') }}</p>
+        <ul class="small mb-0 spans">
+            {% for day, point in spanned %}
+                <li data-day="{{ day }}">{{ 'players-gained-lost.span'|trans({
+                    day: day|date('j M', false),
+                    gained: point.gained,
+                    lost: point.lost,
+                    covers: 'players-gained-lost.covers'|trans({from: point.from|date('j M', false), to: day|date('j M', false)}, 'methodology'),
+                }, 'methodology') }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>

@@ -209,6 +209,7 @@ final class ReportPageTest extends WebTestCase
         $world = new ReportWorld($this->entityManager);
         $hortus = $world->planet('HX-1', Region::Hortus);
         $world->base($hortus, $world->company('c1'), '2026-12-01');
+        $world->upload($hortus, '2026-12-01 08:00', '2026-12-01');
         $world->cogcPeriod($hortus, '2026-12-14 00:00', '2026-12-21 00:00', 'ADVERTISING_CHEMISTRY');
         $world->logDay('2026-12-21', SyncStatus::Ok, others: ['planets' => SyncStatus::Ok, 'cogc' => SyncStatus::Ok]);
         $world->flush();
@@ -219,7 +220,7 @@ final class ReportPageTest extends WebTestCase
         foreach (Region::cases() as $region) {
             $crawler = $this->client->request('GET', '/report/' . $region->value . '/12/2026');
             self::assertResponseIsSuccessful($region->value);
-            foreach (['planets-in-region', 'environment-distribution', 'cogc-programs'] as $key) {
+            foreach (['planets-in-region', 'environment-distribution', 'cogc-programs', 'players-in-region', 'bases-in-region', 'bases-per-player', 'players-gained-lost'] as $key) {
                 self::assertSame(1, $crawler->filter('h3#' . $key)->count(), $region->value . ' ' . $key);
                 self::assertSame(1, $crawler->filter('#' . $key . '-value')->count(), $region->value . ' ' . $key);
                 self::assertStringContainsString('How this is measured', $crawler->filter('h3#' . $key)->nextAll()->filter('details')->first()->text());
@@ -227,8 +228,13 @@ final class ReportPageTest extends WebTestCase
         }
 
         $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+        self::assertSame(['Planets', 'Players'], $crawler->filter('h2[id]')->each(static fn ($h2) => $h2->text()));
+        // Snapshot history starts with the upload on the 1st; only the 21st was logged, so the days before are bridged.
+        self::assertSame(21, $crawler->filter('#players-in-region-value circle.point')->count());
+        self::assertSame(20, $crawler->filter('#players-in-region-value circle.not-observed')->count());
+        self::assertSame('1', $crawler->filter('#players-in-region-value .series-latest')->text());
         self::assertSame(
-            ['Planets in Region', 'Environment distribution', 'COGC programs'],
+            ['Planets in Region', 'Environment distribution', 'COGC programs', 'Players in Region', 'Bases in Region', 'Bases per player', 'Players gained and lost'],
             $crawler->filter('h3')->each(static fn ($h3) => trim(explode('provisional', $h3->text())[0])),
         );
     }
@@ -289,6 +295,88 @@ final class ReportPageTest extends WebTestCase
         self::assertStringContainsString('every 7 days', $crawler->filter('h3#cogc-programs')->nextAll()->filter('details')->first()->text());
     }
 
+    public function testTheDailySnapshotSeriesShowGaps(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $points = [];
+        foreach (range(1, 20) as $day) {
+            $points[sprintf('2026-12-%02d', $day)] = ['value' => 100 + $day, 'observed' => !in_array($day, [5, 6], true), 'stale_share' => 20 === $day ? 0.125 : 0.0];
+        }
+        $this->record(Region::Hortus, '2026-12-01', 'players-in-region', ['sites' => '2026-12-20'], [
+            'days' => $this->decemberDays(),
+            'reference' => '2026-12-20',
+            'points' => $points,
+        ], [new Flag('stale_sites', ['days' => 1, 'max_percent' => 13])]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Daily series · players', $crawler->filter('#players-in-region-box')->text());
+        self::assertSame('120', $crawler->filter('#players-in-region-value .series-latest')->text());
+        self::assertStringContainsString('players on 20 December', $crawler->filter('#players-in-region-value')->text());
+        self::assertStringContainsString('13% of Bases on stale planets', $crawler->filter('#players-in-region-value')->text());
+        self::assertSame(20, $crawler->filter('#players-in-region-value circle.point')->count());
+        self::assertSame(['2026-12-05', '2026-12-06'], $crawler->filter('#players-in-region-value circle.not-observed')->each(static fn ($c) => $c->attr('data-day')));
+        // The segments into, between and out of the two bridged days are dashed.
+        self::assertSame(3, $crawler->filter('#players-in-region-value line.segment.bridged')->count());
+        self::assertSame(19, $crawler->filter('#players-in-region-value line.segment')->count());
+        self::assertSame(1, $crawler->filter('#players-in-region-value rect.not-reached')->count());
+        self::assertStringContainsString('some Bases were on planets whose Sites data is older than 30 days (at most 13%)', $crawler->filter('h3#players-in-region')->nextAll()->filter('.figure-flags')->first()->text());
+        $note = $crawler->filter('h3#players-in-region')->nextAll()->filter('details')->first()->text();
+        self::assertStringContainsString('bridged', $note);
+        self::assertStringContainsString('older than 30 days is stale', $note);
+    }
+
+    public function testPlayersGainedAndLostShowTheirSpans(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $points = [];
+        foreach (range(2, 20) as $day) {
+            $points[sprintf('2026-12-%02d', $day)] = ['gained' => 0, 'lost' => 0, 'observed' => !in_array($day, [4, 5, 6], true), 'from' => null];
+        }
+        $points['2026-12-07'] = ['gained' => 2, 'lost' => 1, 'observed' => true, 'from' => '2026-12-04'];
+        $points['2026-12-10']['gained'] = 1;
+        $this->record(Region::Hortus, '2026-12-01', 'players-gained-lost', ['sites' => '2026-12-20'], [
+            'days' => $this->decemberDays(),
+            'reference' => '2026-12-20',
+            'points' => $points,
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('3 gained, 1 lost this month', $crawler->filter('#players-gained-lost-value .series-totals')->text());
+        self::assertSame(2, $crawler->filter('#players-gained-lost-value rect.bar.gained')->count());
+        self::assertSame(1, $crawler->filter('#players-gained-lost-value rect.bar.lost')->count());
+        self::assertSame(3, $crawler->filter('#players-gained-lost-value g.day.not-observed')->count());
+        self::assertSame(1, $crawler->filter('#players-gained-lost-value g.spanned line.span')->count());
+        self::assertSame('7 Dec: 2 gained, 1 lost, covers 4 Dec – 7 Dec', $crawler->filter('#players-gained-lost-value .spans li')->text());
+        self::assertSame(1, $crawler->filter('#players-gained-lost-value rect.not-reached')->count());
+        $note = $crawler->filter('h3#players-gained-lost')->nextAll()->filter('details')->first()->text();
+        self::assertStringContainsString('moved within the Region on the same day is neither', $note);
+        self::assertStringContainsString('earliest Live Report', $note);
+    }
+
+    public function testBasesPerPlayer(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $this->record(Region::Hortus, '2026-12-01', 'bases-per-player', ['sites' => '2026-12-20'], [
+            'distribution' => [['bases' => 1, 'players' => 12], ['bases' => 2, 'players' => 3], ['bases' => 5, 'players' => 1]],
+            'players' => 16,
+            'bases' => 23,
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Month-end value · players', $crawler->filter('#bases-per-player-box')->text());
+        self::assertStringContainsString('16 players hold 23 Bases in the Region.', $crawler->filter('#bases-per-player-value')->text());
+        self::assertSame(['1 Base', '2 Bases', '5 Bases'], $crawler->filter('#bases-per-player-value tr th')->each(static fn ($th) => $th->text()));
+        self::assertSame('12 players', $crawler->filter('#bases-per-player-value tr[data-bases="1"] .players')->text());
+        self::assertSame('1 player', $crawler->filter('#bases-per-player-value tr[data-bases="5"] .players')->text());
+        self::assertSame(0, $crawler->filter('h3#bases-per-player .stale-mark')->count());
+    }
+
     public function testTheOldChartsAreGone(): void
     {
         self::mockTime('2026-12-21 10:00:00');
@@ -303,8 +391,9 @@ final class ReportPageTest extends WebTestCase
     /**
      * @param array<string, string> $asOf
      * @param array<string, mixed>  $value
+     * @param list<Flag>            $flags
      */
-    private function record(Region $region, string $month, string $figure, array $asOf, array $value): void
+    private function record(Region $region, string $month, string $figure, array $asOf, array $value, array $flags = []): void
     {
         $utc = new DateTimeZone('UTC');
         $this->client->getKernel()->boot();
@@ -314,10 +403,19 @@ final class ReportPageTest extends WebTestCase
         $report->record($figure, new FigureResult(
             $value,
             array_map(static fn (string $d) => new DateTimeImmutable($d, $utc), $asOf),
+            $flags,
         ), new DateTimeImmutable('now', $utc));
         $entityManager->persist($report);
         $entityManager->flush();
         $entityManager->clear();
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function decemberDays(): array
+    {
+        return array_map(static fn (int $day) => sprintf('2026-12-%02d', $day), range(1, 31));
     }
 
     /**

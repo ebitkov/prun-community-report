@@ -195,3 +195,34 @@ header {
     display: inline-flex;
     align-items: center;
 }
+
+/* Daily series charts: observed points solid, not-observed (bridged) ones dimmed on a dashed line, days not reached
+   yet hatched. */
+.series-chart {
+    max-height: 14rem;
+    overflow: visible;
+
+    .grid-line { stroke: var(--bs-border-color); stroke-width: 1; }
+    .axis-label { font-size: 11px; fill: var(--bs-secondary-color); }
+    .hatch-line { stroke: var(--bs-border-color); stroke-width: 2; }
+    .segment { stroke: var(--bs-primary); stroke-width: 1.5; }
+    .segment.bridged { stroke-dasharray: 4 3; opacity: .5; }
+    .point { fill: var(--bs-primary); }
+    .point.not-observed { opacity: .35; }
+    .hit { fill: transparent; }
+    .bar.gained { fill: var(--bs-success); }
+    .bar.lost { fill: var(--bs-danger); }
+    .day.not-observed .bar { opacity: .35; }
+    .span { stroke: var(--bs-secondary-color); stroke-width: 1.5; }
+}
+
+.series-legend .legend-swatch {
+    display: inline-block;
+    width: .9rem;
+    height: .6rem;
+    vertical-align: middle;
+    background: var(--bs-primary);
+
+    &.not-observed { opacity: .35; }
+    &.not-reached { background: repeating-linear-gradient(45deg, var(--bs-border-color) 0 2px, transparent 2px 5px); }
+}
