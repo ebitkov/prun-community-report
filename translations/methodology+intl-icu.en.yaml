@@ -1,0 +1,28 @@
+planets-in-region:
+    what: "Settled planets are those with at least one Base on the last observed day of the month. Unsettled planets are the rest of the Region's planets."
+    source: "FIO v2 planet Sites, collected daily. Each reading is dated by the time FIO says the data was uploaded."
+    gaps: "On a day with no observation, the last observation is carried forward. A value is marked stale when its data is more than {max_age_days} days old."
+    caveats: "A planet whose Sites data is older than {stale_sites_days} days is counted at its last known state. Ghost plots count, because they are Bases a company holds. Region membership is as of today."
+    flags:
+        stale_sites: "{count, plural, one {# settled planet has} other {# settled planets have}} Sites data older than {stale_sites_days} days; counted at its last known state."
+
+about:
+    region: "A Region is a fixed set of planets. A Report covers one Region for one calendar month."
+    sync: "Data is synced once a day. Every day in a Report is a UTC day."
+    gaps_legend: "A day with no observation is drawn as a gap. Figures that carry the last observation forward say so under How this is measured."
+    live: "A Live Report has not closed yet. It is usually the current month, and in the first days of a month also the previous one. Its figures are provisional and are updated after each sync that does not fail."
+    closed: "A Closed Report is a month that has ended and closed a few days into the following month, to let late data arrive. Its figures are frozen and never change, even if the data behind them is corrected later."
+
+data_gaps:
+    title: "Data gaps this month"
+    days: "No data was observed on {days}."
+    figures: "These Figures have a flag or a stale mark: {figures}."
+
+report:
+    live_banner: "Figures are provisional and update daily. Data as of {as_of}. This Report closes on {closes_on}; after that its figures are frozen."
+    closed_banner: "Closed on {closed_on}. These figures are frozen and will not change."
+    provisional: "provisional"
+    stale: "stale: the data is more than {max_age_days} days old"
+    not_available: "Not available for this month."
+    not_computed: "Not computed yet."
+    how_measured: "How this is measured"
