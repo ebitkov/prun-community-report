@@ -76,4 +76,19 @@ final class SyncRunLogTest extends DatabaseTestCase
         $log->save(new Run($day));
         self::assertTrue($log->isOk($day));
     }
+
+    public function testStatusOf(): void
+    {
+        $log = self::service(SyncRunLog::class);
+        $day = new DateTimeImmutable('2026-12-21');
+
+        self::assertNull($log->statusOf($day));
+
+        self::mockTime('2026-12-21 05:00:00 UTC');
+        $run = new Run($day);
+        $run->record('sites', SyncStatus::Degraded);
+        $log->save($run);
+
+        self::assertSame(SyncStatus::Degraded, $log->statusOf($day));
+    }
 }

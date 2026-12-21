@@ -20,7 +20,12 @@ final readonly class SyncRunLog
 
     public function isOk(DateTimeImmutable $date): bool
     {
-        return SyncStatus::Ok === $this->find($date)?->getStatus();
+        return SyncStatus::Ok === $this->statusOf($date);
+    }
+
+    public function statusOf(DateTimeImmutable $date): ?SyncStatus
+    {
+        return $this->find($date)?->getStatus();
     }
 
     /**
