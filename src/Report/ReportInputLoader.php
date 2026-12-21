@@ -6,9 +6,11 @@ use App\Entity\Planet;
 use App\Entity\SyncRun;
 use App\Region;
 use App\Repository\BaseIntervalRepository;
+use App\Repository\CogcPeriodRepository;
 use App\Repository\Planet\SitesUploadRepository;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -23,12 +25,14 @@ final readonly class ReportInputLoader
         private EntityManagerInterface $entityManager,
         private BaseIntervalRepository $baseIntervals,
         private SitesUploadRepository $sitesUploads,
+        private CogcPeriodRepository $cogcPeriods,
     ) {
     }
 
     public function load(Region $region, DateTimeImmutable $month, DateTimeImmutable $referenceDate): ReportInput
     {
-        $planets = $this->planetIds($region);
+        $environments = $this->environments($region);
+        $planets = array_keys($environments);
 
         $windowStart = self::windowStart($month);
         $bases = [];
@@ -51,6 +55,8 @@ final readonly class ReportInputLoader
             $bases,
             $this->sitesUploads->latestUploadByPlanet($planets, $referenceDate),
             $this->days($windowStart, $referenceDate),
+            $environments,
+            $this->cogcSpans($planets, $month, $referenceDate),
         );
     }
 
@@ -60,13 +66,13 @@ final readonly class ReportInputLoader
     }
 
     /**
-     * @return list<int>
+     * @return array<int, PlanetEnvironment> the Region's planets by id, in id order
      */
-    private function planetIds(Region $region): array
+    private function environments(Region $region): array
     {
-        /** @var list<array{id: int}> $rows */
+        /** @var list<array{id: int, hasSurface: bool, temperature: float, gravity: float, pressure: float, fertility: float}> $rows */
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('planet.id')
+            ->select('planet.id', 'planet.hasSurface', 'planet.temperature', 'planet.gravity', 'planet.pressure', 'planet.fertility')
             ->from(Planet::class, 'planet')
             ->where('planet.region = :region')
             ->setParameter('region', $region)
@@ -74,7 +80,43 @@ final readonly class ReportInputLoader
             ->getQuery()
             ->getArrayResult();
 
-        return array_map(static fn (array $row): int => $row['id'], $rows);
+        $environments = [];
+        foreach ($rows as $row) {
+            $environments[(int) $row['id']] = new PlanetEnvironment(
+                (int) $row['id'],
+                (bool) $row['hasSurface'],
+                (float) $row['temperature'],
+                (float) $row['gravity'],
+                (float) $row['pressure'],
+                (float) $row['fertility'],
+            );
+        }
+
+        return $environments;
+    }
+
+    /**
+     * @param list<int> $planets
+     *
+     * @return list<CogcSpan> the periods that overlap the month up to the end of the reference date
+     */
+    private function cogcSpans(array $planets, DateTimeImmutable $month, DateTimeImmutable $referenceDate): array
+    {
+        $utc = new DateTimeZone('UTC');
+        $from = new DateTimeImmutable($month->format('Y-m-d'), $utc);
+        $to = (new DateTimeImmutable($referenceDate->format('Y-m-d'), $utc))->modify('+1 day');
+
+        $spans = [];
+        foreach ($this->cogcPeriods->findOverlapping($planets, $from, $to) as $period) {
+            $spans[] = new CogcSpan(
+                (int) $period->getPlanet()->getId(),
+                $period->getStartsAt(),
+                $period->getEndsAt(),
+                $period->getProgram(),
+            );
+        }
+
+        return $spans;
     }
 
     /**

@@ -1,0 +1,26 @@
+{% set classes = {rocky: 'bg-success', gaseous: 'bg-danger', low: 'bg-info', normal: 'bg-success', high: 'bg-danger', infertile: 'bg-secondary'} %}
+{% set fertilityClasses = {infertile: 'bg-secondary', low: 'bg-warning', normal: 'bg-info', high: 'bg-success'} %}
+<div id="environment-distribution-value" class="d-flex flex-column gap-3">
+    {% for dimension, buckets in record.value %}
+        {% set total = buckets|reduce((sum, count) => sum + count, 0) %}
+        <div class="environment-dimension" data-dimension="{{ dimension }}">
+            <div class="d-flex justify-content-between small mb-1">
+                <span class="fw-semibold">{{ ('environment-distribution.dimensions.' ~ dimension)|trans({}, 'methodology') }}</span>
+                <span class="text-muted">
+                    {% for bucket, count in buckets %}
+                        <span class="environment-bucket" data-bucket="{{ bucket }}">{{ count }} {{ ('environment-distribution.buckets.' ~ bucket)|trans({}, 'methodology') }}</span>{% if not loop.last %} · {% endif %}
+                    {% endfor %}
+                </span>
+            </div>
+            <div class="progress-stacked" role="img" aria-label="{{ ('environment-distribution.dimensions.' ~ dimension)|trans({}, 'methodology') }}">
+                {% for bucket, count in buckets %}
+                    {% if total > 0 and count > 0 %}
+                        <div class="progress" style="width: {{ (count / total * 100)|round(1) }}%">
+                            <div class="progress-bar {{ dimension == 'fertility' ? fertilityClasses[bucket] : classes[bucket] }}"></div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</div>

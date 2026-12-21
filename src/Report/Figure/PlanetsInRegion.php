@@ -8,10 +8,12 @@ use App\Report\Flag;
 use App\Report\ReportInput;
 use App\Report\Section;
 use App\Report\Shape;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
 /**
  * How many of the Region's planets are settled, as of the latest observed day of the sites data.
  */
+#[AsTaggedItem(priority: 300)]
 final class PlanetsInRegion implements Figure
 {
     public const int STALE_SITES_DAYS = 30;

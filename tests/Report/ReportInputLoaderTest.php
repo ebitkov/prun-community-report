@@ -5,12 +5,15 @@ namespace App\Tests\Report;
 use App\Entity\Planet;
 use App\Region;
 use App\Report\BaseSpan;
+use App\Report\CogcSpan;
+use App\Report\PlanetEnvironment;
 use App\Report\ReportInput;
 use App\Report\ReportInputLoader;
 use App\Sync\SyncStatus;
 use App\Tests\DatabaseTestCase;
 use DateTimeImmutable;
 use DateTimeZone;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ReportInputLoaderTest extends DatabaseTestCase
 {
@@ -112,6 +115,56 @@ final class ReportInputLoaderTest extends DatabaseTestCase
             '2026-12-19' => ['sites' => SyncStatus::Ok],
             '2026-12-20' => ['sites' => SyncStatus::Failed],
         ], $days);
+    }
+
+    public function testEnvironmentsOfTheRegionsPlanets(): void
+    {
+        $planet = $this->world->planet('HO-001a', Region::Hortus)
+            ->setHasSurface(false)->setTemperature(-40.5)->setGravity(0.2)->setPressure(3)->setFertility(0.25);
+        $this->world->planet('AN-001a', Region::Antares);
+        $this->world->flush();
+
+        self::assertEquals(
+            [$planet->getId() => new PlanetEnvironment((int) $planet->getId(), false, -40.5, 0.2, 3.0, 0.25)],
+            $this->load()->environments,
+        );
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function timezones(): iterable
+    {
+        yield 'UTC' => ['UTC'];
+        yield 'west of UTC' => ['America/New_York'];
+        yield 'east of UTC' => ['Asia/Tokyo'];
+    }
+
+    #[DataProvider('timezones')]
+    public function testCogcPeriodsOverlappingTheMonthUpToTheReference(string $timezone): void
+    {
+        $original = date_default_timezone_get();
+        date_default_timezone_set($timezone);
+        try {
+            $planet = $this->world->planet('HO-001a', Region::Hortus);
+            $other = $this->world->planet('AN-001a', Region::Antares);
+            $this->world->cogcPeriod($planet, '2026-11-17 12:00', '2026-11-24 12:00', 'ADVERTISING_CHEMISTRY');
+            $this->world->cogcPeriod($planet, '2026-11-24 12:00', '2026-12-01 12:00', 'ADVERTISING_METALLURGY');
+            $this->world->cogcPeriod($planet, '2026-12-21 12:00', '2026-12-28 12:00', 'ADVERTISING_METALLURGY');
+            $this->world->cogcPeriod($planet, '2026-12-22 00:00', '2026-12-29 00:00', 'ADVERTISING_AGRICULTURE');
+            $this->world->cogcPeriod($other, '2026-12-01 00:00', '2026-12-08 00:00', 'ADVERTISING_CHEMISTRY');
+            $this->world->flush();
+
+            $periods = $this->load(new DateTimeImmutable('2026-12-21', new DateTimeZone('UTC')))->cogcPeriods;
+
+            $utc = new DateTimeZone('UTC');
+            self::assertEquals([
+                new CogcSpan((int) $planet->getId(), new DateTimeImmutable('2026-11-24 12:00', $utc), new DateTimeImmutable('2026-12-01 12:00', $utc), 'ADVERTISING_METALLURGY'),
+                new CogcSpan((int) $planet->getId(), new DateTimeImmutable('2026-12-21 12:00', $utc), new DateTimeImmutable('2026-12-28 12:00', $utc), 'ADVERTISING_METALLURGY'),
+            ], $periods);
+        } finally {
+            date_default_timezone_set($original);
+        }
     }
 
     private function load(?DateTimeImmutable $reference = null): ReportInput

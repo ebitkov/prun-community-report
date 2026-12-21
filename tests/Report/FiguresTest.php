@@ -15,4 +15,14 @@ class FiguresTest extends KernelTestCase
         $this->assertInstanceOf(PlanetsInRegion::class, $figures->get('planets-in-region'));
         $this->assertSame(['planets'], array_keys($figures->bySection()));
     }
+
+    public function testThePlanetsSectionInReportOrder(): void
+    {
+        $figures = self::getContainer()->get(Figures::class);
+
+        $this->assertSame(
+            ['planets-in-region', 'environment-distribution', 'cogc-programs'],
+            array_map(static fn ($figure) => $figure->key(), $figures->bySection()['planets']),
+        );
+    }
 }

@@ -3,6 +3,7 @@
 namespace App\Tests\Report;
 
 use App\Entity\BaseInterval;
+use App\Entity\CogcPeriod;
 use App\Entity\Company;
 use App\Entity\Planet;
 use App\Entity\Planet\SitesUpload;
@@ -61,10 +62,23 @@ final class ReportWorld
         return $this->persist(new SitesUpload($planet, new DateTimeImmutable($uploadedAt, new DateTimeZone('UTC')), self::day($observedOn)));
     }
 
-    public function logDay(string $date, SyncStatus $sites, ?SyncStatus $overall = null): SyncRun
+    public function cogcPeriod(Planet $planet, string $startsAt, string $endsAt, string $program): CogcPeriod
+    {
+        $utc = new DateTimeZone('UTC');
+
+        return $this->persist(new CogcPeriod($planet, new DateTimeImmutable($startsAt, $utc), new DateTimeImmutable($endsAt, $utc), $program));
+    }
+
+    /**
+     * @param array<string, SyncStatus> $others the day's other datasets, by name
+     */
+    public function logDay(string $date, SyncStatus $sites, ?SyncStatus $overall = null, array $others = []): SyncRun
     {
         $run = new SyncRun(self::day($date), $overall ?? $sites, new DateTimeImmutable($date . ' 06:00', new DateTimeZone('UTC')));
         $run->recordDataset('sites', $sites, null);
+        foreach ($others as $name => $status) {
+            $run->recordDataset($name, $status, null);
+        }
 
         return $this->persist($run);
     }

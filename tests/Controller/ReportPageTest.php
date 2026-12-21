@@ -209,7 +209,8 @@ final class ReportPageTest extends WebTestCase
         $world = new ReportWorld($this->entityManager);
         $hortus = $world->planet('HX-1', Region::Hortus);
         $world->base($hortus, $world->company('c1'), '2026-12-01');
-        $world->logDay('2026-12-21', SyncStatus::Ok);
+        $world->cogcPeriod($hortus, '2026-12-14 00:00', '2026-12-21 00:00', 'ADVERTISING_CHEMISTRY');
+        $world->logDay('2026-12-21', SyncStatus::Ok, others: ['planets' => SyncStatus::Ok, 'cogc' => SyncStatus::Ok]);
         $world->flush();
         $phase = self::getContainer()->get(MaterializePhase::class);
         self::assertInstanceOf(MaterializePhase::class, $phase);
@@ -218,8 +219,74 @@ final class ReportPageTest extends WebTestCase
         foreach (Region::cases() as $region) {
             $crawler = $this->client->request('GET', '/report/' . $region->value . '/12/2026');
             self::assertResponseIsSuccessful($region->value);
-            self::assertSame(1, $crawler->filter('h3#planets-in-region')->count(), $region->value);
+            foreach (['planets-in-region', 'environment-distribution', 'cogc-programs'] as $key) {
+                self::assertSame(1, $crawler->filter('h3#' . $key)->count(), $region->value . ' ' . $key);
+                self::assertSame(1, $crawler->filter('#' . $key . '-value')->count(), $region->value . ' ' . $key);
+                self::assertStringContainsString('How this is measured', $crawler->filter('h3#' . $key)->nextAll()->filter('details')->first()->text());
+            }
         }
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+        self::assertSame(
+            ['Planets in Region', 'Environment distribution', 'COGC programs'],
+            $crawler->filter('h3')->each(static fn ($h3) => trim(explode('provisional', $h3->text())[0])),
+        );
+    }
+
+    public function testTheEnvironmentDistribution(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $this->record(Region::Hortus, '2026-12-01', 'environment-distribution', ['planets' => '2026-12-20'], [
+            'surface' => ['rocky' => 3, 'gaseous' => 1],
+            'temperature' => ['low' => 1, 'normal' => 2, 'high' => 1],
+            'gravity' => ['low' => 0, 'normal' => 4, 'high' => 0],
+            'pressure' => ['low' => 2, 'normal' => 2, 'high' => 0],
+            'fertility' => ['infertile' => 2, 'low' => 1, 'normal' => 0, 'high' => 1],
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Month-end value · planets', $crawler->filter('#environment-distribution-box')->text());
+        self::assertSame('3 rocky', $crawler->filter('[data-dimension="surface"] [data-bucket="rocky"]')->text());
+        self::assertSame('2 not fertile', $crawler->filter('[data-dimension="fertility"] [data-bucket="infertile"]')->text());
+        self::assertSame(5, $crawler->filter('#environment-distribution-value .environment-dimension')->count());
+        $note = $crawler->filter('h3#environment-distribution')->nextAll()->filter('details')->first()->text();
+        self::assertStringContainsString('below -25 °C', $note);
+        self::assertStringContainsString('above 2.5 g', $note);
+        self::assertStringContainsString('below 80%', $note);
+    }
+
+    public function testTheCogcPrograms(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $this->record(Region::Hortus, '2026-12-01', 'cogc-programs', ['cogc' => '2026-12-20'], [
+            'days' => ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22', '2026-12-29'],
+            'counts' => [
+                '2026-12-01' => ['ADVERTISING_CHEMISTRY' => 2],
+                '2026-12-08' => ['ADVERTISING_CHEMISTRY' => 1, 'WORKFORCE_PIONEERS' => 3],
+                '2026-12-15' => [],
+            ],
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Weekly series · planets', $crawler->filter('#cogc-programs-box')->text());
+        self::assertSame(
+            ['Program', '1 Dec', '8 Dec', '15 Dec', '22 Dec', '29 Dec'],
+            $crawler->filter('#cogc-programs-value thead th')->each(static fn ($th) => $th->text()),
+        );
+        self::assertSame(
+            ['Chemistry', '2', '1', '0', '·', '·'],
+            $crawler->filter('#cogc-programs-value [data-program="ADVERTISING_CHEMISTRY"] > *')->each(static fn ($cell) => $cell->text()),
+        );
+        self::assertSame(
+            ['Pioneers', '0', '3', '0', '·', '·'],
+            $crawler->filter('#cogc-programs-value [data-program="WORKFORCE_PIONEERS"] > *')->each(static fn ($cell) => $cell->text()),
+        );
+        self::assertSame(0, $crawler->filter('h3#cogc-programs .stale-mark')->count());
+        self::assertStringContainsString('every 7 days', $crawler->filter('h3#cogc-programs')->nextAll()->filter('details')->first()->text());
     }
 
     public function testTheOldChartsAreGone(): void
@@ -231,6 +298,26 @@ final class ReportPageTest extends WebTestCase
 
         self::assertSelectorNotExists('[data-live-name-value="chart:planets"]');
         self::assertSelectorNotExists('[data-live-name-value="chart:workforce-costs"]');
+    }
+
+    /**
+     * @param array<string, string> $asOf
+     * @param array<string, mixed>  $value
+     */
+    private function record(Region $region, string $month, string $figure, array $asOf, array $value): void
+    {
+        $utc = new DateTimeZone('UTC');
+        $this->client->getKernel()->boot();
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $entityManager);
+        $report = new Report($region, new DateTimeImmutable($month, $utc));
+        $report->record($figure, new FigureResult(
+            $value,
+            array_map(static fn (string $d) => new DateTimeImmutable($d, $utc), $asOf),
+        ), new DateTimeImmutable('now', $utc));
+        $entityManager->persist($report);
+        $entityManager->flush();
+        $entityManager->clear();
     }
 
     /**

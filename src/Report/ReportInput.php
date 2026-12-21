@@ -17,6 +17,8 @@ final readonly class ReportInput
      * @param list<BaseSpan>                              $bases
      * @param array<int, DateTimeImmutable>               $lastUploadOn by planet id
      * @param array<string, array<string, SyncStatus>>    $days         Y-m-d => dataset => status, every logged day up to the reference date
+     * @param array<int, PlanetEnvironment>               $environments by planet id, the Region's planets as stored today
+     * @param list<CogcSpan>                              $cogcPeriods  the COGC program periods on the Region's planets that overlap the month
      */
     public function __construct(
         public Region $region,
@@ -26,6 +28,8 @@ final readonly class ReportInput
         public array $bases,
         public array $lastUploadOn,
         public array $days,
+        public array $environments = [],
+        public array $cogcPeriods = [],
     ) {
     }
 

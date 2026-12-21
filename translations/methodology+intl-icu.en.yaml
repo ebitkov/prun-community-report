@@ -9,6 +9,51 @@ planets-in-region:
     flags:
         stale_sites: "{count, plural, one {# settled planet has} other {# settled planets have}} Sites data older than {stale_sites_days} days; counted at its last known state."
 
+environment-distribution:
+    title: "Environment distribution"
+    dimensions:
+        surface: "Surface"
+        temperature: "Temperature"
+        gravity: "Gravity"
+        pressure: "Pressure"
+        fertility: "Fertility"
+    buckets:
+        rocky: "rocky"
+        gaseous: "gaseous"
+        low: "low"
+        normal: "normal"
+        high: "high"
+        infertile: "not fertile"
+    what: "The Region's planets by environment: a rocky or gaseous surface; low, normal or high temperature, gravity and pressure; and low, normal or high fertility, or none."
+    source: "FIO planets, synced daily. FIO keeps only each planet's current environment, which the game does not change."
+    gaps: "The value is as of the last day the planets synced. A value is marked stale when its data is more than {max_age_days} days old."
+    caveats: "Temperature is low below {temperature_low} °C and high above {temperature_high} °C, gravity below {gravity_low} g and above {gravity_high} g, pressure below {pressure_low} atm and above {pressure_high} atm: past these limits the game asks for extra building materials. Fertility is the factor farms grow at, low below {fertility_low}% and high above {fertility_high}%. A value on a limit counts as normal. Region membership is as of today."
+
+cogc-programs:
+    title: "COGC programs"
+    program: "Program"
+    not_observed: "not observed yet"
+    none: "No planet of the Region runs a program."
+    programs:
+        ADVERTISING_AGRICULTURE: "Agriculture"
+        ADVERTISING_CHEMISTRY: "Chemistry"
+        ADVERTISING_CONSTRUCTION: "Construction"
+        ADVERTISING_ELECTRONICS: "Electronics"
+        ADVERTISING_FOOD_INDUSTRIES: "Food Industries"
+        ADVERTISING_FUEL_REFINING: "Fuel Refining"
+        ADVERTISING_MANUFACTURING: "Manufacturing"
+        ADVERTISING_METALLURGY: "Metallurgy"
+        ADVERTISING_RESOURCE_EXTRACTION: "Resource Extraction"
+        WORKFORCE_PIONEERS: "Pioneers"
+        WORKFORCE_SETTLERS: "Settlers"
+        WORKFORCE_TECHNICIANS: "Technicians"
+        WORKFORCE_ENGINEERS: "Engineers"
+        WORKFORCE_SCIENTISTS: "Scientists"
+    what: "The number of the Region's planets running each Chamber of Global Commerce program, counted at 00:00 UTC on the 1st of the month and every {week_days} days after it."
+    source: "FIO's COGC program log: the program periods FIO lists for each planet, synced daily into a stored series. At launch it loaded every period FIO still held."
+    gaps: "A week is counted only once the program log has synced on or after its day; until then it is shown as not observed. A week missed while syncs failed is filled in by the next sync, because FIO keeps the recent periods."
+    caveats: "Planets without a Chamber of Global Commerce, and those whose residents voted for no program, are not counted. Region membership is as of today."
+
 about:
     title: "About this Report"
     region: "A Region is a fixed set of planets. A Report covers one Region for one calendar month."

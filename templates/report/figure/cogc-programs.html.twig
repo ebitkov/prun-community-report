@@ -1,0 +1,35 @@
+{% set days = record.value.days %}
+{% set counts = record.value.counts %}
+{% set programs = [] %}
+{% for week in counts %}{% for program, count in week %}{% if program not in programs %}{% set programs = programs|merge([program]) %}{% endif %}{% endfor %}{% endfor %}
+<div id="cogc-programs-value" class="table-responsive">
+    {% if counts is not empty and programs is empty %}
+        <p class="text-muted mb-2">{{ 'cogc-programs.none'|trans({}, 'methodology') }}</p>
+    {% endif %}
+    <table class="table table-sm mb-0">
+        <thead>
+            <tr>
+                <th scope="col">{{ 'cogc-programs.program'|trans({}, 'methodology') }}</th>
+                {% for day in days %}
+                    <th scope="col" class="text-end{{ counts[day] is not defined ? ' text-muted not-observed' }}">{{ day|date('j M', false) }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for program in programs|sort %}
+                {% set labelKey = 'cogc-programs.programs.' ~ program %}
+                {% set label = labelKey|trans({}, 'methodology') %}
+                <tr data-program="{{ program }}">
+                    <th scope="row" class="fw-normal">{{ label == labelKey ? program|replace({'_': ' '})|lower|capitalize : label }}</th>
+                    {% for day in days %}
+                        {% if counts[day] is defined %}
+                            <td class="text-end">{{ counts[day][program] ?? 0 }}</td>
+                        {% else %}
+                            <td class="text-end text-muted not-observed" title="{{ 'cogc-programs.not_observed'|trans({}, 'methodology') }}">·</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
