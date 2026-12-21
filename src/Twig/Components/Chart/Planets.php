@@ -3,6 +3,7 @@
 namespace App\Twig\Components\Chart;
 
 use App\Bootstrap;
+use App\Entity\BaseInterval;
 use App\Entity\Planet;
 use App\Region;
 use App\Repository\PlanetRepository;
@@ -17,6 +18,9 @@ use Symfony\UX\LiveComponent\DefaultActionTrait;
 final class Planets
 {
     use DefaultActionTrait;
+
+    private const string OPEN_BASE_DQL = 'SELECT 1 FROM ' . BaseInterval::class
+        . ' base WHERE base.planet = planet AND base.closedOn IS NULL';
 
     #[LiveProp(writable: true)]
     public string $view = 'colonization';
@@ -63,17 +67,14 @@ final class Planets
             ->setParameter('region', Region::from($this->region))
             ->getQuery()->getSingleScalarResult();
 
-        // Inhabited Planets (at least one player base)
-        $_qb = $this->planetRepository
+        // Inhabited planets: at least one open Base interval
+        $inhabited = (int) $this->planetRepository
             ->createQueryBuilder('planet')
-            ->select('planet.id, count(site.id)')
-            ->join('planet.sites', 'site')
-            ->where('site.owner IS NOT NULL')
-            ->andWhere('planet.region = :region')
+            ->select('count(planet.id)')
+            ->where('planet.region = :region')
+            ->andWhere(sprintf('EXISTS (%s)', self::OPEN_BASE_DQL))
             ->setParameter('region', Region::from($this->region))
-            ->groupBy('planet');
-
-        $inhabited = count($_qb->getQuery()->getResult());
+            ->getQuery()->getSingleScalarResult();
 
         $chart->setData([
             'labels' => [
@@ -326,19 +327,9 @@ final class Planets
             ->setParameter('region', Region::from($this->region));
 
         if ($this->includeOnlyColonized) {
-            $_qb->join('planet.sites', 'site')
-                ->addSelect('site')
-                ->andWhere('site.owner IS NOT NULL');
+            $_qb->andWhere(sprintf('EXISTS (%s)', self::OPEN_BASE_DQL));
         }
 
-        $planets = $_qb->getQuery()->getResult();
-
-        if ($this->includeOnlyColonized) {
-            $planets = array_filter($planets, function (Planet $planet) {
-                return $planet->getSites()->count() > 0;
-            });
-        }
-
-        return $planets;
+        return $_qb->getQuery()->getResult();
     }
 }

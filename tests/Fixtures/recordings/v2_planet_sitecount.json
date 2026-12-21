@@ -1,0 +1,20 @@
+[
+  {
+    "PlanetId": "141a2d515f93ed71f844f71c877e4139",
+    "PlanetName": "Hephaestus",
+    "PlanetNaturalId": "ZV-307c",
+    "Count": 250
+  },
+  {
+    "PlanetId": "7f1135f5d7792a058c8be66e7cbcb536",
+    "PlanetName": "Montem",
+    "PlanetNaturalId": "OT-580b",
+    "Count": 481
+  },
+  {
+    "PlanetId": "004234201296502d6033ca62f9c654fa",
+    "PlanetName": "YI-552a",
+    "PlanetNaturalId": "YI-552a",
+    "Count": 2
+  }
+]

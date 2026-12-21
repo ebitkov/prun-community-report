@@ -18,15 +18,6 @@ final class Nav
                 'label' => 'Monthly Economic Reports',
                 'items' => [], // one per Region, see __construct()
             ],
-            'data' => [
-                'label' => 'Data & Statistics',
-                'items' => [
-                    [
-                        'label' => 'Planets',
-                        'route' => 'app_planets',
-                    ]
-                ]
-            ]
         ],
         'report' => [
             'top' => [
@@ -59,29 +50,6 @@ final class Nav
                 'items' => [], // one per Region, see __construct()
             ]
         ],
-        'planetReport' => [
-            [
-                'items' => [
-                    [
-                        'label' => 'Back to List',
-                        'route' => 'app_planets',
-                        'icon' => 'fa6-solid:chevron-left'
-                    ],
-                ]
-            ],
-            [
-                'items' => [
-                    [
-                        'label' => 'Overview',
-                        'route' => 'app_planets',
-                    ],
-                    [
-                        'label' => 'Population',
-                        'route' => 'app_home', # todo
-                    ],
-                ]
-            ]
-        ]
     ];
 
     public function __construct()

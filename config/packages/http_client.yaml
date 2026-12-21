@@ -6,6 +6,14 @@ http_client:
         max_retries: 5
         delay: 1000
 
+    # FIO v2, for Sites. A request that still fails after its retries leaves its planet not observed for the day.
+    fio.v2.client:
+      base_uri: https://api.fnar.net/
+      timeout: 30
+      retry_failed:
+        max_retries: 2
+        delay: 1000
+
     fio.extension.client:
       base_uri: https://raw.githubusercontent.com/ebitkov/fio-extension/refs/heads/main/
 
@@ -13,3 +21,7 @@ when@test:
   framework:
     http_client:
       mock_response_factory: App\Tests\Fake\FakeFio
+      scoped_clients:
+        fio.v2.client:
+          base_uri: https://api.fnar.net/
+          retry_failed: false

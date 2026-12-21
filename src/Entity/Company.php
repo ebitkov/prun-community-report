@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Entity\Planet\Site;
 use App\Repository\CompanyRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * A Company, as current state: its name and code are overwritten by each upload that lists it, not historised.
+ */
 #[ORM\Entity(repositoryClass: CompanyRepository::class)]
 class Company
 {
@@ -16,25 +16,15 @@ class Company
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 32, unique: true)]
     private ?string $fioId = null;
 
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 5)]
+    /** Null for a new Company that has no code yet. */
+    #[ORM\Column(length: 16, nullable: true)]
     private ?string $code = null;
-
-    /**
-     * @var Collection<int, Site>
-     */
-    #[ORM\OneToMany(targetEntity: Site::class, mappedBy: 'owner')]
-    private Collection $sites;
-
-    public function __construct()
-    {
-        $this->sites = new ArrayCollection();
-    }
 
     public function getId(): ?int
     {
@@ -70,39 +60,9 @@ class Company
         return $this->code;
     }
 
-    public function setCode(string $code): static
+    public function setCode(?string $code): static
     {
         $this->code = $code;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Site>
-     */
-    public function getSites(): Collection
-    {
-        return $this->sites;
-    }
-
-    public function addSite(Site $site): static
-    {
-        if (!$this->sites->contains($site)) {
-            $this->sites->add($site);
-            $site->setOwner($this);
-        }
-
-        return $this;
-    }
-
-    public function removeSite(Site $site): static
-    {
-        if ($this->sites->removeElement($site)) {
-            // set the owning side to null (unless already changed)
-            if ($site->getOwner() === $this) {
-                $site->setOwner(null);
-            }
-        }
 
         return $this;
     }

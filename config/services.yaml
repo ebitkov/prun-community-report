@@ -19,6 +19,18 @@ services:
     App\:
         resource: '../src/'
 
+    # Every FIO request, v1 and v2, identifies the app and sends the API key when one is set.
+    App\FIO\FioHttpClient:
+        decorates: fio.client
+        arguments:
+            $client: '@.inner'
+
+    app.fio_v2_http_client:
+        class: App\FIO\FioHttpClient
+        decorates: fio.v2.client
+        arguments:
+            $client: '@.inner'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
