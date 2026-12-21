@@ -26,13 +26,30 @@ After cloning the repository:
 
 1. Run `composer install` to install the dependencies
 2. Run `php bin/console doctrine:migrations:migrate` to setup the local database (SQLite).
-3. [Sync the required data from FIO](https://github.com/ebitkov/prun-community-report/wiki/How-to-Sync-Data-from-FIO%3F)
+3. Run `php bin/console app:sync` to sync the data sources (see [Syncing](#syncing))
 4. Run `php bin/console server:run` to start the local web server. After that, you can access the application at
    `http://localhost:8000`.
 
+### Syncing
+
+`app:sync` syncs every data source in fixed phases: reference data, Snapshots, history series, sync-run log,
+materialize and close. Cron runs it every 15 minutes, but it runs at most once successfully per UTC day:
+
+- it does nothing before 01:00 UTC, or once the day's run is ok;
+- after a failed or degraded run it runs again on the next tick, and merges into the same day in the sync-run log;
+- a lock keeps two syncs from running at once: a tick that finds it held exits quietly.
+
+It prints nothing on success and errors on failure, so cron mail fires only when something breaks. To debug one
+phase, run it on its own with `--phase`, e.g. `php bin/console app:sync --phase=reference-data`: it skips the daily
+gate and doesn't write the sync-run log.
+
+Set `FIO_API_KEY` in `.env.local` to send an FIO API key with every FIO request; without it, the app stays anonymous.
+
 ### Testing
 
-Testing will be done with PHPUnit, but isn't implemented yet. All tests are manually at the moment.
+Run `vendor/bin/phpunit` for the tests and `vendor/bin/phpstan analyse` for static analysis. The tests run against a
+real SQLite database (`var/data_test.db`), with a mocked clock and a fake FIO (`tests/Fake/FakeFio.php`) in place of
+any HTTP source.
 
 ### Contribution
 

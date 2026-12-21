@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../schema.json
+# The sync lock (App\Sync\DailySync::LOCK) is a flock in the project, one per environment.
+lock: 'flock://%kernel.project_dir%/var/lock/%kernel.environment%'
