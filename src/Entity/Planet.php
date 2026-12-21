@@ -6,6 +6,7 @@ use App\Entity\Planet\CoGCProgram;
 use App\Entity\Planet\InfrastructureReport;
 use App\Entity\Planet\Resource;
 use App\Entity\Planet\Site;
+use App\Region;
 use App\Repository\PlanetRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -82,8 +83,9 @@ class Planet
     #[ORM\OneToMany(targetEntity: InfrastructureReport::class, mappedBy: 'planet', orphanRemoval: true)]
     private Collection $populationReports;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $jumpsToAnt = null;
+    /** The Region from fio-extension's planet index; null for a planet in none, or one the index doesn't list. */
+    #[ORM\Column(length: 16, nullable: true, enumType: Region::class)]
+    private ?Region $region = null;
 
 
     public function __construct()
@@ -332,14 +334,14 @@ class Planet
         return $this;
     }
 
-    public function getJumpsToAnt(): ?int
+    public function getRegion(): ?Region
     {
-        return $this->jumpsToAnt;
+        return $this->region;
     }
 
-    public function setJumpsToAnt(?int $jumpsToAnt): static
+    public function setRegion(?Region $region): static
     {
-        $this->jumpsToAnt = $jumpsToAnt;
+        $this->region = $region;
 
         return $this;
     }

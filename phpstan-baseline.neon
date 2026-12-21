@@ -19,18 +19,6 @@ parameters:
 			path: src/Bootstrap.php
 
 		-
-			message: '#^Method App\\Command\\FioImportBuildingsCommand\:\:findEntityBy\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Command/FioImportBuildingsCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TEntity in call to method App\\Command\\FioImportBuildingsCommand\:\:getRepository\(\)$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Command/FioImportBuildingsCommand.php
-
-		-
 			message: '#^Method App\\Command\\FioImportExchangeStationsCommand\:\:findEntityBy\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -41,30 +29,6 @@ parameters:
 			identifier: argument.templateType
 			count: 1
 			path: src/Command/FioImportExchangeStationsCommand.php
-
-		-
-			message: '#^Method App\\Command\\FioImportSystemsCommand\:\:findEntityBy\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Command/FioImportSystemsCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TEntity in call to method App\\Command\\FioImportSystemsCommand\:\:getRepository\(\)$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Command/FioImportSystemsCommand.php
-
-		-
-			message: '#^Method App\\Command\\FioImportWorkforceNeedsCommand\:\:findEntityBy\(\) has parameter \$criteria with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Command/FioImportWorkforceNeedsCommand.php
-
-		-
-			message: '#^Unable to resolve the template type TEntity in call to method App\\Command\\FioImportWorkforceNeedsCommand\:\:getRepository\(\)$#'
-			identifier: argument.templateType
-			count: 1
-			path: src/Command/FioImportWorkforceNeedsCommand.php
 
 		-
 			message: '#^Property App\\Entity\\Building\:\:\$areaCost type mapping mismatch\: property can contain int\|null but database expects int\.$#'
@@ -567,18 +531,6 @@ parameters:
 		-
 			message: '#^Method App\\FIO\\Client\:\:get\(\) has parameter \$requestOptions with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: src/FIO/Client.php
-
-		-
-			message: '#^Method App\\FIO\\Client\:\:getJumpCount\(\) never returns int so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/FIO/Client.php
-
-		-
-			message: '#^Method App\\FIO\\Client\:\:getJumpCount\(\) should return int\|null but returns string\.$#'
-			identifier: return.type
 			count: 1
 			path: src/FIO/Client.php
 

@@ -1,0 +1,76 @@
+[
+  {
+    "Connections": [
+      {
+        "SystemConnectionId": "49b6615d39ccba05752b3be77b2ebf36-e7b81360554cfd1e10977d34a3e2b53a",
+        "ConnectingId": "e7b81360554cfd1e10977d34a3e2b53a"
+      },
+      {
+        "SystemConnectionId": "49b6615d39ccba05752b3be77b2ebf36-965cf574ab5a6f84aacba848b246aeb0",
+        "ConnectingId": "965cf574ab5a6f84aacba848b246aeb0"
+      },
+      {
+        "SystemConnectionId": "49b6615d39ccba05752b3be77b2ebf36-1f87982f87b1988866cebffe3208019e",
+        "ConnectingId": "1f87982f87b1988866cebffe3208019e"
+      }
+    ],
+    "SystemId": "49b6615d39ccba05752b3be77b2ebf36",
+    "Name": "Moria",
+    "NaturalId": "OT-580",
+    "Type": "G",
+    "PositionX": -93.3297119140625,
+    "PositionY": 377.8741455078125,
+    "PositionZ": 111.61970520019531,
+    "SectorId": "sector-9",
+    "SubSectorId": "subsector-9-21",
+    "Timestamp": "2026-12-21T10:04:36.983678Z"
+  },
+  {
+    "Connections": [
+      {
+        "SystemConnectionId": "8ecf9670ba070d78cfb5537e8d9f1b6c-76efb33ed2c068611e880b02ef2b700a",
+        "ConnectingId": "76efb33ed2c068611e880b02ef2b700a"
+      },
+      {
+        "SystemConnectionId": "8ecf9670ba070d78cfb5537e8d9f1b6c-7776f57dc2d58f3e51279ee68b5c102f",
+        "ConnectingId": "7776f57dc2d58f3e51279ee68b5c102f"
+      },
+      {
+        "SystemConnectionId": "8ecf9670ba070d78cfb5537e8d9f1b6c-f02f1292a7520f7bc96453010102f8c1",
+        "ConnectingId": "f02f1292a7520f7bc96453010102f8c1"
+      }
+    ],
+    "SystemId": "8ecf9670ba070d78cfb5537e8d9f1b6c",
+    "Name": "Antares I",
+    "NaturalId": "ZV-307",
+    "Type": "F",
+    "PositionX": 276.08953857421875,
+    "PositionY": -189.54452514648438,
+    "PositionZ": 89.24495697021484,
+    "SectorId": "sector-56",
+    "SubSectorId": "subsector-56-12",
+    "Timestamp": "2026-12-21T10:04:36.983678Z"
+  },
+  {
+    "Connections": [
+      {
+        "SystemConnectionId": "ccb58f3608aa8d7305d677f3e417e7da-c7584851e1eb724f37090a3e806c4f82",
+        "ConnectingId": "c7584851e1eb724f37090a3e806c4f82"
+      },
+      {
+        "SystemConnectionId": "ccb58f3608aa8d7305d677f3e417e7da-7216cf2eeef7e36a121b9d6edacc9400",
+        "ConnectingId": "7216cf2eeef7e36a121b9d6edacc9400"
+      }
+    ],
+    "SystemId": "ccb58f3608aa8d7305d677f3e417e7da",
+    "Name": "AJ-120",
+    "NaturalId": "AJ-120",
+    "Type": "K",
+    "PositionX": -324.907958984375,
+    "PositionY": -332.2821350097656,
+    "PositionZ": 83.99424743652344,
+    "SectorId": "sector-92",
+    "SubSectorId": "subsector-92-8",
+    "Timestamp": "2026-12-21T10:04:36.983678Z"
+  }
+]

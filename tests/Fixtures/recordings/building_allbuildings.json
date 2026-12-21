@@ -1,0 +1,822 @@
+[
+  {
+    "BuildingCosts": [
+      {
+        "CommodityName": "basicStructuralElements",
+        "CommodityTicker": "BSE",
+        "Weight": 0.30000001192092896,
+        "Volume": 0.5,
+        "Amount": 4
+      },
+      {
+        "CommodityName": "basicBulkhead",
+        "CommodityTicker": "BBH",
+        "Weight": 0.5,
+        "Volume": 0.800000011920929,
+        "Amount": 3
+      },
+      {
+        "CommodityName": "basicDeckElements",
+        "CommodityTicker": "BDE",
+        "Weight": 0.10000000149011612,
+        "Volume": 1.5,
+        "Amount": 3
+      }
+    ],
+    "Recipes": [
+      {
+        "Inputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 150
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "basicDeckElements",
+            "CommodityTicker": "BDE",
+            "Weight": 0.10000000149011612,
+            "Volume": 1.5,
+            "Amount": 1
+          }
+        ],
+        "BuildingRecipeId": "150xPE@PP1=>1xBDE",
+        "DurationMs": 25920000,
+        "RecipeName": "150xPE=>1xBDE",
+        "StandardRecipeName": "PP1:150xPE=>1xBDE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "iron",
+            "CommodityTicker": "FE",
+            "Weight": 7.874000072479248,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "limestone",
+            "CommodityTicker": "LST",
+            "Weight": 2.7300000190734863,
+            "Volume": 1.0,
+            "Amount": 2
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "basicStructuralElements",
+            "CommodityTicker": "BSE",
+            "Weight": 0.30000001192092896,
+            "Volume": 0.5,
+            "Amount": 1
+          }
+        ],
+        "BuildingRecipeId": "1xFE 2xLST@PP1=>1xBSE",
+        "DurationMs": 21600000,
+        "RecipeName": "1xFE 2xLST=>1xBSE",
+        "StandardRecipeName": "PP1:1xFE-2xLST=>1xBSE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 50
+          },
+          {
+            "CommodityName": "iron",
+            "CommodityTicker": "FE",
+            "Weight": 7.874000072479248,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "basicWindow",
+            "CommodityTicker": "BTA",
+            "Weight": 0.30000001192092896,
+            "Volume": 0.4000000059604645,
+            "Amount": 1
+          }
+        ],
+        "BuildingRecipeId": "1xFE 50xPE@PP1=>1xBTA",
+        "DurationMs": 12960000,
+        "RecipeName": "1xFE 50xPE=>1xBTA",
+        "StandardRecipeName": "PP1:1xFE-50xPE=>1xBTA"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "limestone",
+            "CommodityTicker": "LST",
+            "Weight": 2.7300000190734863,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "iron",
+            "CommodityTicker": "FE",
+            "Weight": 7.874000072479248,
+            "Volume": 1.0,
+            "Amount": 2
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "basicBulkhead",
+            "CommodityTicker": "BBH",
+            "Weight": 0.5,
+            "Volume": 0.800000011920929,
+            "Amount": 1
+          }
+        ],
+        "BuildingRecipeId": "2xFE 1xLST@PP1=>1xBBH",
+        "DurationMs": 28512000,
+        "RecipeName": "2xFE 1xLST=>1xBBH",
+        "StandardRecipeName": "PP1:2xFE-1xLST=>1xBBH"
+      }
+    ],
+    "BuildingId": "0d9c9787a38e11dd7f7cfec32245bb76",
+    "Name": "prefabPlant1",
+    "Ticker": "PP1",
+    "Expertise": "CONSTRUCTION",
+    "Pioneers": 80,
+    "Settlers": 0,
+    "Technicians": 0,
+    "Engineers": 0,
+    "Scientists": 0,
+    "AreaCost": 19,
+    "Timestamp": "2026-12-13T12:24:04.772746Z"
+  },
+  {
+    "BuildingCosts": [
+      {
+        "CommodityName": "basicDeckElements",
+        "CommodityTicker": "BDE",
+        "Weight": 0.10000000149011612,
+        "Volume": 1.5,
+        "Amount": 2
+      },
+      {
+        "CommodityName": "basicBulkhead",
+        "CommodityTicker": "BBH",
+        "Weight": 0.5,
+        "Volume": 0.800000011920929,
+        "Amount": 4
+      },
+      {
+        "CommodityName": "basicStructuralElements",
+        "CommodityTicker": "BSE",
+        "Weight": 0.30000001192092896,
+        "Volume": 0.5,
+        "Amount": 6
+      }
+    ],
+    "Recipes": [
+      {
+        "Inputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 100
+          },
+          {
+            "CommodityName": "polymerGranulate",
+            "CommodityTicker": "PG",
+            "Weight": 0.0020000000949949026,
+            "Volume": 0.0010000000474974513,
+            "Amount": 25
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 20
+          }
+        ],
+        "BuildingRecipeId": "100xPE 25xPG@BMP=>20xOVE",
+        "DurationMs": 51840000,
+        "RecipeName": "100xPE 25xPG=>20xOVE",
+        "StandardRecipeName": "BMP:100xPE-25xPG=>20xOVE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 10
+          },
+          {
+            "CommodityName": "aluminium",
+            "CommodityTicker": "AL",
+            "Weight": 2.700000047683716,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "fastenerKitMedium",
+            "CommodityTicker": "MFK",
+            "Weight": 0.10000000149011612,
+            "Volume": 0.05000000074505806,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerClothing",
+            "CommodityTicker": "EXO",
+            "Weight": 0.10000000149011612,
+            "Volume": 0.05000000074505806,
+            "Amount": 10
+          }
+        ],
+        "BuildingRecipeId": "10xOVE 1xAL 1xMFK@BMP=>10xEXO",
+        "DurationMs": 14688000,
+        "RecipeName": "10xOVE 1xAL 1xMFK=>10xEXO",
+        "StandardRecipeName": "BMP:1xAL-1xMFK-10xOVE=>10xEXO"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "waferSmall",
+            "CommodityTicker": "SWF",
+            "Weight": 0.003000000026077032,
+            "Volume": 0.003000000026077032,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "aluminium",
+            "CommodityTicker": "AL",
+            "Weight": 2.700000047683716,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 10
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerClothing",
+            "CommodityTicker": "EXO",
+            "Weight": 0.10000000149011612,
+            "Volume": 0.05000000074505806,
+            "Amount": 10
+          }
+        ],
+        "BuildingRecipeId": "10xOVE 1xAL 1xSWF@BMP=>10xEXO",
+        "DurationMs": 12960000,
+        "RecipeName": "10xOVE 1xAL 1xSWF=>10xEXO",
+        "StandardRecipeName": "BMP:1xAL-10xOVE-1xSWF=>10xEXO"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "aluminium",
+            "CommodityTicker": "AL",
+            "Weight": 2.700000047683716,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 10
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerClothing",
+            "CommodityTicker": "EXO",
+            "Weight": 0.10000000149011612,
+            "Volume": 0.05000000074505806,
+            "Amount": 10
+          }
+        ],
+        "BuildingRecipeId": "10xOVE 1xAL@BMP=>10xEXO",
+        "DurationMs": 17280000,
+        "RecipeName": "10xOVE 1xAL=>10xEXO",
+        "StandardRecipeName": "BMP:1xAL-10xOVE=>10xEXO"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "carbon",
+            "CommodityTicker": "C",
+            "Weight": 2.25,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "hydrogen",
+            "CommodityTicker": "H",
+            "Weight": 0.07000000029802322,
+            "Volume": 1.0,
+            "Amount": 2
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 200
+          }
+        ],
+        "BuildingRecipeId": "1xC 2xH@BMP=>200xPE",
+        "DurationMs": 24192000,
+        "RecipeName": "1xC 2xH=>200xPE",
+        "StandardRecipeName": "BMP:1xC-2xH=>200xPE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "cottonProcessed",
+            "CommodityTicker": "COT",
+            "Weight": 0.7699999809265137,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "polymerGranulate",
+            "CommodityTicker": "PG",
+            "Weight": 0.0020000000949949026,
+            "Volume": 0.0010000000474974513,
+            "Amount": 10
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 30
+          }
+        ],
+        "BuildingRecipeId": "1xCOT 10xPG@BMP=>30xOVE",
+        "DurationMs": 25920000,
+        "RecipeName": "1xCOT 10xPG=>30xOVE",
+        "StandardRecipeName": "BMP:1xCOT-10xPG=>30xOVE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "cottonProcessed",
+            "CommodityTicker": "COT",
+            "Weight": 0.7699999809265137,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "polymerGranulate",
+            "CommodityTicker": "PG",
+            "Weight": 0.0020000000949949026,
+            "Volume": 0.0010000000474974513,
+            "Amount": 50
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "pioneerLuxuryClothing",
+            "CommodityTicker": "PWO",
+            "Weight": 0.05000000074505806,
+            "Volume": 0.05000000074505806,
+            "Amount": 20
+          }
+        ],
+        "BuildingRecipeId": "1xCOT 50xPG@BMP=>20xPWO",
+        "DurationMs": 25920000,
+        "RecipeName": "1xCOT 50xPG=>20xPWO",
+        "StandardRecipeName": "BMP:1xCOT-50xPG=>20xPWO"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "insuFoam",
+            "CommodityTicker": "INS",
+            "Weight": 0.05999999865889549,
+            "Volume": 0.10000000149011612,
+            "Amount": 10
+          },
+          {
+            "CommodityName": "fastenerKitMedium",
+            "CommodityTicker": "MFK",
+            "Weight": 0.10000000149011612,
+            "Volume": 0.05000000074505806,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "fastenerKitSmall",
+            "CommodityTicker": "SFK",
+            "Weight": 0.03999999910593033,
+            "Volume": 0.019999999552965164,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerLuxuryTools",
+            "CommodityTicker": "REP",
+            "Weight": 0.006000000052154064,
+            "Volume": 0.0020000000949949026,
+            "Amount": 4
+          }
+        ],
+        "BuildingRecipeId": "1xMFK 1xSFK 10xINS@BMP=>4xREP",
+        "DurationMs": 21600000,
+        "RecipeName": "1xMFK 1xSFK 10xINS=>4xREP",
+        "StandardRecipeName": "BMP:10xINS-1xMFK-1xSFK=>4xREP"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "magnesite",
+            "CommodityTicker": "MGS",
+            "Weight": 1.7300000190734863,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "magnesium",
+            "CommodityTicker": "MG",
+            "Weight": 0.27000001072883606,
+            "Volume": 0.1599999964237213,
+            "Amount": 6
+          }
+        ],
+        "BuildingRecipeId": "1xMGS@BMP=>6xMG",
+        "DurationMs": 10368000,
+        "RecipeName": "1xMGS=>6xMG",
+        "StandardRecipeName": "BMP:1xMGS=>6xMG"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 50
+          },
+          {
+            "CommodityName": "cottonRaw",
+            "CommodityTicker": "RCO",
+            "Weight": 0.949999988079071,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 20
+          }
+        ],
+        "BuildingRecipeId": "1xRCO 50xPE@BMP=>20xOVE",
+        "DurationMs": 25920000,
+        "RecipeName": "1xRCO 50xPE=>20xOVE",
+        "StandardRecipeName": "BMP:50xPE-1xRCO=>20xOVE"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "silicon",
+            "CommodityTicker": "SI",
+            "Weight": 2.3289999961853027,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "polymerGranulate",
+            "CommodityTicker": "PG",
+            "Weight": 0.0020000000949949026,
+            "Volume": 0.0010000000474974513,
+            "Amount": 30
+          },
+          {
+            "CommodityName": "sulfur",
+            "CommodityTicker": "S",
+            "Weight": 0.5199999809265137,
+            "Volume": 0.25,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "sealant",
+            "CommodityTicker": "SEA",
+            "Weight": 0.15000000596046448,
+            "Volume": 0.07000000029802322,
+            "Amount": 30
+          }
+        ],
+        "BuildingRecipeId": "1xS 1xSI 30xPG@BMP=>30xSEA",
+        "DurationMs": 25920000,
+        "RecipeName": "1xS 1xSI 30xPG=>30xSEA",
+        "StandardRecipeName": "BMP:30xPG-1xS-1xSI=>30xSEA"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "steel",
+            "CommodityTicker": "STL",
+            "Weight": 7.849999904632568,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "transistor",
+            "CommodityTicker": "TRN",
+            "Weight": 0.0010000000474974513,
+            "Volume": 0.0010000000474974513,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerTools",
+            "CommodityTicker": "PT",
+            "Weight": 0.25,
+            "Volume": 0.20000000298023224,
+            "Amount": 7
+          }
+        ],
+        "BuildingRecipeId": "1xSTL 1xTRN@BMP=>7xPT",
+        "DurationMs": 30240000,
+        "RecipeName": "1xSTL 1xTRN=>7xPT",
+        "StandardRecipeName": "BMP:1xSTL-1xTRN=>7xPT"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "wolfram",
+            "CommodityTicker": "W",
+            "Weight": 7.519000053405762,
+            "Volume": 1.0,
+            "Amount": 1
+          },
+          {
+            "CommodityName": "steel",
+            "CommodityTicker": "STL",
+            "Weight": 7.849999904632568,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerTools",
+            "CommodityTicker": "PT",
+            "Weight": 0.25,
+            "Volume": 0.20000000298023224,
+            "Amount": 15
+          }
+        ],
+        "BuildingRecipeId": "1xSTL 1xW@BMP=>15xPT",
+        "DurationMs": 30240000,
+        "RecipeName": "1xSTL 1xW=>15xPT",
+        "StandardRecipeName": "BMP:1xSTL-1xW=>15xPT"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "fastenerKitSmall",
+            "CommodityTicker": "SFK",
+            "Weight": 0.03999999910593033,
+            "Volume": 0.019999999552965164,
+            "Amount": 2
+          },
+          {
+            "CommodityName": "steel",
+            "CommodityTicker": "STL",
+            "Weight": 7.849999904632568,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerTools",
+            "CommodityTicker": "PT",
+            "Weight": 0.25,
+            "Volume": 0.20000000298023224,
+            "Amount": 6
+          }
+        ],
+        "BuildingRecipeId": "1xSTL 2xSFK@BMP=>6xPT",
+        "DurationMs": 30240000,
+        "RecipeName": "1xSTL 2xSFK=>6xPT",
+        "StandardRecipeName": "BMP:2xSFK-1xSTL=>6xPT"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "steel",
+            "CommodityTicker": "STL",
+            "Weight": 7.849999904632568,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "settlerTools",
+            "CommodityTicker": "PT",
+            "Weight": 0.25,
+            "Volume": 0.20000000298023224,
+            "Amount": 5
+          }
+        ],
+        "BuildingRecipeId": "1xSTL@BMP=>5xPT",
+        "DurationMs": 30240000,
+        "RecipeName": "1xSTL=>5xPT",
+        "StandardRecipeName": "BMP:1xSTL=>5xPT"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "carbon",
+            "CommodityTicker": "C",
+            "Weight": 2.25,
+            "Volume": 1.0,
+            "Amount": 10
+          },
+          {
+            "CommodityName": "pioneerClothing",
+            "CommodityTicker": "OVE",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.02500000037252903,
+            "Amount": 20
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "safetyUniform",
+            "CommodityTicker": "SUN",
+            "Weight": 0.05000000074505806,
+            "Volume": 0.05000000074505806,
+            "Amount": 20
+          }
+        ],
+        "BuildingRecipeId": "20xOVE 10xC@BMP=>20xSUN",
+        "DurationMs": 17280000,
+        "RecipeName": "20xOVE 10xC=>20xSUN",
+        "StandardRecipeName": "BMP:10xC-20xOVE=>20xSUN"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "epoxy",
+            "CommodityTicker": "EPO",
+            "Weight": 0.03999999910593033,
+            "Volume": 0.019999999552965164,
+            "Amount": 20
+          },
+          {
+            "CommodityName": "polymerGranulate",
+            "CommodityTicker": "PG",
+            "Weight": 0.0020000000949949026,
+            "Volume": 0.0010000000474974513,
+            "Amount": 20
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "officeSupplies",
+            "CommodityTicker": "OFF",
+            "Weight": 0.019999999552965164,
+            "Volume": 0.20000000298023224,
+            "Amount": 50
+          }
+        ],
+        "BuildingRecipeId": "20xPG 20xEPO@BMP=>50xOFF",
+        "DurationMs": 17280000,
+        "RecipeName": "20xPG 20xEPO=>50xOFF",
+        "StandardRecipeName": "BMP:20xEPO-20xPG=>50xOFF"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "caliche",
+            "CommodityTicker": "CLI",
+            "Weight": 2.4200000762939453,
+            "Volume": 1.0,
+            "Amount": 3
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "iodine",
+            "CommodityTicker": "I",
+            "Weight": 4.929999828338623,
+            "Volume": 1.0,
+            "Amount": 1
+          }
+        ],
+        "BuildingRecipeId": "3xCLI@BMP=>1xI",
+        "DurationMs": 17280000,
+        "RecipeName": "3xCLI=>1xI",
+        "StandardRecipeName": "BMP:3xCLI=>1xI"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "siliconOre",
+            "CommodityTicker": "SIO",
+            "Weight": 1.7899999618530273,
+            "Volume": 1.0,
+            "Amount": 2
+          },
+          {
+            "CommodityName": "limestone",
+            "CommodityTicker": "LST",
+            "Weight": 2.7300000190734863,
+            "Volume": 1.0,
+            "Amount": 4
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "mineralConstructionGranulate",
+            "CommodityTicker": "MCG",
+            "Weight": 0.23999999463558197,
+            "Volume": 0.10000000149011612,
+            "Amount": 50
+          }
+        ],
+        "BuildingRecipeId": "4xLST 2xSIO@BMP=>50xMCG",
+        "DurationMs": 21600000,
+        "RecipeName": "4xLST 2xSIO=>50xMCG",
+        "StandardRecipeName": "BMP:4xLST-2xSIO=>50xMCG"
+      },
+      {
+        "Inputs": [
+          {
+            "CommodityName": "polyEthylene",
+            "CommodityTicker": "PE",
+            "Weight": 0.009999999776482582,
+            "Volume": 0.009999999776482582,
+            "Amount": 50
+          },
+          {
+            "CommodityName": "aluminium",
+            "CommodityTicker": "AL",
+            "Weight": 2.700000047683716,
+            "Volume": 1.0,
+            "Amount": 4
+          }
+        ],
+        "Outputs": [
+          {
+            "CommodityName": "medicalStretcher",
+            "CommodityTicker": "STR",
+            "Weight": 0.009999999776482582,
+            "Volume": 1.0,
+            "Amount": 2
+          }
+        ],
+        "BuildingRecipeId": "50xPE 4xAL@BMP=>2xSTR",
+        "DurationMs": 25920000,
+        "RecipeName": "50xPE 4xAL=>2xSTR",
+        "StandardRecipeName": "BMP:4xAL-50xPE=>2xSTR"
+      }
+    ],
+    "BuildingId": "42bacbcc4bdbd98a6dddb395981fede7",
+    "Name": "basicMaterialsPlant",
+    "Ticker": "BMP",
+    "Expertise": "MANUFACTURING",
+    "Pioneers": 100,
+    "Settlers": 0,
+    "Technicians": 0,
+    "Engineers": 0,
+    "Scientists": 0,
+    "AreaCost": 12,
+    "Timestamp": "2026-12-21T08:53:26.909179Z"
+  }
+]

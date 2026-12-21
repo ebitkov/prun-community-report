@@ -13,15 +13,15 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  */
 final class FakeFio
 {
-    /** @var array<string, string> */
+    /** @var array<string, array{body: string, status: int}> */
     private array $routes = [];
 
     /** @var list<array{method: string, url: string, options: array<string, mixed>}> */
     private array $requests = [];
 
-    public function respond(string $url, string $body): void
+    public function respond(string $url, string $body, int $status = 200): void
     {
-        $this->routes[$url] = $body;
+        $this->routes[$url] = ['body' => $body, 'status' => $status];
     }
 
     /**
@@ -40,7 +40,7 @@ final class FakeFio
         $this->requests[] = ['method' => $method, 'url' => $url, 'options' => $options];
 
         if (isset($this->routes[$url])) {
-            return new MockResponse($this->routes[$url]);
+            return new MockResponse($this->routes[$url]['body'], ['http_code' => $this->routes[$url]['status']]);
         }
 
         return new MockResponse('', ['http_code' => 404]);

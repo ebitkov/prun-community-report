@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\PrUn;
+use App\Region;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -34,7 +34,7 @@ final class ReportController extends AbstractController
     private function validateRequest(Request $request): ?RedirectResponse
     {
         $region = $request->attributes->get('region');
-        if (!in_array($region, array_keys(PrUn::MARKETS))) {
+        if (null === Region::tryFrom((string) $region)) {
             throw new BadRequestException('Invalid Region.');
         }
 

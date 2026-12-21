@@ -1,0 +1,89 @@
+[
+  {
+    "Needs": [
+      {
+        "MaterialId": "9788890100fd2191fb065cb0d5e624cb",
+        "MaterialName": "pioneerClothing",
+        "MaterialTicker": "OVE",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 0.5
+      },
+      {
+        "MaterialId": "820d081096fd3e8fbd98b4344f6250ad",
+        "MaterialName": "pioneerLuxuryClothing",
+        "MaterialTicker": "PWO",
+        "MaterialCategory": "8a0bd8b6a329c3d632da9da63c818b3d",
+        "Amount": 0.20000000298023224
+      },
+      {
+        "MaterialId": "83dd61885cf6879ff49fe1419f068f10",
+        "MaterialName": "rations",
+        "MaterialTicker": "RAT",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 4.0
+      },
+      {
+        "MaterialId": "9842ad8d9dfdf8e4c2e80117e7b5ebaf",
+        "MaterialName": "pioneerLuxuryDrink",
+        "MaterialTicker": "COF",
+        "MaterialCategory": "8a0bd8b6a329c3d632da9da63c818b3d",
+        "Amount": 0.5
+      },
+      {
+        "MaterialId": "4fca6f5b5e6c3b8a1b887c6dc99db146",
+        "MaterialName": "drinkingWater",
+        "MaterialTicker": "DW",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 4.0
+      }
+    ],
+    "WorkforceType": "PIONEER"
+  },
+  {
+    "Needs": [
+      {
+        "MaterialId": "a1d1d61f8085de53455dd4e8a7813788",
+        "MaterialName": "settlerLuxuryDrink",
+        "MaterialTicker": "KOM",
+        "MaterialCategory": "8a0bd8b6a329c3d632da9da63c818b3d",
+        "Amount": 1.0
+      },
+      {
+        "MaterialId": "83dd61885cf6879ff49fe1419f068f10",
+        "MaterialName": "rations",
+        "MaterialTicker": "RAT",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 6.0
+      },
+      {
+        "MaterialId": "87dd9b56a69e118e8c778de2dce11e8c",
+        "MaterialName": "settlerClothing",
+        "MaterialTicker": "EXO",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 0.5
+      },
+      {
+        "MaterialId": "b5744244bb7913cee262ec29abc3b9d0",
+        "MaterialName": "settlerTools",
+        "MaterialTicker": "PT",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 0.5
+      },
+      {
+        "MaterialId": "7171933481f022ca74200b216f98ca60",
+        "MaterialName": "settlerLuxuryTools",
+        "MaterialTicker": "REP",
+        "MaterialCategory": "8a0bd8b6a329c3d632da9da63c818b3d",
+        "Amount": 0.20000000298023224
+      },
+      {
+        "MaterialId": "4fca6f5b5e6c3b8a1b887c6dc99db146",
+        "MaterialName": "drinkingWater",
+        "MaterialTicker": "DW",
+        "MaterialCategory": "3f047ec3043bdd795fd7272d6be98799",
+        "Amount": 5.0
+      }
+    ],
+    "WorkforceType": "SETTLER"
+  }
+]

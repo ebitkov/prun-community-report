@@ -39,6 +39,10 @@ materialize and close. Cron runs it every 15 minutes, but it runs at most once s
 - after a failed or degraded run it runs again on the next tick, and merges into the same day in the sync-run log;
 - a lock keeps two syncs from running at once: a tick that finds it held exits quietly.
 
+The reference-data phase takes materials, systems, planets, buildings and workforce needs from FIO's bulk endpoints, and
+each planet's Region from [fio-extension](https://github.com/ebitkov/fio-extension)'s `csv/planets/index.csv`. If
+fio-extension can't be reached, the run keeps the stored Regions and is degraded; before any Region is stored, it fails.
+
 It prints nothing on success and errors on failure, so cron mail fires only when something breaks. To debug one
 phase, run it on its own with `--phase`, e.g. `php bin/console app:sync --phase=reference-data`: it skips the daily
 gate and doesn't write the sync-run log.
@@ -49,7 +53,8 @@ Set `FIO_API_KEY` in `.env.local` to send an FIO API key with every FIO request;
 
 Run `vendor/bin/phpunit` for the tests and `vendor/bin/phpstan analyse` for static analysis. The tests run against a
 real SQLite database (`var/data_test.db`), with a mocked clock and a fake FIO (`tests/Fake/FakeFio.php`) in place of
-any HTTP source.
+any HTTP source. It answers from trimmed recordings of the real responses (`tests/Fixtures/recordings`), with anything
+that names a user removed.
 
 ### Contribution
 
