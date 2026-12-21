@@ -8,3 +8,8 @@ http_client:
 
     fio.extension.client:
       base_uri: https://raw.githubusercontent.com/ebitkov/fio-extension/refs/heads/main/
+
+when@test:
+  framework:
+    http_client:
+      mock_response_factory: App\Tests\Fake\FakeFio

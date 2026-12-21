@@ -21,3 +21,9 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        # Stands in for FIO and every other HTTP source; see http_client.yaml.
+        App\Tests\Fake\FakeFio:
+            public: true
