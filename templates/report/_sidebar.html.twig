@@ -1,0 +1,21 @@
+<nav class="nav-github position-sticky top-0 pt-3">
+    <div class="nav-section-label">{{ 'sidebar.outline'|trans({}, 'methodology') }}</div>
+    <ul class="nav-section">
+        {% for section, figures in sections %}
+            <li class="nav-item"><a class="nav-link" href="#{{ section }}">{{ section_labels[section] }}</a></li>
+            {% for figure in figures %}
+                <li class="nav-item"><a class="nav-link py-1 ps-4 small text-muted" href="#{{ figure.key }}">{{ (figure.key ~ '.title')|trans({}, 'methodology') }}</a></li>
+            {% endfor %}
+        {% endfor %}
+        <li class="nav-item"><a class="nav-link" href="#about">{{ 'about.title'|trans({}, 'methodology') }}</a></li>
+    </ul>
+    <div class="nav-section-label">{{ 'sidebar.regions'|trans({}, 'methodology') }}</div>
+    <ul class="nav-section">
+        {% for region in regions %}
+            <li class="nav-item">
+                <a class="nav-link {{ region == report.region ? 'active' }}"
+                   href="{{ path('app_report_dashboard', {region: region.value, month: report.month|date('m'), year: report.month|date('Y')}) }}">{{ region.label }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

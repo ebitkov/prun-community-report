@@ -1,31 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% set region = app.request.attributes.get('region') %}
-{% set year = app.request.attributes.get('year') %}
-{% set month = app.request.attributes.get('month') %}
-
-
-{% block sidebar %}
-    {% set sidebar_menu = 'report' %}
-    {% set sidebar_route_parameters = {
-        'region': region,
-        'year': year,
-        'month': month,
-    } %}
-    {{ parent() }}
-{% endblock %}
-
 {% block breadcrumbs %}
     <li class="breadcrumb-item">
         Economic Report
     </li>
     <li class="breadcrumb-item">
-        {{ region|capitalize }}
+        {{ report.region.label }}
     </li>
     <li class="breadcrumb-item">
-        {{ year }}
+        {{ report.month|date('Y') }}
     </li>
     <li class="breadcrumb-item">
-        {{ ('month.' ~ month)|trans(domain:'datetime') }}
+        {{ ('month.' ~ report.month|date('m'))|trans(domain:'datetime') }}
     </li>
 {% endblock %}

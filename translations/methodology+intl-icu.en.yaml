@@ -1,4 +1,7 @@
 planets-in-region:
+    title: "Planets in Region"
+    settled: "settled"
+    unsettled: "unsettled"
     what: "Settled planets are those with at least one Base on the last observed day of the month. Unsettled planets are the rest of the Region's planets."
     source: "FIO v2 planet Sites, collected daily. Each reading is dated by the time FIO says the data was uploaded."
     gaps: "On a day with no observation, the last observation is carried forward. A value is marked stale when its data is more than {max_age_days} days old."
@@ -7,6 +10,7 @@ planets-in-region:
         stale_sites: "{count, plural, one {# settled planet has} other {# settled planets have}} Sites data older than {stale_sites_days} days; counted at its last known state."
 
 about:
+    title: "About this Report"
     region: "A Region is a fixed set of planets. A Report covers one Region for one calendar month."
     sync: "Data is synced once a day. Every day in a Report is a UTC day."
     gaps_legend: "A day with no observation is drawn as a gap. Figures that carry the last observation forward say so under How this is measured."
@@ -19,6 +23,12 @@ data_gaps:
     figures: "These Figures have a flag or a stale mark: {figures}."
 
 report:
+    status_live: "Live Report"
+    status_closed: "Closed Report"
+    intro: "All data for this report is sourced from the FIO Community API and may include outdated, inaccurate, or incomplete information."
+    previous_month: "‹ Previous month"
+    next_month: "Next month ›"
+    archive: "Archive:"
     live_banner: "Figures are provisional and update daily. Data as of {as_of}. This Report closes on {closes_on}; after that its figures are frozen."
     closed_banner: "Closed on {closed_on}. These figures are frozen and will not change."
     provisional: "provisional"
@@ -26,3 +36,7 @@ report:
     not_available: "Not available for this month."
     not_computed: "Not computed yet."
     how_measured: "How this is measured"
+
+sidebar:
+    outline: "This Report"
+    regions: "Region"
