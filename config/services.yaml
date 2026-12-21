@@ -43,3 +43,7 @@ when@test:
         App\Report\Figures:
             autowire: true
             public: true
+
+        App\Report\ReportInputLoader:
+            autowire: true
+            public: true
