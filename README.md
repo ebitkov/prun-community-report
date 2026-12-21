@@ -50,6 +50,11 @@ Bases FIO flags as ghost plots are stored with that flag. The Sites dataset fail
 has the wrong shape, more than 10% of the planet requests fail, or one sync would close more than 20% of a Region's
 open Bases; fewer failed requests degrade it.
 
+The history-series phase keeps append-only raw series of the sources that hold their own history. So far it holds
+COGC: every planet's Chamber of Global Commerce program periods from FIO's `/planet/allplanets/full`, upserted by
+planet and period start, so a correction from FIO overwrites the stored row. While no period is stored, it loads every
+period FIO holds (the launch backfill); after that it upserts only the periods that started in the last 28 days.
+
 The materialize phase (phase 5) runs after every sync whose day isn't failed in the sync-run log: it creates the
 month's Live Reports for all six Regions and recomputes the Figures of every Live Report. The close phase (phase 6)
 closes past months: the first fully ok run (the day's log entry ok and the run's own status ok) on or after the 3rd of

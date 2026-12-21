@@ -54,7 +54,7 @@ final class Planet
     public array $ProductionFees = [];
 
     /**
-     * @var list<array{ProgramType: string, StartEpochMs: int, EndEpochMs: int}>
+     * @var list<array{ProgramType: ?string, StartEpochMs: int, EndEpochMs: int}>
      */
     public array $COGCPrograms = [];
 }
