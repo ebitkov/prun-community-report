@@ -62,14 +62,14 @@ final class PlanetsInRegion implements Figure
 
         $settled = 0;
         $stale = 0;
-        $threshold = $day->modify(sprintf('-%d days', self::STALE_SITES_DAYS));
+        $threshold = $day->modify(sprintf('-%d days', self::STALE_SITES_DAYS))->format('Y-m-d');
         foreach ($input->planets as $planet) {
             if (!isset($baseOn[$planet])) {
                 continue;
             }
             ++$settled;
             $upload = $input->lastUploadOn[$planet] ?? null;
-            if ($upload === null || $upload < $threshold) {
+            if ($upload === null || $upload->format('Y-m-d') < $threshold) {
                 ++$stale;
             }
         }

@@ -125,6 +125,10 @@ final class MaterializePhaseTest extends DatabaseTestCase
         $antares = $repository->findOne(Region::Antares, self::day('2026-12-01'))?->figure('planets-in-region');
         self::assertSame(0, $hortus?->getValue()['settled']);
         self::assertSame(1, $antares?->getValue()['settled']);
+        $this->entityManager->clear();
+        $november = $repository->findOne(Region::Hortus, self::day('2026-11-01'));
+        self::assertNotNull($november);
+        self::assertFalse($november->isLive());
         self::assertSame(1, $november->figure('planets-in-region')?->getValue()['settled']);
     }
 

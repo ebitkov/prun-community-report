@@ -34,11 +34,13 @@ final readonly class ClosePhase implements SyncPhase
             return;
         }
 
+        // Calendar days compare as Y-m-d strings: hydrated dates carry the server's timezone, the run date UTC.
         $today = $run->date->setTimezone(new DateTimeZone('UTC'))->setTime(0, 0);
-        $thisMonth = $today->modify('first day of this month');
+        $thisMonth = $today->format('Y-m');
 
         foreach ($this->reports->findLive() as $report) {
-            if ($report->getMonth() < $thisMonth && $today >= $report->closesOn()) {
+            if ($report->getMonth()->format('Y-m') < $thisMonth
+                && $today->format('Y-m-d') >= $report->closesOn()->format('Y-m-d')) {
                 $report->close($today);
             }
         }

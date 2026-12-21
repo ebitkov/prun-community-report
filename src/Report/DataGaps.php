@@ -37,14 +37,18 @@ final readonly class DataGaps
      */
     private function notObservedDays(Report $report): array
     {
+        // Only the Figures the Report holds: a Figure registered after the close must not change the note.
         $sources = [];
         foreach ($this->figures->all() as $figure) {
+            if (null === $report->figure($figure->key())) {
+                continue;
+            }
             foreach ($figure->sources() as $source) {
                 $sources[$source] = true;
             }
         }
 
-        $utc = new DateTimeZone('UTC');
+        $firstDay = new DateTimeImmutable($report->getMonth()->format('Y-m-d'), new DateTimeZone('UTC'));
         $lastDay = $report->lastDay();
         /** @var list<SyncRun> $runs */
         $runs = $this->entityManager->createQueryBuilder()
@@ -53,7 +57,7 @@ final readonly class DataGaps
             ->leftJoin('run.datasets', 'dataset')
             ->where('run.date >= :from')
             ->andWhere('run.date <= :to')
-            ->setParameter('from', $report->getMonth()->setTimezone($utc), 'date_immutable')
+            ->setParameter('from', $firstDay, 'date_immutable')
             ->setParameter('to', $lastDay, 'date_immutable')
             ->getQuery()
             ->getResult();
@@ -73,7 +77,7 @@ final readonly class DataGaps
         }
 
         $missing = [];
-        for ($day = $report->getMonth(); $day <= $lastDay; $day = $day->modify('+1 day')) {
+        for ($day = $firstDay; $day <= $lastDay; $day = $day->modify('+1 day')) {
             if (!isset($observed[$day->format('Y-m-d')])) {
                 $missing[] = $day;
             }

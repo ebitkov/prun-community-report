@@ -14,7 +14,7 @@
         {% for region in regions %}
             <li class="nav-item">
                 <a class="nav-link {{ region == report.region ? 'active' }}"
-                   href="{{ path('app_report_dashboard', {region: region.value, month: report.month|date('m'), year: report.month|date('Y')}) }}">{{ region.label }}</a>
+                   href="{{ path('app_report_dashboard', {region: region.value, month: report.month|date('m', false), year: report.month|date('Y', false)}) }}">{{ region.label }}</a>
             </li>
         {% endfor %}
     </ul>

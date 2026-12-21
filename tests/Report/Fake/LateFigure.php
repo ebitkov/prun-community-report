@@ -35,7 +35,7 @@ final class LateFigure implements Figure
 
     public function sources(): array
     {
-        return [];
+        return ['history'];
     }
 
     public function methodologyParameters(): array

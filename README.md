@@ -50,6 +50,14 @@ Bases FIO flags as ghost plots are stored with that flag. The Sites dataset fail
 has the wrong shape, more than 10% of the planet requests fail, or one sync would close more than 20% of a Region's
 open Bases; fewer failed requests degrade it.
 
+The materialize phase (phase 5) runs after every sync whose day isn't failed in the sync-run log: it creates the
+month's Live Reports for all six Regions and recomputes the Figures of every Live Report. The close phase (phase 6)
+closes past months: the first fully ok run (the day's log entry ok and the run's own status ok) on or after the 3rd of
+the following month closes that month's Live Reports, which then never change. A degraded or failed run never closes.
+
+After deploying the Reports for the first time, `php bin/console app:sync --phase=materialize` creates the current
+month's Reports without waiting for the next sync; it goes by the day's real status in the sync-run log.
+
 It prints nothing on success and errors on failure, so cron mail fires only when something breaks. To debug one
 phase, run it on its own with `--phase`, e.g. `php bin/console app:sync --phase=reference-data`: it skips the daily
 gate and doesn't write the sync-run log.

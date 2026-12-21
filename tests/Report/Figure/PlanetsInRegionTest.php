@@ -9,6 +9,7 @@ use App\Report\Flag;
 use App\Report\ReportInput;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
+use DateTimeZone;
 use PHPUnit\Framework\TestCase;
 
 class PlanetsInRegionTest extends TestCase
@@ -22,7 +23,7 @@ class PlanetsInRegionTest extends TestCase
         ));
 
         $this->assertSame(['settled' => 1, 'unsettled' => 2], $result->value);
-        $this->assertEquals(['sites' => new DateTimeImmutable('2026-12-18')], $result->asOf);
+        $this->assertEquals(['sites' => new DateTimeImmutable('2026-12-18', new DateTimeZone('UTC'))], $result->asOf);
     }
 
     public function testDegradedCountsAsObserved(): void
@@ -33,7 +34,7 @@ class PlanetsInRegionTest extends TestCase
             ['2026-12-18' => $this->ok(), '2026-12-19' => ['sites' => SyncStatus::Degraded], '2026-12-20' => ['sites' => SyncStatus::Failed]],
         ));
 
-        $this->assertEquals(new DateTimeImmutable('2026-12-19'), $result->asOf['sites']);
+        $this->assertEquals(new DateTimeImmutable('2026-12-19', new DateTimeZone('UTC')), $result->asOf['sites']);
     }
 
     public function testABaseClosedOnDIsNotSettled(): void
@@ -92,7 +93,7 @@ class PlanetsInRegionTest extends TestCase
         ));
 
         $this->assertSame(['settled' => 1, 'unsettled' => 0], $result->value);
-        $this->assertEquals(new DateTimeImmutable('2026-11-28'), $result->asOf['sites']);
+        $this->assertEquals(new DateTimeImmutable('2026-11-28', new DateTimeZone('UTC')), $result->asOf['sites']);
     }
 
     public function testNoSitesDataAtAll(): void

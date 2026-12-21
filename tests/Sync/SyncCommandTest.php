@@ -3,7 +3,9 @@
 namespace App\Tests\Sync;
 
 use App\Command\SyncCommand;
+use App\Entity\Report;
 use App\Entity\SyncRun;
+use App\Region;
 use App\Sync\DailySync;
 use App\Sync\Phase;
 use App\Sync\Run;
@@ -49,6 +51,12 @@ final class SyncCommandTest extends DatabaseTestCase
         self::assertSame('', $tester->getDisplay());
         self::assertSame('', $tester->getErrorOutput());
         self::assertSame(['2026-12-21' => SyncStatus::Ok], $this->loggedDays());
+        $reports = $this->entityManager->getRepository(Report::class)->findAll();
+        self::assertCount(count(Region::cases()), $reports);
+        foreach ($reports as $report) {
+            self::assertTrue($report->isLive());
+            self::assertSame('2026-12-01', $report->getMonth()->format('Y-m-d'));
+        }
     }
 
     public function testNoRunBefore0100Utc(): void

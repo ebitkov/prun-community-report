@@ -14,7 +14,7 @@ final class Version20261221122124 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Add the monthly Reports and their Figure records';
     }
 
     public function up(Schema $schema): void
@@ -30,7 +30,7 @@ final class Version20261221122124 extends AbstractMigration
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('DROP TABLE report');
         $this->addSql('DROP TABLE report_figure');
+        $this->addSql('DROP TABLE report');
     }
 }

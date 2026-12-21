@@ -6,6 +6,7 @@ use App\Region;
 use App\Report\ReportInput;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
+use DateTimeZone;
 use PHPUnit\Framework\TestCase;
 
 class ReportInputTest extends TestCase
@@ -20,7 +21,7 @@ class ReportInputTest extends TestCase
             '2026-12-20' => ['users' => SyncStatus::Ok],
         ]);
 
-        $this->assertEquals(new DateTimeImmutable('2026-12-18'), $input->latestObservedDay('sites'));
+        $this->assertEquals(new DateTimeImmutable('2026-12-18', new DateTimeZone('UTC')), $input->latestObservedDay('sites'));
         $this->assertNull($input->latestObservedDay('markets'));
     }
 }

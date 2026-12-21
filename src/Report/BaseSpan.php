@@ -21,6 +21,9 @@ final readonly class BaseSpan
 
     public function validOn(DateTimeImmutable $day): bool
     {
-        return $this->firstSeenOn <= $day && ($this->closedOn === null || $this->closedOn > $day);
+        $day = $day->format('Y-m-d');
+
+        return $this->firstSeenOn->format('Y-m-d') <= $day
+            && ($this->closedOn === null || $this->closedOn->format('Y-m-d') > $day);
     }
 }

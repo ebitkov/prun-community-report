@@ -10,6 +10,7 @@ use App\Report\ReportInputLoader;
 use App\Sync\SyncStatus;
 use App\Tests\DatabaseTestCase;
 use DateTimeImmutable;
+use DateTimeZone;
 
 final class ReportInputLoaderTest extends DatabaseTestCase
 {
@@ -85,7 +86,7 @@ final class ReportInputLoaderTest extends DatabaseTestCase
 
         $lastUploadOn = $this->load()->lastUploadOn;
 
-        self::assertEquals([$planet->getId() => new DateTimeImmutable('2026-10-01')], $lastUploadOn);
+        self::assertEquals([$planet->getId() => new DateTimeImmutable('2026-10-01', new DateTimeZone('UTC'))], $lastUploadOn);
     }
 
     public function testUploadsObservedAfterTheReferenceAreIgnored(): void
@@ -95,7 +96,7 @@ final class ReportInputLoaderTest extends DatabaseTestCase
         $this->world->upload($planet, '2027-01-03 08:00', '2027-01-03');
         $this->world->flush();
 
-        self::assertEquals([$planet->getId() => new DateTimeImmutable('2026-12-05')], $this->load()->lastUploadOn);
+        self::assertEquals([$planet->getId() => new DateTimeImmutable('2026-12-05', new DateTimeZone('UTC'))], $this->load()->lastUploadOn);
     }
 
     public function testDaysHoldTheDatasetStatusesUpToTheReference(): void

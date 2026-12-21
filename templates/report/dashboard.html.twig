@@ -7,20 +7,20 @@
 {% block content %}
     {{ include('report/_month_bar.html.twig') }}
 
-    <h1 class="mb-2">{{ report.region.label }} · {{ report.month|date('F Y') }}</h1>
+    <h1 class="mb-2">{{ report.region.label }} · {{ report.month|date('F Y', false) }}</h1>
 
     {% if report.live %}
         <div class="alert alert-warning d-flex gap-3 align-items-start">
             <strong class="text-nowrap">{{ 'report.status_live'|trans({}, 'methodology') }}</strong>
             <span>{{ 'report.live_banner'|trans({
-                as_of: asOf ? asOf|date('j F Y') : '—',
-                closes_on: report.closesOn|date('j F Y'),
+                as_of: asOf ? asOf|date('j F Y', false) : '—',
+                closes_on: report.closesOn|date('j F Y', false),
             }, 'methodology') }}</span>
         </div>
     {% else %}
         <div class="alert alert-light border d-flex gap-3 align-items-start">
             <strong class="text-nowrap">{{ 'report.status_closed'|trans({}, 'methodology') }}</strong>
-            <span>{{ 'report.closed_banner'|trans({closed_on: report.closedOn|date('j F Y')}, 'methodology') }}</span>
+            <span>{{ 'report.closed_banner'|trans({closed_on: report.closedOn|date('j F Y', false)}, 'methodology') }}</span>
         </div>
     {% endif %}
 
@@ -37,7 +37,7 @@
         <div id="data-gaps" class="alert alert-light border mt-4">
             <h2 class="h5">{{ 'data_gaps.title'|trans({}, 'methodology') }}</h2>
             {% if gaps.notObservedDays %}
-                <p class="mb-1">{{ 'data_gaps.days'|trans({days: gaps.notObservedDays|map(d => d|date('j F'))|join(', ')}, 'methodology') }}</p>
+                <p class="mb-1">{{ 'data_gaps.days'|trans({days: gaps.notObservedDays|map(d => d|date('j F', false))|join(', ')}, 'methodology') }}</p>
             {% endif %}
             {% if gaps.flaggedFigures %}
                 <p class="mb-0">{{ 'data_gaps.figures'|trans({figures: gaps.flaggedFigures|map(k => (k ~ '.title')|trans({}, 'methodology'))|join(', ')}, 'methodology') }}</p>

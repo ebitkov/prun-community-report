@@ -5,6 +5,7 @@ namespace App\Report;
 use App\Region;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
+use DateTimeZone;
 
 /**
  * Everything a Figure may read to compute its result for one Region and month.
@@ -45,6 +46,6 @@ final readonly class ReportInput
             }
         }
 
-        return $latest === null ? null : new DateTimeImmutable($latest);
+        return $latest === null ? null : new DateTimeImmutable($latest, new DateTimeZone('UTC'));
     }
 }

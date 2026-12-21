@@ -9,7 +9,6 @@ use App\Repository\BaseIntervalRepository;
 use App\Repository\Planet\SitesUploadRepository;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
-use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -83,7 +82,6 @@ final readonly class ReportInputLoader
      */
     private function days(DateTimeImmutable $from, DateTimeImmutable $to): array
     {
-        $utc = new DateTimeZone('UTC');
         $days = [];
         /** @var list<SyncRun> $runs */
         $runs = $this->entityManager->createQueryBuilder()
@@ -92,8 +90,8 @@ final readonly class ReportInputLoader
             ->leftJoin('run.datasets', 'dataset')
             ->where('run.date >= :from')
             ->andWhere('run.date <= :to')
-            ->setParameter('from', $from->setTimezone($utc), 'date_immutable')
-            ->setParameter('to', $to->setTimezone($utc), 'date_immutable')
+            ->setParameter('from', $from, 'date_immutable')
+            ->setParameter('to', $to, 'date_immutable')
             ->orderBy('run.date')
             ->getQuery()
             ->getResult();

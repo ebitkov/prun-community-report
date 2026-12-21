@@ -6,10 +6,13 @@ use App\Entity\Report;
 use App\Region;
 use App\Report\DataGaps;
 use App\Report\FigureResult;
+use App\Report\Figures;
 use App\Report\Flag;
 use App\Sync\SyncStatus;
 use App\Tests\DatabaseTestCase;
+use App\Tests\Report\Fake\LateFigure;
 use DateTimeImmutable;
+use DateTimeZone;
 
 final class DataGapsTest extends DatabaseTestCase
 {
@@ -38,7 +41,7 @@ final class DataGapsTest extends DatabaseTestCase
 
         self::assertNotNull($note);
         self::assertEquals(
-            [new DateTimeImmutable('2026-11-04'), new DateTimeImmutable('2026-11-05')],
+            [self::day('2026-11-04'), self::day('2026-11-05')],
             $note->notObservedDays,
         );
         self::assertFalse($note->isEmpty());
@@ -102,6 +105,23 @@ final class DataGapsTest extends DatabaseTestCase
         self::assertTrue($note->isEmpty());
     }
 
+    public function testAFigureAddedLaterDoesNotChangeAClosedReportsNote(): void
+    {
+        $this->logMonth(except: ['2026-11-04']);
+        $this->world->flush();
+        $report = $this->closedNovember();
+        $withLateFigure = new DataGaps(
+            new Figures([self::service(Figures::class)->get('planets-in-region'), new LateFigure()]),
+            $this->entityManager,
+        );
+
+        $before = $this->gaps()->for($report, self::day('2026-12-10'));
+        $after = $withLateFigure->for($report, self::day('2026-12-10'));
+
+        self::assertEquals([self::day('2026-11-04')], $before?->notObservedDays);
+        self::assertEquals($before, $after);
+    }
+
     private function gaps(): DataGaps
     {
         return self::service(DataGaps::class);
@@ -109,10 +129,16 @@ final class DataGapsTest extends DatabaseTestCase
 
     private function closedNovember(): Report
     {
-        $report = new Report(Region::Hortus, new DateTimeImmutable('2026-11-01'));
+        $report = new Report(Region::Hortus, self::day('2026-11-01'));
+        $report->record('planets-in-region', new FigureResult(['settled' => 2], ['sites' => self::day('2026-11-30')]), self::day('2026-12-03'));
         $report->close(new DateTimeImmutable('2026-12-03'));
 
         return $report;
+    }
+
+    private static function day(string $date): DateTimeImmutable
+    {
+        return new DateTimeImmutable($date, new DateTimeZone('UTC'));
     }
 
     /**

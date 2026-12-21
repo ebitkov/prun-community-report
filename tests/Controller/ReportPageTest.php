@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -55,6 +56,42 @@ final class ReportPageTest extends WebTestCase
         self::assertSelectorTextContains('.figure-flags', '2 settled planets have Sites data older than 30 days');
         self::assertSelectorExists('#about');
         self::assertSelectorExists('details');
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function nonUtcTimezones(): iterable
+    {
+        yield 'west of UTC' => ['America/New_York'];
+        yield 'east of UTC' => ['Asia/Tokyo'];
+    }
+
+    #[DataProvider('nonUtcTimezones')]
+    public function testTheBannersShowUtcDaysWhateverTheServerTimezone(string $timezone): void
+    {
+        $original = date_default_timezone_get();
+        date_default_timezone_set($timezone);
+        try {
+            self::mockTime('2026-12-21 10:00:00 UTC');
+            $this->report(Region::Hortus, '2026-12-01', ['sites' => '2026-12-20'], ['settled' => 1, 'unsettled' => 1]);
+            $this->report(Region::Hortus, '2026-11-01', ['sites' => '2026-11-30'], ['settled' => 1, 'unsettled' => 1], [], '2026-12-03');
+
+            $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+            self::assertSame('Hortus · December 2026', trim($crawler->filter('h1')->text()));
+            self::assertStringContainsString('3 January 2027', $crawler->filter('.alert-warning')->text());
+            self::assertStringContainsString('20 December 2026', $crawler->filter('.alert-warning')->text());
+
+            $crawler = $this->client->request('GET', '/report/hortus/11/2026');
+            self::assertSame('Hortus · November 2026', trim($crawler->filter('h1')->text()));
+            self::assertStringContainsString('3 December 2026', $crawler->filter('.alert-light')->text());
+            self::assertStringContainsString('1 November, 2 November', $crawler->filter('#data-gaps')->text());
+            self::assertStringContainsString('29 November, 30 November', $crawler->filter('#data-gaps')->text());
+            self::assertStringNotContainsString('October', $crawler->filter('#data-gaps')->text());
+            self::assertStringNotContainsString('December', $crawler->filter('#data-gaps')->text());
+        } finally {
+            date_default_timezone_set($original);
+        }
     }
 
     public function testAStaleValueIsMarked(): void

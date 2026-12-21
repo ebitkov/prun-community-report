@@ -8,9 +8,9 @@
         {{ report.region.label }}
     </li>
     <li class="breadcrumb-item">
-        {{ report.month|date('Y') }}
+        {{ report.month|date('Y', false) }}
     </li>
     <li class="breadcrumb-item">
-        {{ ('month.' ~ report.month|date('m'))|trans(domain:'datetime') }}
+        {{ ('month.' ~ report.month|date('m', false))|trans(domain:'datetime') }}
     </li>
 {% endblock %}
