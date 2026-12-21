@@ -39,3 +39,7 @@ when@test:
         # Stands in for FIO and every other HTTP source; see http_client.yaml.
         App\Tests\Fake\FakeFio:
             public: true
+
+        App\Report\Figures:
+            autowire: true
+            public: true
