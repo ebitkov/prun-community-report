@@ -211,7 +211,9 @@ final class ReportPageTest extends WebTestCase
         $world->base($hortus, $world->company('c1'), '2026-12-01');
         $world->upload($hortus, '2026-12-01 08:00', '2026-12-01');
         $world->cogcPeriod($hortus, '2026-12-14 00:00', '2026-12-21 00:00', 'ADVERTISING_CHEMISTRY');
-        $world->logDay('2026-12-21', SyncStatus::Ok, others: ['planets' => SyncStatus::Ok, 'cogc' => SyncStatus::Ok]);
+        $world->populationReport($hortus, 1, '2026-12-03 10:00', ['pioneer' => 500, 'settler' => 120]);
+        $world->populationReport($hortus, 2, '2026-12-10 10:00', ['pioneer' => 520, 'settler' => 130]);
+        $world->logDay('2026-12-21', SyncStatus::Ok, others: ['planets' => SyncStatus::Ok, 'cogc' => SyncStatus::Ok, 'popr' => SyncStatus::Ok]);
         $world->flush();
         $phase = self::getContainer()->get(MaterializePhase::class);
         self::assertInstanceOf(MaterializePhase::class, $phase);
@@ -220,7 +222,7 @@ final class ReportPageTest extends WebTestCase
         foreach (Region::cases() as $region) {
             $crawler = $this->client->request('GET', '/report/' . $region->value . '/12/2026');
             self::assertResponseIsSuccessful($region->value);
-            foreach (['planets-in-region', 'environment-distribution', 'cogc-programs', 'players-in-region', 'bases-in-region', 'bases-per-player', 'players-gained-lost'] as $key) {
+            foreach (['planets-in-region', 'environment-distribution', 'cogc-programs', 'population', 'populous-planets', 'unemployment-open-jobs', 'players-in-region', 'bases-in-region', 'bases-per-player', 'players-gained-lost'] as $key) {
                 self::assertSame(1, $crawler->filter('h3#' . $key)->count(), $region->value . ' ' . $key);
                 self::assertSame(1, $crawler->filter('#' . $key . '-value')->count(), $region->value . ' ' . $key);
                 self::assertStringContainsString('How this is measured', $crawler->filter('h3#' . $key)->nextAll()->filter('details')->first()->text());
@@ -228,13 +230,15 @@ final class ReportPageTest extends WebTestCase
         }
 
         $crawler = $this->client->request('GET', '/report/hortus/12/2026');
-        self::assertSame(['Planets', 'Players'], $crawler->filter('h2[id]')->each(static fn ($h2) => $h2->text()));
+        self::assertSame(['Planets', 'Demography', 'Players'], $crawler->filter('h2[id]')->each(static fn ($h2) => $h2->text()));
+        self::assertSame('650', $crawler->filter('#population-value tr[data-tier="total"] td')->eq(1)->text());
+        self::assertSame('1 planet', $crawler->filter('#populous-planets-value tr[data-tier="settler"] .planets')->text());
         // Snapshot history starts with the upload on the 1st; only the 21st was logged, so the days before are bridged.
         self::assertSame(21, $crawler->filter('#players-in-region-value circle.point')->count());
         self::assertSame(20, $crawler->filter('#players-in-region-value circle.not-observed')->count());
         self::assertSame('1', $crawler->filter('#players-in-region-value .series-latest')->text());
         self::assertSame(
-            ['Planets in Region', 'Environment distribution', 'COGC programs', 'Players in Region', 'Bases in Region', 'Bases per player', 'Players gained and lost'],
+            ['Planets in Region', 'Environment distribution', 'COGC programs', 'Population', 'Populous planets', 'Unemployment and open jobs', 'Players in Region', 'Bases in Region', 'Bases per player', 'Players gained and lost'],
             $crawler->filter('h3')->each(static fn ($h3) => trim(explode('provisional', $h3->text())[0])),
         );
     }
@@ -375,6 +379,88 @@ final class ReportPageTest extends WebTestCase
         self::assertSame('12 players', $crawler->filter('#bases-per-player-value tr[data-bases="1"] .players')->text());
         self::assertSame('1 player', $crawler->filter('#bases-per-player-value tr[data-bases="5"] .players')->text());
         self::assertSame(0, $crawler->filter('h3#bases-per-player .stale-mark')->count());
+    }
+
+    public function testThePopulation(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $this->record(Region::Hortus, '2026-12-01', 'population', ['popr' => '2026-12-21'], [
+            'days' => ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22'],
+            'weeks' => [
+                '2026-12-01' => ['tiers' => ['pioneer' => 1500, 'settler' => 20, 'technician' => 0, 'engineer' => 0, 'scientist' => 3], 'total' => 1523, 'planets' => 2, 'carried' => 0],
+                '2026-12-08' => ['tiers' => ['pioneer' => 1500, 'settler' => 25, 'technician' => 0, 'engineer' => 0, 'scientist' => 4], 'total' => 1529, 'planets' => 2, 'carried' => 1],
+                '2026-12-15' => ['tiers' => ['pioneer' => 1490, 'settler' => 25, 'technician' => 0, 'engineer' => 0, 'scientist' => 4], 'total' => 1519, 'planets' => 2, 'carried' => 0],
+            ],
+        ], [new Flag('carried_forward', ['week' => '8 December', 'count' => 1])]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Weekly series · people', $crawler->filter('#population-box')->text());
+        self::assertSame(
+            ['Tier', '1 Dec', '8 Dec*', '15 Dec', '22 Dec'],
+            $crawler->filter('#population-value thead th')->each(static fn ($th) => $th->text()),
+        );
+        self::assertSame('includes 1 carried-forward planet', $crawler->filter('#population-value thead .carried')->attr('title'));
+        self::assertSame(
+            ['Pioneers', '1,500', '1,500', '1,490', '·'],
+            $crawler->filter('#population-value tr[data-tier="pioneer"] > *')->each(static fn ($cell) => $cell->text()),
+        );
+        self::assertSame(
+            ['Total', '1,523', '1,529', '1,519', '·'],
+            $crawler->filter('#population-value tr[data-tier="total"] > *')->each(static fn ($cell) => $cell->text()),
+        );
+        self::assertSame(
+            'The week of 8 December includes 1 carried-forward planet.',
+            $crawler->filter('h3#population')->nextAll()->filter('.figure-flags')->first()->text(),
+        );
+        $note = $crawler->filter('h3#population')->nextAll()->filter('details')->first()->text();
+        self::assertStringContainsString('every 7 days after it; the month has 4 weeks', $note);
+        self::assertStringContainsString('for up to 4 weeks', $note);
+    }
+
+    public function testThePopulousPlanets(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $this->record(Region::Hortus, '2026-12-01', 'populous-planets', ['popr' => '2026-12-21'], [
+            'tiers' => ['pioneer' => 12, 'settler' => 5, 'technician' => 1, 'engineer' => 0, 'scientist' => 0],
+            'reporting' => 14,
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Month-end value · planets', $crawler->filter('#populous-planets-box')->text());
+        self::assertStringContainsString('14 planets of the Region reported this month. Planets with more than 100 people of each tier:', $crawler->filter('#populous-planets-value')->text());
+        self::assertSame(['Pioneers', 'Settlers', 'Technicians', 'Engineers', 'Scientists'], $crawler->filter('#populous-planets-value tr th')->each(static fn ($th) => $th->text()));
+        self::assertSame('12 planets', $crawler->filter('#populous-planets-value tr[data-tier="pioneer"] .planets')->text());
+        self::assertSame('1 planet', $crawler->filter('#populous-planets-value tr[data-tier="technician"] .planets')->text());
+        self::assertSame(0, $crawler->filter('h3#populous-planets .stale-mark')->count());
+        self::assertStringContainsString('more than 100 people', $crawler->filter('h3#populous-planets')->nextAll()->filter('details')->first()->text());
+    }
+
+    public function testTheUnemploymentAndOpenJobs(): void
+    {
+        self::mockTime('2026-12-21 10:00:00');
+        $none = ['pioneer' => 0, 'settler' => 0, 'technician' => 0, 'engineer' => 0, 'scientist' => 0];
+        $this->record(Region::Hortus, '2026-12-01', 'unemployment-open-jobs', ['popr' => '2026-12-21'], [
+            'days' => ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22'],
+            'weeks' => [
+                '2026-12-01' => ['unemployment' => ['pioneer' => 0.14, 'settler' => 0.2, 'technician' => null, 'engineer' => null, 'scientist' => null], 'total' => 0.145455, 'open_jobs' => ['pioneer' => 1200] + $none, 'carried' => 0],
+            ],
+        ]);
+
+        $crawler = $this->client->request('GET', '/report/hortus/12/2026');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(
+            ['Pioneers', '14.0%', '·', '·', '·'],
+            $crawler->filter('#unemployment-open-jobs-value tr[data-unemployment="pioneer"] > *')->each(static fn ($cell) => $cell->text()),
+        );
+        self::assertSame('–', $crawler->filter('#unemployment-open-jobs-value tr[data-unemployment="scientist"] td')->first()->text());
+        self::assertSame('14.5%', $crawler->filter('#unemployment-open-jobs-value tr[data-unemployment="total"] td')->first()->text());
+        self::assertSame('1,200', $crawler->filter('#unemployment-open-jobs-value tr[data-open-jobs="pioneer"] td')->first()->text());
+        self::assertStringContainsString('weighted by their population', $crawler->filter('h3#unemployment-open-jobs')->nextAll()->filter('details')->first()->text());
     }
 
     public function testTheOldChartsAreGone(): void

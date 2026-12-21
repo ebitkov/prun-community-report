@@ -25,6 +25,7 @@ final readonly class ReportInput
      * @param list<PlanetUpload>                          $uploads      the uploads of the Region's planets stamped from the window start to the reference date, plus each planet's latest one before
      * @param ?DateTimeImmutable                          $snapshotsSince the first day of Snapshot history: the day the sync first saw any upload
      * @param array<string, DateTimeImmutable>            $closedMonths the day each of the Region's Closed Reports closed, by Y-m
+     * @param list<PoprReading>                           $poprReadings the population reports of the Region's planets timestamped from PoprWeeks::earliestCarried() to the end of the reference date
      */
     public function __construct(
         public Region $region,
@@ -39,6 +40,7 @@ final readonly class ReportInput
         public array $uploads = [],
         public ?DateTimeImmutable $snapshotsSince = null,
         public array $closedMonths = [],
+        public array $poprReadings = [],
     ) {
     }
 

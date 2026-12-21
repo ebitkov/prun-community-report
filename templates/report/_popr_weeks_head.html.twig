@@ -1,0 +1,19 @@
+{# The header row of a weekly Demography table: one column per week, a week not counted yet muted, a week with
+   carried-forward planets marked. Expects `days`, `weeks` and `label` (the first column's heading). #}
+<thead>
+    <tr>
+        <th scope="col">{{ label }}</th>
+        {% for day in days %}
+            {% if weeks[day] is defined %}
+                <th scope="col" class="text-end" data-week="{{ day }}">
+                    {{- day|date('j M', false) -}}
+                    {%- if weeks[day].carried > 0 -%}
+                        <sup class="carried" title="{{ 'popr.carried'|trans({count: weeks[day].carried}, 'methodology') }}">*</sup>
+                    {%- endif -%}
+                </th>
+            {% else %}
+                <th scope="col" class="text-end text-muted not-observed" data-week="{{ day }}">{{ day|date('j M', false) }}</th>
+            {% endif %}
+        {% endfor %}
+    </tr>
+</thead>

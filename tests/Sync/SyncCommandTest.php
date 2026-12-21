@@ -39,6 +39,7 @@ final class SyncCommandTest extends DatabaseTestCase
         $this->journal = new ArrayObject();
         Recordings::serveReferenceData(self::service(FakeFio::class));
         Recordings::serveSites(self::service(FakeFio::class));
+        Recordings::servePopulationReports(self::service(FakeFio::class));
     }
 
     public function testASuccessfulRunPrintsNothingAndLogsTheDayAsOk(): void

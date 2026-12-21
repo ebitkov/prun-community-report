@@ -54,6 +54,49 @@ cogc-programs:
     gaps: "A week is counted only once the program log has synced on or after its day; until then it is shown as not observed. A week missed while syncs failed is filled in by the next sync, because FIO keeps the recent periods."
     caveats: "Planets without a Chamber of Global Commerce, and those whose residents voted for no program, are not counted. Region membership is as of today."
 
+population:
+    title: "Population"
+    what: "The number of people living on the Region's planets, per workforce tier and in total, each week. A week starts at 00:00 UTC on the 1st of the month and every {week_days} days after it; the month has {weeks} weeks, and the last runs to the month's end. A planet counts with its last population report of the week."
+    source: "FIO's population reports (POPR): the report the game makes for each planet once a week, synced daily into a stored series. At launch it loaded every report FIO still held."
+    gaps: "A planet with no report in a week is counted with its last earlier report for up to {carry_forward_weeks} weeks, and the week is flagged with the number of such planets. After that, the planet drops out until it reports again. A week is counted once the reports have synced after it ends; the month's last week from its last day, completed by the syncs until the Report closes. Until then a week is shown as not counted yet."
+    caveats: "A report belongs to the week, and the month, of its own time; weeks are not split. Each planet reports at its own time of the week, so a week's total mixes reports up to {week_days} days apart. Region membership is as of today."
+    flags:
+        carried_forward: "The week of {week} includes {count, plural, one {# carried-forward planet} other {# carried-forward planets}}."
+
+populous-planets:
+    title: "Populous planets"
+    planets: "{planets, plural, one {# planet} other {# planets}}"
+    reporting: "{planets, plural, one {# planet} other {# planets}} of the Region reported this month. Planets with more than {min_population} people of each tier:"
+    none: "No planet of the Region reported this month."
+    what: "The number of the Region's planets with more than {min_population} people of each workforce tier, by each planet's last population report of the month."
+    source: "FIO's population reports (POPR): the report the game makes for each planet once a week, synced daily into a stored series."
+    gaps: "The value is as of the last day the reports synced; in a Live Report it uses the latest report of the month so far. A planet that has not reported in the month is not counted. A value is marked stale when its data is more than {max_age_days} days old."
+    caveats: "A report belongs to the month of its own time. Region membership is as of today."
+
+unemployment-open-jobs:
+    title: "Unemployment and open jobs"
+    unemployment: "Unemployment"
+    open_jobs: "Open jobs"
+    what: "The share of the Region's people of each workforce tier without a job, and the jobs of each tier no one fills, each week. A tier's Region rate is the planets' rates weighted by their population of that tier; the total weighs all tiers the same way. A week starts at 00:00 UTC on the 1st of the month and every {week_days} days after it; the month has {weeks} weeks, and the last runs to the month's end."
+    source: "FIO's population reports (POPR): the report the game makes for each planet once a week, synced daily into a stored series. At launch it loaded every report FIO still held."
+    gaps: "A planet with no report in a week is counted with its last earlier report for up to {carry_forward_weeks} weeks, and the week is flagged with the number of such planets. After that, the planet drops out until it reports again. A week is counted once the reports have synced after it ends; the month's last week from its last day, completed by the syncs until the Report closes. Until then a week is shown as not counted yet."
+    caveats: "A tier with no people in the Region has no rate and shows a dash. Unemployed people on one planet and open jobs on another both count: workers do not move between planets by themselves. Region membership is as of today."
+    flags:
+        carried_forward: "The week of {week} includes {count, plural, one {# carried-forward planet} other {# carried-forward planets}}."
+
+popr:
+    tier: "Tier"
+    total: "Total"
+    not_counted: "not counted yet"
+    no_weeks: "No week counted yet."
+    carried: "includes {count, plural, one {# carried-forward planet} other {# carried-forward planets}}"
+    tiers:
+        pioneer: "Pioneers"
+        settler: "Settlers"
+        technician: "Technicians"
+        engineer: "Engineers"
+        scientist: "Scientists"
+
 players-in-region:
     title: "Players in Region"
     latest: "players on {day}"

@@ -319,114 +319,6 @@ parameters:
 			path: src/Entity/Planet/CoGCProgram.php
 
 		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\:\:\$isExplorersGraceEnabled type mapping mismatch\: property can contain bool\|null but database expects bool\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\:\:\$planet type mapping mismatch\: property can contain App\\Entity\\Planet\|null but database expects App\\Entity\\Planet\.$#'
-			identifier: doctrine.associationType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\:\:\$simulationPeriod type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\:\:\$startedAt type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$activeLevel type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$currentLevel type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$level type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$name type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$report type mapping mismatch\: property can contain App\\Entity\\Planet\\InfrastructureReport\|null but database expects App\\Entity\\Planet\\InfrastructureReport\.$#'
-			identifier: doctrine.associationType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$ticker type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Infrastructure\:\:\$type type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Infrastructure.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$amount type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$averageHappiness type mapping mismatch\: property can contain float\|null but database expects float\|int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$difference type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$openJobs type mapping mismatch\: property can contain int\|null but database expects int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$report type mapping mismatch\: property can contain App\\Entity\\Planet\\InfrastructureReport\|null but database expects App\\Entity\\Planet\\InfrastructureReport\.$#'
-			identifier: doctrine.associationType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$type type mapping mismatch\: property can contain string\|null but database expects string\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
-			message: '#^Property App\\Entity\\Planet\\InfrastructureReport\\Population\:\:\$unemploymentRate type mapping mismatch\: property can contain float\|null but database expects float\|int\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/Entity/Planet/InfrastructureReport/Population.php
-
-		-
 			message: '#^Property App\\Entity\\Planet\\Resource\:\:\$factor type mapping mismatch\: property can contain float\|null but database expects float\|int\.$#'
 			identifier: doctrine.columnType
 			count: 1
@@ -505,34 +397,10 @@ parameters:
 			path: src/FIO/Client.php
 
 		-
-			message: '#^PHPDoc tag @return with type Doctrine\\Common\\Collections\\ArrayCollection\<int, App\\FIO\\Resource\\Infrastructure\> is incompatible with native type App\\FIO\\Resource\\Infrastructure\.$#'
-			identifier: return.phpDocType
-			count: 1
-			path: src/FIO/Client.php
-
-		-
 			message: '#^Property App\\FIO\\Resource\\Building\:\:\$Recipes type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/FIO/Resource/Building.php
-
-		-
-			message: '#^Property App\\FIO\\Resource\\Infrastructure\\Project\:\:\$Contributions type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/FIO/Resource/Infrastructure/Project.php
-
-		-
-			message: '#^Property App\\FIO\\Resource\\Infrastructure\\Project\:\:\$UpgradeCosts type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/FIO/Resource/Infrastructure/Project.php
-
-		-
-			message: '#^Property App\\FIO\\Resource\\Infrastructure\\Project\:\:\$Upkeeps type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/FIO/Resource/Infrastructure/Project.php
 
 		-
 			message: '#^Property App\\FIO\\Resource\\Planet\:\:\$ProductionFees type has no value type specified in iterable type array\.$#'
@@ -551,12 +419,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Nav.php
-
-		-
-			message: '#^Method App\\Twig\\Components\\Chart\\PopulationReport\:\:getLatestReport\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/Twig/Components/Chart/PopulationReport.php
 
 		-
 			message: '#^Method App\\Twig\\Components\\Chart\\WorkforceCosts\:\:getBounds\(\) return type has no value type specified in iterable type array\.$#'

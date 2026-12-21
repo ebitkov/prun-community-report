@@ -1,0 +1,27 @@
+{% set days = record.value.days %}
+{% set weeks = record.value.weeks %}
+{% set not_counted %}<td class="text-end text-muted not-observed" title="{{ 'popr.not_counted'|trans({}, 'methodology') }}">·</td>{% endset %}
+<div id="population-value" class="table-responsive">
+    {% if weeks is empty %}
+        <p class="text-muted mb-2">{{ 'popr.no_weeks'|trans({}, 'methodology') }}</p>
+    {% endif %}
+    <table class="table table-sm mb-0">
+        {{ include('report/_popr_weeks_head.html.twig', {label: 'popr.tier'|trans({}, 'methodology')}) }}
+        <tbody>
+            {% for tier in ['pioneer', 'settler', 'technician', 'engineer', 'scientist'] %}
+                <tr data-tier="{{ tier }}">
+                    <th scope="row" class="fw-normal">{{ ('popr.tiers.' ~ tier)|trans({}, 'methodology') }}</th>
+                    {% for day in days %}
+                        {% if weeks[day] is defined %}<td class="text-end">{{ weeks[day].tiers[tier]|number_format }}</td>{% else %}{{ not_counted }}{% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+            <tr data-tier="total" class="fw-semibold">
+                <th scope="row">{{ 'popr.total'|trans({}, 'methodology') }}</th>
+                {% for day in days %}
+                    {% if weeks[day] is defined %}<td class="text-end">{{ weeks[day].total|number_format }}</td>{% else %}{{ not_counted }}{% endif %}
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+</div>

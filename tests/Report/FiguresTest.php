@@ -13,7 +13,7 @@ class FiguresTest extends KernelTestCase
         $figures = self::getContainer()->get(Figures::class);
 
         $this->assertInstanceOf(PlanetsInRegion::class, $figures->get('planets-in-region'));
-        $this->assertSame(['planets', 'players'], array_keys($figures->bySection()));
+        $this->assertSame(['planets', 'demography', 'players'], array_keys($figures->bySection()));
     }
 
     public function testThePlanetsSectionInReportOrder(): void
@@ -23,6 +23,16 @@ class FiguresTest extends KernelTestCase
         $this->assertSame(
             ['planets-in-region', 'environment-distribution', 'cogc-programs'],
             array_map(static fn ($figure) => $figure->key(), $figures->bySection()['planets']),
+        );
+    }
+
+    public function testTheDemographySectionInReportOrder(): void
+    {
+        $figures = self::getContainer()->get(Figures::class);
+
+        $this->assertSame(
+            ['population', 'populous-planets', 'unemployment-open-jobs'],
+            array_map(static fn ($figure) => $figure->key(), $figures->bySection()['demography']),
         );
     }
 

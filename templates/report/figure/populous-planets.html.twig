@@ -1,0 +1,24 @@
+{% set tiers = record.value.tiers %}
+{% set reporting = record.value.reporting %}
+<div id="populous-planets-value">
+    {% if reporting == 0 %}
+        <p class="text-muted mb-0">{{ 'populous-planets.none'|trans({}, 'methodology') }}</p>
+    {% else %}
+        <p class="mb-2">{{ 'populous-planets.reporting'|trans(methodologyParameters|merge({planets: reporting}), 'methodology') }}</p>
+        <table class="table table-sm table-borderless mb-0 populous-planets">
+            <tbody>
+                {% for tier, planets in tiers %}
+                    <tr data-tier="{{ tier }}">
+                        <th scope="row" class="fw-normal text-nowrap">{{ ('popr.tiers.' ~ tier)|trans({}, 'methodology') }}</th>
+                        <td class="w-100 align-middle">
+                            <div class="progress" role="img" aria-label="{{ 'populous-planets.planets'|trans({planets: planets}, 'methodology') }}">
+                                <div class="progress-bar" style="width: {{ (planets / reporting * 100)|round(1) }}%"></div>
+                            </div>
+                        </td>
+                        <td class="text-end text-nowrap planets">{{ 'populous-planets.planets'|trans({planets: planets}, 'methodology') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>

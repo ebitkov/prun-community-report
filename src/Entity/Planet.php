@@ -3,7 +3,6 @@
 namespace App\Entity;
 
 use App\Entity\Planet\CoGCProgram;
-use App\Entity\Planet\InfrastructureReport;
 use App\Entity\Planet\Resource;
 use App\Region;
 use App\Repository\PlanetRepository;
@@ -70,12 +69,6 @@ class Planet
     #[ORM\JoinColumn(nullable: false)]
     private ?System $system = null;
 
-    /**
-     * @var Collection<int, InfrastructureReport>
-     */
-    #[ORM\OneToMany(targetEntity: InfrastructureReport::class, mappedBy: 'planet', orphanRemoval: true)]
-    private Collection $populationReports;
-
     /** The Region from fio-extension's planet index; null for a planet in none, or one the index doesn't list. */
     #[ORM\Column(length: 16, nullable: true, enumType: Region::class)]
     private ?Region $region = null;
@@ -84,7 +77,6 @@ class Planet
     public function __construct()
     {
         $this->resources = new ArrayCollection();
-        $this->populationReports = new ArrayCollection();
     }
 
 
@@ -262,36 +254,6 @@ class Planet
     public function setSystem(?System $system): static
     {
         $this->system = $system;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, InfrastructureReport>
-     */
-    public function getPopulationReports(): Collection
-    {
-        return $this->populationReports;
-    }
-
-    public function addPopulationReport(InfrastructureReport $populationReport): static
-    {
-        if (!$this->populationReports->contains($populationReport)) {
-            $this->populationReports->add($populationReport);
-            $populationReport->setPlanet($this);
-        }
-
-        return $this;
-    }
-
-    public function removePopulationReport(InfrastructureReport $populationReport): static
-    {
-        if ($this->populationReports->removeElement($populationReport)) {
-            // set the owning side to null (unless already changed)
-            if ($populationReport->getPlanet() === $this) {
-                $populationReport->setPlanet(null);
-            }
-        }
 
         return $this;
     }

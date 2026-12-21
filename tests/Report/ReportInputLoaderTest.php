@@ -8,6 +8,7 @@ use App\Region;
 use App\Report\BaseSpan;
 use App\Report\CogcSpan;
 use App\Report\PlanetEnvironment;
+use App\Report\PoprReading;
 use App\Report\PlanetUpload;
 use App\Report\ReportInput;
 use App\Report\ReportInputLoader;
@@ -217,6 +218,34 @@ final class ReportInputLoaderTest extends DatabaseTestCase
         $this->world->flush();
 
         self::assertEquals(['2026-10' => new DateTimeImmutable('2026-11-03', $utc)], $this->load()->closedMonths);
+    }
+
+    #[DataProvider('timezones')]
+    public function testPoprReadingsFromFourWeeksBeforeTheMonthUpToTheReference(string $timezone): void
+    {
+        $original = date_default_timezone_get();
+        date_default_timezone_set($timezone);
+        try {
+            $planet = $this->world->planet('HO-001a', Region::Hortus);
+            $other = $this->world->planet('AN-001a', Region::Antares);
+            $this->world->populationReport($planet, 1, '2026-11-02 23:59:59', ['pioneer' => 1]);
+            $this->world->populationReport($planet, 2, '2026-11-03 00:00:00', ['pioneer' => 2], ['pioneer' => 0.25]);
+            $this->world->populationReport($planet, 3, '2026-12-21 23:59:59', ['pioneer' => 3]);
+            $this->world->populationReport($planet, 4, '2026-12-22 00:00:00', ['pioneer' => 4]);
+            $this->world->populationReport($other, 1, '2026-12-05 00:00:00', ['pioneer' => 5]);
+            $this->world->flush();
+
+            $readings = $this->load(new DateTimeImmutable('2026-12-21', new DateTimeZone('UTC')))->poprReadings;
+
+            $utc = new DateTimeZone('UTC');
+            $none = ['pioneer' => 0.0, 'settler' => 0.0, 'technician' => 0.0, 'engineer' => 0.0, 'scientist' => 0.0];
+            self::assertEquals([
+                new PoprReading((int) $planet->getId(), new DateTimeImmutable('2026-11-03 00:00:00', $utc), ['pioneer' => 2, 'settler' => 0, 'technician' => 0, 'engineer' => 0, 'scientist' => 0], ['pioneer' => 0.25] + $none, $none),
+                new PoprReading((int) $planet->getId(), new DateTimeImmutable('2026-12-21 23:59:59', $utc), ['pioneer' => 3, 'settler' => 0, 'technician' => 0, 'engineer' => 0, 'scientist' => 0], $none, $none),
+            ], $readings);
+        } finally {
+            date_default_timezone_set($original);
+        }
     }
 
     private function load(?DateTimeImmutable $reference = null): ReportInput

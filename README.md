@@ -50,10 +50,19 @@ Bases FIO flags as ghost plots are stored with that flag. The Sites dataset fail
 has the wrong shape, more than 10% of the planet requests fail, or one sync would close more than 20% of a Region's
 open Bases; fewer failed requests degrade it.
 
-The history-series phase keeps append-only raw series of the sources that hold their own history. So far it holds
-COGC: every planet's Chamber of Global Commerce program periods from FIO's `/planet/allplanets/full`, upserted by
-planet and period start, so a correction from FIO overwrites the stored row. While no period is stored, it loads every
-period FIO holds (the launch backfill); after that it upserts only the periods that started in the last 28 days.
+The history-series phase keeps append-only raw series of the sources that hold their own history; each succeeds or
+fails on its own. So far it holds:
+
+- COGC: every planet's Chamber of Global Commerce program periods from FIO's `/planet/allplanets/full`, upserted by
+  planet and period start. While no period is stored, it loads every period FIO holds (the launch backfill); after
+  that it upserts only the periods that started in the last 28 days.
+- POPR: every planet's weekly population reports from FIO's `/csv/infrastructure/allreports`, upserted by planet and
+  simulation period. While no report is stored, it loads every report FIO holds (about 150,000), in one transaction so
+  that a backfill that breaks off leaves nothing and runs again; after that it upserts only the reports of the last
+  28 days. In the dev environment, run the first backfill with `--no-debug` (after
+  `php bin/console cache:clear --no-debug`): Doctrine's debug log of every query doesn't fit in memory.
+
+A correction from FIO overwrites the stored row, and a planet that is not stored degrades the dataset.
 
 The materialize phase (phase 5) runs after every sync whose day isn't failed in the sync-run log: it creates the
 month's Live Reports for all six Regions and recomputes the Figures of every Live Report. The close phase (phase 6)

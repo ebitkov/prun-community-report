@@ -19,6 +19,8 @@ final class Recordings
         'https://rest.fnar.net/global/workforceneeds' => 'global_workforceneeds.json',
     ];
 
+    public const string POPULATION_REPORTS_URL = 'https://rest.fnar.net/csv/infrastructure/allreports';
+
     /**
      * Makes the fake answer every reference-data request from the recordings.
      */
@@ -28,6 +30,15 @@ final class Recordings
             $fakeFio->respond($url, self::read($file));
         }
         $fakeFio->respond(self::PLANET_INDEX_URL, self::read('planets_index.csv'));
+    }
+
+    /**
+     * Makes the fake answer FIO's population reports from the recording: six weekly reports each of Montem (OT-580b,
+     * 11 November to 16 December 2026) and Hephaestus (ZV-307c, 12 November to 17 December 2026).
+     */
+    public static function servePopulationReports(FakeFio $fakeFio): void
+    {
+        $fakeFio->respond(self::POPULATION_REPORTS_URL, self::read('infrastructure_allreports.csv'));
     }
 
     /**

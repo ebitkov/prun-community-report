@@ -1,0 +1,47 @@
+{% set days = record.value.days %}
+{% set weeks = record.value.weeks %}
+{% set tiers = ['pioneer', 'settler', 'technician', 'engineer', 'scientist'] %}
+{% set not_counted %}<td class="text-end text-muted not-observed" title="{{ 'popr.not_counted'|trans({}, 'methodology') }}">·</td>{% endset %}
+<div id="unemployment-open-jobs-value" class="table-responsive">
+    {% if weeks is empty %}
+        <p class="text-muted mb-2">{{ 'popr.no_weeks'|trans({}, 'methodology') }}</p>
+    {% endif %}
+    <table class="table table-sm mb-0">
+        {{ include('report/_popr_weeks_head.html.twig', {label: 'unemployment-open-jobs.unemployment'|trans({}, 'methodology')}) }}
+        <tbody>
+            {% for tier in tiers %}
+                <tr data-unemployment="{{ tier }}">
+                    <th scope="row" class="fw-normal">{{ ('popr.tiers.' ~ tier)|trans({}, 'methodology') }}</th>
+                    {% for day in days %}
+                        {% if weeks[day] is defined %}
+                            {% set rate = weeks[day].unemployment[tier] %}
+                            <td class="text-end">{{ rate is null ? '–' : (rate * 100)|number_format(1) ~ '%' }}</td>
+                        {% else %}{{ not_counted }}{% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+            <tr data-unemployment="total" class="fw-semibold">
+                <th scope="row">{{ 'popr.total'|trans({}, 'methodology') }}</th>
+                {% for day in days %}
+                    {% if weeks[day] is defined %}
+                        {% set rate = weeks[day].total %}
+                        <td class="text-end">{{ rate is null ? '–' : (rate * 100)|number_format(1) ~ '%' }}</td>
+                    {% else %}{{ not_counted }}{% endif %}
+                {% endfor %}
+            </tr>
+        </tbody>
+        <tbody class="border-top">
+            <tr>
+                <th scope="col" colspan="{{ days|length + 1 }}">{{ 'unemployment-open-jobs.open_jobs'|trans({}, 'methodology') }}</th>
+            </tr>
+            {% for tier in tiers %}
+                <tr data-open-jobs="{{ tier }}">
+                    <th scope="row" class="fw-normal">{{ ('popr.tiers.' ~ tier)|trans({}, 'methodology') }}</th>
+                    {% for day in days %}
+                        {% if weeks[day] is defined %}<td class="text-end">{{ weeks[day].open_jobs[tier]|number_format }}</td>{% else %}{{ not_counted }}{% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

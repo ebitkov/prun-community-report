@@ -8,6 +8,7 @@ use App\Region;
 use App\Repository\BaseIntervalRepository;
 use App\Repository\CogcPeriodRepository;
 use App\Repository\Planet\SitesUploadRepository;
+use App\Repository\PopulationReportRepository;
 use App\Repository\ReportRepository;
 use App\Sync\SyncStatus;
 use DateTimeImmutable;
@@ -25,6 +26,7 @@ final readonly class ReportInputLoader
         private SitesUploadRepository $sitesUploads,
         private CogcPeriodRepository $cogcPeriods,
         private ReportRepository $reports,
+        private PopulationReportRepository $populationReports,
     ) {
     }
 
@@ -59,7 +61,31 @@ final readonly class ReportInputLoader
             $this->uploads($planets, $windowStart, $referenceDate),
             $this->sitesUploads->launchDay(),
             $this->closedMonths($region),
+            $this->poprReadings($planets, $month, $referenceDate),
         );
+    }
+
+    /**
+     * @param list<int> $planets
+     *
+     * @return list<PoprReading> the reports a month's weeks may read, up to the end of the reference date
+     */
+    private function poprReadings(array $planets, DateTimeImmutable $month, DateTimeImmutable $referenceDate): array
+    {
+        $to = (new DateTimeImmutable($referenceDate->format('Y-m-d'), new DateTimeZone('UTC')))->modify('+1 day');
+
+        $readings = [];
+        foreach ($this->populationReports->findReportedBetween($planets, PoprWeeks::earliestCarried($month), $to) as $report) {
+            $readings[] = new PoprReading(
+                (int) $report->getPlanet()->getId(),
+                $report->getReportedAt(),
+                $report->getPopulation(),
+                $report->getUnemploymentRate(),
+                $report->getOpenJobs(),
+            );
+        }
+
+        return $readings;
     }
 
     /**

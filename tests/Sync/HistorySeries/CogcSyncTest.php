@@ -28,6 +28,7 @@ final class CogcSyncTest extends DatabaseTestCase
         parent::setUp();
         $this->fakeFio = self::service(FakeFio::class);
         Recordings::serveReferenceData($this->fakeFio);
+        Recordings::servePopulationReports($this->fakeFio);
         self::service(ReferenceDataPhase::class)->run(new Run(new DateTimeImmutable('2026-12-20'), logged: false));
         $this->entityManager->clear();
     }

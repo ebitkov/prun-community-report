@@ -6,11 +6,12 @@ use App\Entity\FIO\CSV;
 use App\FIO\Resource\Building;
 use App\FIO\Resource\ExchangeStation;
 use App\FIO\Resource\Global\WorkforceNeed;
-use App\FIO\Resource\Infrastructure;
 use App\FIO\Resource\Material;
 use App\FIO\Resource\Planet;
+use App\FIO\Resource\PopulationReport;
 use App\FIO\Resource\SystemStar;
 use Doctrine\Common\Collections\ArrayCollection;
+use RuntimeException;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
@@ -18,6 +19,7 @@ use Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use UnexpectedValueException;
 
 final readonly class Client
 {
@@ -107,24 +109,55 @@ final readonly class Client
     }
 
     /**
-     * @return ArrayCollection<int, Infrastructure>
+     * Every population report (POPR) FIO holds, of every planet, in one request: FIO's whole history.
+     *
+     * @return iterable<PopulationReport> read row by row as the caller iterates
      *
      * @throws ClientExceptionInterface
      * @throws RedirectionExceptionInterface
      * @throws ServerExceptionInterface
      * @throws TransportExceptionInterface
+     * @throws UnexpectedValueException when the CSV lacks a column or a value is not a number
      */
-    public function getInfrastructureReport(string $id): Infrastructure
+    public function getPopulationReports(): iterable
     {
-        return $this->get(
-            "/infrastructure/$id",
-            Infrastructure::class,
-            requestOptions: [
-                'headers' => [
-                    'accept' => 'application/json'
-                ]
-            ]
-        );
+        $response = $this->fioClient->request('GET', '/csv/infrastructure/allreports', [
+            'headers' => [
+                'accept' => 'text/csv',
+            ],
+        ]);
+
+        $csv = fopen('php://temp', 'w+');
+        if (false === $csv) {
+            throw new RuntimeException('Cannot buffer the population reports.');
+        }
+        try {
+            // Throws on an error status, which streaming alone would not.
+            $response->getHeaders();
+            foreach ($this->fioClient->stream($response) as $chunk) {
+                fwrite($csv, $chunk->getContent());
+            }
+            rewind($csv);
+
+            $header = fgetcsv($csv, escape: '');
+            if (false === $header || [null] === $header) {
+                throw new UnexpectedValueException('The population reports have no header.');
+            }
+            while (false !== ($row = fgetcsv($csv, escape: ''))) {
+                if ([null] === $row) {
+                    continue;
+                }
+                if (count($row) !== count($header)) {
+                    throw new UnexpectedValueException(sprintf('A population report has %d columns, not %d.', count($row), count($header)));
+                }
+                /** @var array<string, string> $fields */
+                $fields = array_combine($header, $row);
+
+                yield PopulationReport::fromCsv($fields);
+            }
+        } finally {
+            fclose($csv);
+        }
     }
 
     /**
